@@ -6,7 +6,47 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 28 Nov 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>Attackers are mass-exploiting an unauthenticated WP Rocket path traversal RCE; update to 3.24.2 or later</title>
+      <link>https://blog.ostorlab.co/wp-rocket-path-traversal-rce-cve-2026-125812.html</link>
+      <guid isPermaLink="false">2026-11-29|https://blog.ostorlab.co/wp-rocket-path-traversal-rce-cve-2026-125812.html|Attackers are mass-exploiting an unauthenticated WP Rocket path traversal RCE; update to 3.24.2 or later</guid>
+      <pubDate>Sun, 29 Nov 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.8 · CVE-2026-125812] WP Rocket releases before 3.24.2 let an unauthenticated attacker write PHP files to the server through the rocket_beacon AJAX action, but only when LazyLoad for CSS background images or self-hosted Google Fonts is turned on. Patchstack logged the first attempt on 25 November and tens of thousands of blocked automated attempts the next day; there is no public PoC and it is not yet in CISA KEV. Upgrade to 3.24.2 (3.24.3 is current) and purge the cache, or disable both features until you can. Updating does not delete files already planted, so look for unexpected PHP files such as wp-media-*.php under wp-content and for POSTs to admin-ajax.php with action=rocket_beacon since 25 November. (Source: Ostorlab)</description>
+    </item>
+    <item>
+      <title>Suspected Vietnam-linked WeaveLotus breached Southeast Asian government and military bodies through old GeoServer and osTicket bugs</title>
+      <link>https://thehackernews.com/2026/11/suspected-vietnam-linked-hackers-target.html</link>
+      <guid isPermaLink="false">2026-11-29|https://thehackernews.com/2026/11/suspected-vietnam-linked-hackers-target.html|Suspected Vietnam-linked WeaveLotus breached Southeast Asian government and military bodies through old GeoServer and osTicket bugs</guid>
+      <pubDate>Sun, 29 Nov 2026 06:59:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[CVE-2024-36401 · CVE-2021-42235] SOCRadar describes a campaign it calls RedOps, run in August and September, with five intrusions in Thailand and the Philippines and scanning of more than 30 Indonesian organizations. Entry came from long-patched flaws, the CVSS 9.8 GeoServer RCE CVE-2024-36401 and an osTicket SQL injection, plus default JasperReports credentials and Laravel debug mode, followed by reverse SSH tunnels over port 443 for persistence. Attribution is suspected, not confirmed. Check internet-facing GeoServer, osTicket and JasperReports instances for these old bugs and default logins, and hunt for outbound SSH to 172.235.245[.]49. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Official Q-Dir and DesktopOK downloads and updates were trojanized to drop a Python RAT</title>
+      <link>https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html</link>
+      <guid isPermaLink="false">2026-11-29|https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html|Official Q-Dir and DesktopOK downloads and updates were trojanized to drop a Python RAT</guid>
+      <pubDate>Sun, 29 Nov 2026 06:58:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>AhnLab found that the SoftwareOK website served tampered installers for Q-Dir 12.83 to 12.85 and DesktopOK 12.82 and 12.85, both on direct download and when existing copies updated. The installer fetched a bundled Python runtime and RAT from mail.c1a2[.]top, persisted via a scheduled task posing as Microsoft Edge, and talked to 8.210.69[.]51:9876. How the site was compromised is unknown and no fixed release is named. Anyone who installed or updated these tools recently should check hashes, look for unexpected Python environments and Edge-named scheduled tasks, and treat hits as a full compromise, since reinstalling does not remove the RAT. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>A Microsoft Store app called Setup Assistant delivered the new PowerShell-based Vinci RAT for months</title>
+      <link>https://thehackernews.com/2026/11/microsoft-store-app-found-delivering.html</link>
+      <guid isPermaLink="false">2026-11-29|https://thehackernews.com/2026/11/microsoft-store-app-found-delivering.html|A Microsoft Store app called Setup Assistant delivered the new PowerShell-based Vinci RAT for months</guid>
+      <pubDate>Sun, 29 Nov 2026 06:57:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>eSentire traced intrusions to an Electron app listed in the Microsoft Store since June that pulled a stager, disabled AMSI, set a scheduled task running every 10 minutes and installed a previously unknown RAT with remote shell and payload execution features. Victims were lured through fake Snipping Tool, Teams and Roblox download pages on codes-team[.]com subdomains, with C2 at setup-assistant[.]com and monkeysholder[.]info. Microsoft initially said the app did not break its terms; it has since disappeared from the Store. Block the domains, hunt for the app and for MSTeamsSetup.exe or Reader_install.exe in Downloads folders, and do not treat Store distribution as proof an app is safe. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Attackers reportedly used the ARTEX AI pentest framework to breach a CIA open-source intelligence system</title>
+      <link>https://www.bleepingcomputer.com/news/security/hackers-reportedly-breached-cia-intelligence-analysis-system/</link>
+      <guid isPermaLink="false">2026-11-29|https://www.bleepingcomputer.com/news/security/hackers-reportedly-breached-cia-intelligence-analysis-system/|Attackers reportedly used the ARTEX AI pentest framework to breach a CIA open-source intelligence system</guid>
+      <pubDate>Sun, 29 Nov 2026 06:56:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>A source told The New York Times that unknown attackers got into an OSINT analysis system at the CIA using ARTEX, the agentic penetration testing framework already tied to state-backed intrusions, and that ODNI and the National Geospatial-Intelligence Agency were also hit. The source said no classified data or systems were exposed; the CIA and ODNI had not commented, and no technical details have been released. It adds to a run of confirmed agent-driven intrusions this month, so defenders should prioritise fast patching of internet-facing systems and watch logs for machine-speed bursts of commands that suggest an agent at the keyboard. (Source: BleepingComputer)</description>
+    </item>
     <item>
       <title>Unpatched Cacti 1.2.31 bug lets anonymous guests reach code execution, and exploit code is public</title>
       <link>https://gbhackers.com/cacti-4http2root-zero-day/</link>
@@ -726,62 +766,6 @@
       <pubDate>Mon, 16 Nov 2026 06:57:00 +0800</pubDate>
       <category>AI security</category>
       <description>VulnCheck's latest look at Anthropic's AI bug-hunting project counts 442 credited CVEs (about 0.5% of 2026 CVEs), of which only two are known to be exploited, against a ledger of 37,966 findings with 7,349 public and 217 marked fixed. Duplicates now outnumber fixes several times over, and maintainers rate far fewer findings as critical or high than the model does; in one curl batch more than half of published reports were not vulnerabilities. The takeaway for AppSec teams is to prioritise AI-reported bugs by exploitation evidence such as KEV rather than volume, and to budget maintainer time for triage of model-generated reports. (Source: VulnCheck)</description>
-    </item>
-    <item>
-      <title>Update: FBI FLASH says ARTEX agent operators reached privileged access in under three hours across critical sectors</title>
-      <link>https://gbhackers.com/fbi-warns-artex-ai-framework/</link>
-      <guid isPermaLink="false">2026-11-15|https://gbhackers.com/fbi-warns-artex-ai-framework/|Update: FBI FLASH says ARTEX agent operators reached privileged access in under three hours across critical sectors</guid>
-      <pubDate>Sun, 15 Nov 2026 07:00:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>The FBI's FLASH-20261113-001 advisory describes intrusions since August in which attackers drove the ARTEX multi-agent pentest framework, often backed by DeepSeek models, through web-app exploitation, OAuth credential additions, Kudu API abuse, DCSync and Kerberoasting, sometimes reaching privileged access within three hours. The original GitHub repo is gone, but forks and a paid ARTEX PRO keep it circulating, and researchers counted over 1,600 exposed consoles in early November. Defenders should inventory internet-facing apps, lock down Kudu/SCM and cloud admin endpoints, alert on new credentials added to Entra apps and unexpected LLM API traffic, and check telemetry for indicators such as 38.244.50[.]120 and xcai[.]pro. (Source: GBHackers)</description>
-    </item>
-    <item>
-      <title>Update: Cursor traces its breach to a stolen Fireworks AI key and agent traces that held customers' unredacted credentials</title>
-      <link>https://www.bleepingcomputer.com/news/security/cursor-confirms-security-breach-led-to-malicious-claude-code-extension/</link>
-      <guid isPermaLink="false">2026-11-15|https://www.bleepingcomputer.com/news/security/cursor-confirms-security-breach-led-to-malicious-claude-code-extension/|Update: Cursor traces its breach to a stolen Fireworks AI key and agent traces that held customers' unredacted credentials</guid>
-      <pubDate>Sun, 15 Nov 2026 06:59:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>Cursor's incident report says attackers used an access key held by inference partner Fireworks AI to copy a shared bucket of mostly 2025 coding-agent traces from users without Privacy Mode; some traces contained live API credentials that opened further Cursor systems and, eventually, a marketplace credential used to push the rogue Claude Code extension builds 2.1.312 and 2.1.313. Cursor puts exposure at under 0.05% of users for traces and under 0.01% for compromised credentials, plus up to 5,000 users who pulled the malicious builds. Anyone affected should follow Cursor's remediation notice, and every team should treat AI agent transcripts as secret-bearing data that needs redaction, retention limits and tight vendor access. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>Two critical Red Hat Quay flaws let any user plant a permanent signing key or grab other tenants' robot tokens</title>
-      <link>https://thehackernews.com/2026/11/critical-red-hat-quay-flaw-lets.html</link>
-      <guid isPermaLink="false">2026-11-15|https://thehackernews.com/2026/11/critical-red-hat-quay-flaw-lets.html|Two critical Red Hat Quay flaws let any user plant a permanent signing key or grab other tenants' robot tokens</guid>
-      <pubDate>Sun, 15 Nov 2026 06:58:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[Critical 9.9 · CVE-2026-123710 · CVE-2026-110697] CVE-2026-123710 (CVSS 9.8) lets an anonymous or ordinary Quay user register a non-expiring trusted service key and then read or overwrite private images in any repository, while CVE-2026-110697 (CVSS 9.9) abuses an unescaped SQL LIKE wildcard to return other tenants' decrypted robot tokens. All Quay 3 and Quay 5 versions are affected, including the OpenShift operator and mirror registry; Red Hat has shipped fixed Quay 3 builds, though its entry for 123710 still listed packages as unfixed when reported. Patch, block the /keys endpoint to all but internal components, hunt audit logs for key rotations with no expiry, remove unknown keys and rotate robot tokens. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Public PoCs for 'Mior' and 'Skyfall' show a malicious cloud host can break into AMD SEV-SNP confidential VMs</title>
-      <link>https://thehackernews.com/2026/11/new-mior-and-skyfall-attacks-let-rogue.html</link>
-      <guid isPermaLink="false">2026-11-15|https://thehackernews.com/2026/11/new-mior-and-skyfall-attacks-let-rogue.html|Public PoCs for 'Mior' and 'Skyfall' show a malicious cloud host can break into AMD SEV-SNP confidential VMs</guid>
-      <pubDate>Sun, 15 Nov 2026 06:57:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Medium 5.9 · CVE-2026-0462 · CVE-2026-40671 · CVE-2026-18448] ETH Zurich's Mior leaves part of the SEV-SNP Reverse Map Table uninitialized so a hostile hypervisor can read and write guest memory and forge attestation, and the ETH Zurich/Google Skyfall attack uses transient scheduler leaks to pull guest register values and even a disk-encryption key. Both need a malicious host, scores are moderate, and AMD reports no in-the-wild use, but proof-of-concept code is public and the bugs undercut the core promise of confidential computing, including confidential AI workloads, across EPYC 7003 to 9005 parts. Server owners should apply the AMD SEV firmware, microcode and vendor BIOS updates, and tenants should ask their cloud provider when the fixed TCB is deployed. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Go 1.27.4 and 1.26.11 close a dozen cgo holes that let a malicious dependency run code at build or link time</title>
-      <link>https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM/m/KsU1KfWgAQAJ</link>
-      <guid isPermaLink="false">2026-11-15|https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM/m/KsU1KfWgAQAJ|Go 1.27.4 and 1.26.11 close a dozen cgo holes that let a malicious dependency run code at build or link time</guid>
-      <pubDate>Sun, 15 Nov 2026 06:56:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[CVE-2026-97033 · CVE-2026-97036 · CVE-2026-97038 · CVE-2026-97043 · CVE-2026-97054] The Go team fixed 12 issues, most of them ways a package using cgo could smuggle compiler or linker flags (such as --sysroot, -target, GCC spec files, crafted .syso objects or escaped quotes in cgo_ldflag) past the toolchain's allowlist and execute code during go build, plus a net/http server crash race. The practical risk is supply chain: simply building an untrusted module can compromise a developer laptop or CI runner. Upgrade toolchains and CI images to Go 1.27.4 or 1.26.11, and keep builds of third-party code in isolated, low-privilege runners without long-lived secrets. (Source: golang-announce)</description>
-    </item>
-    <item>
-      <title>Apify breach exposed customer sign-in tokens, 2FA recovery codes and password hashes; GitHub integrations reset</title>
-      <link>https://www.securityweek.com/apify-confirms-customer-data-accessed-in-cyberattack/</link>
-      <guid isPermaLink="false">2026-11-15|https://www.securityweek.com/apify-confirms-customer-data-accessed-in-cyberattack/|Apify breach exposed customer sign-in tokens, 2FA recovery codes and password hashes; GitHub integrations reset</guid>
-      <pubDate>Sun, 15 Nov 2026 06:55:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>Web-scraping platform Apify says an attacker used a compromised credential to collect more credentials and access internal systems and customer accounts on November 9-10 before being cut off on November 11. A customer notice shared publicly lists names, billing data, salted password hashes, 2FA recovery codes and Google/GitHub sign-in tokens among the exposed data, and Apify revoked some OAuth links, including GitHub. Customers should reconnect GitHub integrations for Actors built from private repos, change passwords, regenerate recovery codes, and review GitHub and Google access granted to Apify. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>'TypoPrompting': 186 lookalike domains for Claude, ChatGPT, Gemini and others lead to ClickFix and search hijackers</title>
-      <link>https://thehackernews.com/2026/11/186-fake-ai-domains-redirect-users-to.html</link>
-      <guid isPermaLink="false">2026-11-15|https://thehackernews.com/2026/11/186-fake-ai-domains-redirect-users-to.html|'TypoPrompting': 186 lookalike domains for Claude, ChatGPT, Gemini and others lead to ClickFix and search hijackers</guid>
-      <pubDate>Sun, 15 Nov 2026 06:54:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>Island found 186 typosquatted domains across 27 AI brands, such as cluade[.]ai, chatlgpt[.]com and preplexity[.]ai, funnelling mistyped visits to fake Cloudflare checks that serve PowerShell (ClickFix), a Microsoft Store app with hidden browser control, or search-hijacking Chrome extensions with nearly a million declared users. Some domains date back to 2023, so this is a long-running pipeline aimed at the surge in AI tool use. Push official AI tool URLs via bookmarks or managed access, block known lookalikes at DNS, and audit browser extensions and default search settings. (Source: The Hacker News)</description>
     </item>
   </channel>
 </rss>

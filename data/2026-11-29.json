@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-29",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Attackers are mass-exploiting an unauthenticated WP Rocket path traversal RCE; update to 3.24.2 or later",
+      "cve": [
+        "CVE-2026-125812"
+      ],
+      "severity": "Critical 9.8",
+      "summary": "WP Rocket releases before 3.24.2 let an unauthenticated attacker write PHP files to the server through the rocket_beacon AJAX action, but only when LazyLoad for CSS background images or self-hosted Google Fonts is turned on. Patchstack logged the first attempt on 25 November and tens of thousands of blocked automated attempts the next day; there is no public PoC and it is not yet in CISA KEV. Upgrade to 3.24.2 (3.24.3 is current) and purge the cache, or disable both features until you can. Updating does not delete files already planted, so look for unexpected PHP files such as wp-media-*.php under wp-content and for POSTs to admin-ajax.php with action=rocket_beacon since 25 November.",
+      "source": "Ostorlab",
+      "published": "2026-11-26",
+      "url": "https://blog.ostorlab.co/wp-rocket-path-traversal-rce-cve-2026-125812.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "Suspected Vietnam-linked WeaveLotus breached Southeast Asian government and military bodies through old GeoServer and osTicket bugs",
+      "cve": [
+        "CVE-2024-36401",
+        "CVE-2021-42235"
+      ],
+      "severity": "",
+      "summary": "SOCRadar describes a campaign it calls RedOps, run in August and September, with five intrusions in Thailand and the Philippines and scanning of more than 30 Indonesian organizations. Entry came from long-patched flaws, the CVSS 9.8 GeoServer RCE CVE-2024-36401 and an osTicket SQL injection, plus default JasperReports credentials and Laravel debug mode, followed by reverse SSH tunnels over port 443 for persistence. Attribution is suspected, not confirmed. Check internet-facing GeoServer, osTicket and JasperReports instances for these old bugs and default logins, and hunt for outbound SSH to 172.235.245[.]49.",
+      "source": "The Hacker News",
+      "published": "2026-11-27",
+      "url": "https://thehackernews.com/2026/11/suspected-vietnam-linked-hackers-target.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Official Q-Dir and DesktopOK downloads and updates were trojanized to drop a Python RAT",
+      "cve": [],
+      "severity": "",
+      "summary": "AhnLab found that the SoftwareOK website served tampered installers for Q-Dir 12.83 to 12.85 and DesktopOK 12.82 and 12.85, both on direct download and when existing copies updated. The installer fetched a bundled Python runtime and RAT from mail.c1a2[.]top, persisted via a scheduled task posing as Microsoft Edge, and talked to 8.210.69[.]51:9876. How the site was compromised is unknown and no fixed release is named. Anyone who installed or updated these tools recently should check hashes, look for unexpected Python environments and Edge-named scheduled tasks, and treat hits as a full compromise, since reinstalling does not remove the RAT.",
+      "source": "The Hacker News",
+      "published": "2026-11-27",
+      "url": "https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html"
+    },
+    {
+      "category": "appsec",
+      "title": "A Microsoft Store app called Setup Assistant delivered the new PowerShell-based Vinci RAT for months",
+      "cve": [],
+      "severity": "",
+      "summary": "eSentire traced intrusions to an Electron app listed in the Microsoft Store since June that pulled a stager, disabled AMSI, set a scheduled task running every 10 minutes and installed a previously unknown RAT with remote shell and payload execution features. Victims were lured through fake Snipping Tool, Teams and Roblox download pages on codes-team[.]com subdomains, with C2 at setup-assistant[.]com and monkeysholder[.]info. Microsoft initially said the app did not break its terms; it has since disappeared from the Store. Block the domains, hunt for the app and for MSTeamsSetup.exe or Reader_install.exe in Downloads folders, and do not treat Store distribution as proof an app is safe.",
+      "source": "The Hacker News",
+      "published": "2026-11-27",
+      "url": "https://thehackernews.com/2026/11/microsoft-store-app-found-delivering.html"
+    },
+    {
+      "category": "ai",
+      "title": "Attackers reportedly used the ARTEX AI pentest framework to breach a CIA open-source intelligence system",
+      "cve": [],
+      "severity": "",
+      "summary": "A source told The New York Times that unknown attackers got into an OSINT analysis system at the CIA using ARTEX, the agentic penetration testing framework already tied to state-backed intrusions, and that ODNI and the National Geospatial-Intelligence Agency were also hit. The source said no classified data or systems were exposed; the CIA and ODNI had not commented, and no technical details have been released. It adds to a run of confirmed agent-driven intrusions this month, so defenders should prioritise fast patching of internet-facing systems and watch logs for machine-speed bursts of commands that suggest an agent at the keyboard.",
+      "source": "BleepingComputer",
+      "published": "2026-11-25",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breached-cia-intelligence-analysis-system/"
+    }
+  ]
+}
