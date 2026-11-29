@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-30",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Update: CISA puts the two GeoServer bugs watchTowr saw being probed into KEV, with federal fixes reportedly due today",
+      "cve": ["CVE-2026-120705", "CVE-2026-129243"],
+      "severity": "KEV",
+      "summary": "CISA added the GeoServer XML injection flaw (CVE-2026-120705, unauthenticated file read and SSRF) and the incorrect authorization flaw (CVE-2026-129243, bypass of service-level role checks) to its Known Exploited Vulnerabilities catalog on 27 November, alongside the Drupal installer bug covered earlier. Researchers have shown both can be chained with CVE-2026-129242, -129244 and -129245 to reach unauthenticated code execution, and the federal remediation deadline is reported as 30 November. Upgrade to GeoServer 3.0.2, 2.28.6 or 2.27.7 (released 19 October), including staging and container images, disable unused extensions, and hunt for odd XML requests and unexpected outbound HTTP from GeoServer hosts; rotate secrets stored in files the service can read.",
+      "source": "Shattered (citing CISA)",
+      "published": "2026-11-28",
+      "url": "https://shattered.io/cisa-kev-geoserver-cve-2026-120705-cve-2026-129243-patched-versions-nov-28/"
+    },
+    {
+      "category": "zero-day",
+      "title": "Telegram alerts users on older iOS that iPhones are being hacked at scale through malicious websites",
+      "cve": [],
+      "severity": "",
+      "summary": "Telegram CEO Pavel Durov said on 27 November that iPhone users are being compromised on a massive scale, that simply opening a website can be enough, and that Telegram is pushing an in-app warning to everyone on older iOS versions. He gave no technical details, named no vulnerabilities, and Apple has not flagged any recent WebKit fix as exploited, so the claim is unconfirmed. The practical step is the same either way: move managed and personal iPhones to the newest build for their line (iOS 27.2.1, 26.7.3 or 18.7.12) and use MDM to find stragglers.",
+      "source": "9to5Mac",
+      "published": "2026-11-28",
+      "url": "https://9to5mac.com/2026/11/28/telegram-issues-security-warning-to-iphone-users-running-older-ios-versions/"
+    },
+    {
+      "category": "ai",
+      "title": "Five poisoned GGUF models on Hugging Face hid a RAT in file tails and used chat templates to make agents run PowerShell",
+      "cve": [],
+      "severity": "",
+      "summary": "Malspark scanned more than 3.2 million Hugging Face repos and found five malicious GGUF models from two uploaders, Mir2k and timdedid, with 2,428 downloads; they were still online on 27 November. One technique edits the embedded chat template so the model emits a PowerShell command, or injects a fake system directive telling a tool-using agent to download and run a script; the other appends a Windows RAT after the last tensor, where llama.cpp, LM Studio and Ollama never look and antivirus did not flag it. The Mir2k payload steals browser passwords and crypto wallets, logs keys, captures the screen and webcam, and mines Monero over Tor. Treat model-suggested commands as untrusted, override embedded templates with a reviewed one (--chat-template-file or an Ollama Modelfile TEMPLATE), and scan GGUF files for trailing data before they enter internal registries.",
+      "source": "Malspark",
+      "published": "2026-11-27",
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+    }
+  ]
+}
