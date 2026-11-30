@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-01",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Update: Cacti '4HTTP2SHELL' chain is now exploited in the wild, and fixes are out ahead of 1.2.32",
+      "cve": [],
+      "severity": "High 8.8",
+      "summary": "The Cacti 1.2.31 SQL injection chain covered on 28 November (no CVE yet, advisory GHSA-5x85-g4vc-gq53) moved from public PoC to live attacks: Previdian and watchTowr saw first attempts on 27 November, a day after the PoC appeared, and Previdian has logged close to 1,800 tries. The chain abuses the guest account and a default Normal User to take over admin and swap a poller setting for a shell command. Patches are now available for the 1.2.31, 1.2.x and develop branches and will ship in 1.2.32; apply them, disable the guest account, keep Cacti off untrusted networks, and review user and poller settings for unexpected changes.",
+      "source": "SecurityWeek",
+      "published": "2026-11-30",
+      "url": "https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/"
+    },
+    {
+      "category": "appsec",
+      "title": "pCloud says attackers reached encrypted pCloud Pass vaults and user emails before the intrusion was contained",
+      "cve": [],
+      "severity": "",
+      "summary": "pCloud disclosed an attack on its pCloud Pass password manager in which intruders could see user email addresses and encrypted copies of vault data; the company says master passwords were not exposed and its cloud storage service was not affected. Users reported sign-in alerts for an unfamiliar device named 'pd' coming from pCloud's own IP space, some despite having two-factor authentication on. If you use pCloud Pass, treat the vault as exposed to offline attack: make sure the master password is long and unique, rotate the most sensitive stored credentials, and expect phishing that impersonates pCloud.",
+      "source": "SecurityWeek",
+      "published": "2026-11-30",
+      "url": "https://www.securityweek.com/pcloud-says-hackers-accessed-encrypted-password-manager-data/"
+    },
+    {
+      "category": "ai",
+      "title": "College Board says an account breach that halted CSS Profile involved 'sophisticated AI tools'",
+      "cve": [],
+      "severity": "",
+      "summary": "The SAT and AP administrator said attackers got into some products and user accounts, including the account-creation and financial-aid submission systems, and its preliminary assessment is that the intrusion used recently abused AI tooling; it gave no technical detail on how. New account sign-ups are suspended, CSS Profile is offline, affected accounts were disabled and passwords reset, and two-factor authentication has been switched on; it says there is no sign that test scores or content were accessed. For defenders it is another data point that agent-driven attacks are hitting consumer-facing account systems, so rate limiting, credential-stuffing detection and MFA on self-service flows matter more than ever.",
+      "source": "SecurityWeek",
+      "published": "2026-11-30",
+      "url": "https://www.securityweek.com/sat-administrator-college-board-breached-in-ai-assisted-attack/"
+    },
+    {
+      "category": "ai",
+      "title": "'Godfather Tech' Android banking RAT feeds victims' SMS to an LLM to rank who has the most money",
+      "cve": [],
+      "severity": "",
+      "summary": "CloudSEK found the development files of a commercial Android RAT sold on Telegram, built on the leaked Flying Eagle kit and impersonating 182 banks in 56 countries plus 38 crypto and payment apps. Alongside overlays, screen streaming, OTP interception and liveness-video tricks to beat face checks, it ships the victim's text messages to a large language model to estimate their finances and prioritise the richest targets. Mobile and fraud teams should assume AI-driven triage of stolen data is now routine in commodity malware, block sideloaded apps on managed devices, and watch for accessibility-service abuse.",
+      "source": "The Hacker News",
+      "published": "2026-11-30",
+      "url": "https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html"
+    }
+  ]
+}
