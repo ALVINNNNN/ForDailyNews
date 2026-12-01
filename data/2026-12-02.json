@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-02",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "CISA gives agencies until Thursday to fix exploited Rejetto HFS admin-cookie forgery flaw used as a relay against Check Point servers",
+      "cve": ["CVE-2026-61500"],
+      "severity": "Critical 9.3 (CVSS v4)",
+      "summary": "Rejetto HFS 3.0.0 through 3.2.0 uses a weak, predictable session-cookie signing key, so an unauthenticated attacker can forge an admin session and then run code through the server's scripting configuration. CISA added it to KEV on November 30 with a December 3 federal deadline; GreyNoise says an actor it calls GT13 hijacked HFS servers as relays in an AI-assisted campaign that compromised roughly two dozen Check Point Security Management servers across 22 organizations. The fix shipped in July, so upgrade any HFS instance (Shadowserver counts 900+ exposed), take it off the internet if it is not needed, and treat exposed unpatched servers as possibly compromised.",
+      "source": "BleepingComputer",
+      "published": "2026-12-01",
+      "url": "https://bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday"
+    },
+    {
+      "category": "zero-day",
+      "title": "TYPO3 upload path disclosure bug is exploited in attacks and now sits in CISA KEV",
+      "cve": ["CVE-2026-125160"],
+      "severity": "Medium 6.3 (CVSS v4)",
+      "summary": "Raw error messages from TYPO3's FileUpload and ImageUpload form handling can reveal where uploaded files are stored, letting an attacker find the public URL of a file they uploaded and use it for cross-site scripting. TYPO3 flagged it as actively exploited when it released fixes on November 17, and CISA added it to KEV on November 30 with a December 14 federal deadline. Update to 10.4.63 ELTS, 11.5.57 ELTS, 12.4.52 ELTS, 13.4.40 LTS or 14.3.12 LTS, and make sure the form upload folder is served with a restrictive Content-Security-Policy (automatic on Apache via fileadmin/.htaccess, manual on nginx).",
+      "source": "SecurityWeek",
+      "published": "2026-12-01",
+      "url": "https://www.securityweek.com/typo3-cms-vulnerability-exploited-in-attacks/"
+    },
+    {
+      "category": "zero-day",
+      "title": "Update: WhatsApp will force iPhone users on vulnerable iOS to upgrade as web-based exploit kits spread",
+      "cve": [],
+      "severity": "",
+      "summary": "Following Telegram's warning, WhatsApp says it will log out users showing signs of compromise, require an iOS update before sign-in, and over the coming weeks force everyone on a vulnerable iOS version to upgrade. The attacks use malicious websites and malvertising, and the reporting links them to the Coruna (iOS 13.0-17.2.1) and DarkSword (iOS 18.4-18.7) exploit kits, though that link is not confirmed; iVerify has not seen successful attacks past iOS 18.7. Push managed iPhones to the latest iOS and block enrollment of outdated devices.",
+      "source": "The Hacker News",
+      "published": "2026-12-01",
+      "url": "https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "18-year-old EDK II network-boot bug can bypass Secure Boot, and firmware fixes are arriving unevenly",
+      "cve": ["CVE-2026-97631"],
+      "severity": "Critical (TianoCore 9.5)",
+      "summary": "A flaw in the EDK II PXE network-boot driver, found separately by Google's Gemini-based review pipeline, an Anthropic research model and a silicon vendor, let Google's researchers boot an unsigned OS past Secure Boot in the lab. Planned January disclosure collapsed after a public pull request in September; the fix is in edk2-stable202611 and some vendors (HPE, Supermicro, Amazon Linux 2, Project Mu) have shipped updates, while others are still evaluating. No in-the-wild exploitation is reported, but install vendor BIOS updates (OS packages do not fix server firmware), disable PXE where unused, and isolate provisioning networks.",
+      "source": "The Hacker News",
+      "published": "2026-12-01",
+      "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "USB2Shell: a malicious USB device can get root on unpatched Linux 6.5+ without a login",
+      "cve": ["CVE-2026-98232"],
+      "severity": "",
+      "summary": "Drivesec demonstrated a kernel bug in the SCSI Command Duration Limits code that lets a crafted USB mass-storage device gain root on a locked Debian test machine, though the exploit is not fully reliable. Kernels from 6.5 using the usb-storage or uas drivers are affected until the September upstream fix (commit 3d676e45) is applied; there are no reports of real attacks and Android builds checked only leak memory. Update kernels or confirm the vendor backport, and on machines that do not need USB storage, block those drivers or require device authorization with USBGuard.",
+      "source": "The Hacker News",
+      "published": "2026-12-01",
+      "url": "https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html"
+    },
+    {
+      "category": "ai",
+      "title": "Docker Sandboxes flaw let an updated third-party agent kit pull developers' API keys",
+      "cve": ["CVE-2026-136998"],
+      "severity": "High 8.2 (researcher CVSS 3.1)",
+      "summary": "Endor Labs found that Docker Sandboxes' credential consent system, from 0.43.0 until 0.55.0, did not keep approvals tied to the destinations a kit was originally allowed, so a kit update could have provider keys (Anthropic, OpenAI, GitHub, Google and others) injected toward a new server. Docker fixed it in 0.55.0 and no attacks are known. Upgrade, review the sbx credentials.yaml for bindings granted to third-party kits, pin kits to a fixed commit, scope keys per sandbox, and rotate any key behind a kit that changed after you approved it.",
+      "source": "The Hacker News",
+      "published": "2026-12-01",
+      "url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Thousands of fake game-cheat repos and Hugging Face Spaces push a ClickFix stealer with blockchain-hosted C2",
+      "cve": [],
+      "severity": "",
+      "summary": "JFrog tied 3,501 Hugging Face Spaces to 1,559 GitHub repositories, mostly on accounts created in mid-November and padded with about 340,000 traded stars, all advertising game cheats. Victims are told to paste a PowerShell command or open a PIN-protected ZIP that installs an unidentified Windows infostealer, which reads its server address from an Ethereum contract; listed infrastructure includes buggergame[.]onl, rateclue[.]com, simpol[.]info and tefhvibe[.]com. Block those domains, check endpoints against JFrog's indicators, and remind developers that star counts are not a trust signal and install commands should never be pasted from download pages.",
+      "source": "The Hacker News",
+      "published": "2026-12-01",
+      "url": "https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html"
+    },
+    {
+      "category": "ai",
+      "title": "Canada pulls its military export permit system offline after a weeks-long intrusion suspected to be AI-assisted",
+      "cve": [],
+      "severity": "",
+      "summary": "Global Affairs Canada took NEXCOL, which processes export and arms-import permits, offline after finding unauthorized activity spanning several weeks, then restored it on Saturday. Officials have not said whether data was taken or who was behind it, and the suspicion of AI-enabled tooling is not yet backed by public evidence. It joins a run of recent government intrusions described as AI-assisted, so defenders should assume faster, higher-volume probing of public-facing portals and tighten monitoring and patch timelines accordingly.",
+      "source": "The Hacker News",
+      "published": "2026-12-01",
+      "url": "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html"
+    },
+    {
+      "category": "ai",
+      "title": "AI-found quantum attack on lattice math behind ML-KEM and ML-DSA is theoretical only, reviewers say",
+      "cve": [],
+      "severity": "",
+      "summary": "Anthropic released results from unreleased Claude models describing a quasi-polynomial-time quantum algorithm against some Ring-LWE and Module-LWE problems, with machine-checked Lean proofs. An independent cryptography review group called the attack impractically large and found no real threat to ML-KEM (FIPS 203) or ML-DSA (FIPS 204) as standardized. Nothing needs patching; keep migrating to post-quantum crypto, prefer hybrid schemes and higher security levels, and build crypto agility so an algorithm can be swapped quickly.",
+      "source": "The Hacker News",
+      "published": "2026-12-01",
+      "url": "https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html"
+    }
+  ]
+}
