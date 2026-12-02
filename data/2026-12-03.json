@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-03",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "React2Keys: React2Shell mass exploitation looted 50,000+ credentials from Next.js hosts and 400+ organisations' pipelines",
+      "cve": ["CVE-2025-55182"],
+      "severity": "Critical 10.0",
+      "summary": "CloudSEK says a campaign it calls React2Keys used the year-old React2Shell server-side RCE to hit more than 19,000 Next.js hosts between 9 and 18 November, harvesting over 50,000 credentials and reaching CI/CD, cloud and AI infrastructure at more than 400 organisations. The loot targeted cloud credential files, Kubernetes service-account tokens, SSH keys, git credentials and database secrets for PostgreSQL, Redis, MongoDB and Firebase. If any React Server Components or Next.js app you run was unpatched in November, upgrade it now and treat every secret readable by that host as compromised: rotate cloud keys, tokens and SSH keys, and review cloud and repo audit logs from 9 November onward.",
+      "source": "SecurityWeek",
+      "published": "2026-12-01",
+      "url": "https://www.securityweek.com/react2keys-campaign-steals-50000-credentials-via-react2shell-exploitation/"
+    },
+    {
+      "category": "ai",
+      "title": "Microsoft: AI-assisted intruders web-shelled three ISP servers in 13 minutes and queried subscriber data within seven",
+      "cve": [],
+      "severity": "",
+      "summary": "Microsoft Threat Intelligence describes an intrusion at an unnamed ISP that began with a custom PHP app on Linux and spread web shells to three peer servers in 13 minutes, pulling subscriber names, addresses and network identifiers about seven minutes after the first recorded command. The operator first ran the CyberStrikeAI pentest console, later swapped for a modified ARTEX build, from infrastructure at 2.26.80[.]51 and internet-money[.]xyz; Microsoft found no sign the run was fully autonomous but noted the machine-speed, self-correcting tempo, and saw seven similar fast intrusions across government, telecom, payments, rail and education. Block the listed indicators, and tune detections for bursts of parallel commands and quick retries after failures, since dwell time before data access can now be minutes.",
+      "source": "The Hacker News",
+      "published": "2026-12-02",
+      "url": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Django4Shell: GeoDjango RasterField flaw lets a staff user write files and reach code execution; Django ships seven fixes",
+      "cve": ["CVE-2026-124827", "CVE-2026-87890", "CVE-2026-132092", "CVE-2026-115868", "CVE-2026-125673"],
+      "severity": "Critical 9.0",
+      "summary": "A crafted JSON raster submitted to a GeoDjango RasterField (for example through a ModelForm or the default admin) lets the attacker choose the path, name and content of a file written by GDAL, and dropping a sitecustomize.py or .pth file turns that into code execution as the web server user; the bug sits in an assignment path earlier raster fixes missed. Staff-level login is the main prerequisite, and no in-the-wild exploitation has been reported. Django 6.1.4, 6.0.11 and 5.2.20 fix it alongside an SSRF via GDAL VRT payloads (an incomplete earlier fix), SQL injection in range/in lookups, XSS in truncatechars_html and a path dot-segment cache-poisoning bug. Upgrade, and if you use raster lookups note the backward-incompatible requirement to wrap raster bytes in GDALRaster.",
+      "source": "The Hacker News",
+      "published": "2026-12-02",
+      "url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "Android December bulletin fixes zero-click RCEs in the MPEG-2 decoder and IMS stack",
+      "cve": ["CVE-2026-59024", "CVE-2026-59039", "CVE-2026-58897", "CVE-2026-45530", "CVE-2026-49928"],
+      "severity": "High (CISA 9.8)",
+      "summary": "Google's December update patches a logic error in the MPEG-2 decoder (CVE-2026-59024) and a race in the IMS component (CVE-2026-59039) that can each give remote code execution without user interaction, plus a remote no-interaction permission bypass (CVE-2026-58897) and a critical local APEX manifest parsing bypass. Google rates the RCEs High but CISA's scoring puts the decoder and permission-bypass flaws at 9.8; Google reports no active exploitation and none are in KEV. Push devices to security patch level 2026-12-01 or later through MDM, and track OEM rollout since the patch level, not the Android version, is what matters.",
+      "source": "The Hacker News",
+      "published": "2026-12-02",
+      "url": "https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html"
+    },
+    {
+      "category": "ai",
+      "title": "Researchers turn the ARTEX attack agent against its operators with decoys, fake keys and container escapes",
+      "cve": [],
+      "severity": "",
+      "summary": "Several teams tested ARTEX, the agentic pentest framework the FBI says criminals have used since at least August: NebuSec's decoy services got the agent to run attacker-supplied code in 33 of 36 runs, and Baldur Security baited it with a lookalike subdomain and a planted key into handing back a reverse shell inside the ARTEX container. A code review by Café Security Research found the tool skips its engine's approval step, only checks scope against its own records, and lets agent commands read the operator's model keys and database password by default. There is no fix and many forks remain; for teams running any offensive or defensive agent, the lesson is to isolate the worker that touches targets from the console and secrets, run it least-privileged in a disposable environment, and enforce scope outside the model.",
+      "source": "The Hacker News",
+      "published": "2026-12-01",
+      "url": "https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html"
+    },
+    {
+      "category": "ai",
+      "title": "Frontier models solve the UK AISI's hardened cyber range end to end; NCSC tells firms to redo pre-2026 risk assessments",
+      "cve": [],
+      "severity": "",
+      "summary": "The UK AI Security Institute reports that GPT-6.2 Astra and GPT-6 Astra completed its hardened 'Zero Energy' range in every finished run, the faster model taking a median 15.4 hours and about $168 of compute, while an older model failed every time. The test had safeguards off, no SOC, Credential Guard and VBS disabled and a pre-September patch baseline, so it is an upper bound, but the NCSC expects open-weight models to match it during 2027. NCSC's advice: shrink internet exposure, patch internet-facing systems within hours, retire anything you cannot patch or monitor, use passkeys/MFA and protected admin accounts, keep tested backups, and treat risk assessments from 2025 or earlier as out of date.",
+      "source": "Help Net Security",
+      "published": "2026-12-02",
+      "url": "https://www.helpnetsecurity.com/2026/12/02/ai-models-crack-aisis-hardened-cyber-range/"
+    }
+  ]
+}
