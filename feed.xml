@@ -6,7 +6,71 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>WP Rocket unauthenticated RCE is under active attack; patch to 3.24.2 and hunt for planted files</title>
+      <link>https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html</link>
+      <guid isPermaLink="false">2026-12-04|https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html|WP Rocket unauthenticated RCE is under active attack; patch to 3.24.2 and hunt for planted files</guid>
+      <pubDate>Fri, 04 Dec 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.8 · CVE-2026-125812] Attackers began probing a critical remote code execution bug in the premium WP Rocket caching plugin on 25 November, with Wordfence blocking tens of thousands of attempts the following day. Every release before 3.24.2 is affected, but only on sites that have LazyLoad for CSS background images or Host Fonts Locally switched on (both off by default). Update to 3.24.2 now, then check wp-content, wp-content/uploads and wp-content/wp-rocket-config for unexpected wp-media-*.php files, because the patch does not remove anything already dropped. Also review logs for suspicious rocket_beacon requests and outbound connections to nip.io or trycloudflare.com tunnels. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Mitel confirms new MiCollab and MiVB SVI flaws are exploited, with no patch yet</title>
+      <link>https://securityonline.info/mitel-micollab-mivb-svi-zero-day-exploited/</link>
+      <guid isPermaLink="false">2026-12-04|https://securityonline.info/mitel-micollab-mivb-svi-zero-day-exploited/|Mitel confirms new MiCollab and MiVB SVI flaws are exploited, with no patch yet</guid>
+      <pubDate>Fri, 04 Dec 2026 06:59:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical (vendor rating)] Mitel's advisory MISA-2026-0015 says previously undisclosed vulnerabilities in MiCollab 10.3 (10.3.0.18) and earlier and MiVoice Business Solution Virtual Instance R2.1.0.9-2 and earlier are being actively exploited against systems reachable from untrusted networks. The flaws have no CVE IDs, no public PoC and are not yet in CISA KEV; fixes are still in development. This follows the separate MISA-2026-0012 flaws that CISA added to KEV on 25 November. Take these appliances off untrusted networks where possible, apply Mitel's hardening scripts (KB000129466) while accepting they disrupt some features, and look for new files under /pictures/ and unexpected outbound HTTPS. (Source: Daily CyberSecurity (SecurityOnline))</description>
+    </item>
+    <item>
+      <title>PLC2SHELL: critical pre-auth CODESYS runtime flaw puts PLCs from many vendors at risk</title>
+      <link>https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html</link>
+      <guid isPermaLink="false">2026-12-04|https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html|PLC2SHELL: critical pre-auth CODESYS runtime flaw puts PLCs from many vendors at risk</guid>
+      <pubDate>Fri, 04 Dec 2026 06:58:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.8 · CVE-2026-127148] Limes Security's PLC2SHELL research found 11 CVEs in the CODESYS Control runtime embedded in PLCs from many manufacturers, led by CVE-2026-127148, which lets an attacker take over a controller without credentials. Windows-based and toolkit products are fixed in 3.5.22.50, while Linux-based runtimes (including Raspberry Pi, PFC100/200, PLCnext and Virtual Control SL) must wait for 4.24.0.0, planned for December 2026. No exploitation was known when CISA assessed it, and researchers are withholding exploit details. Patch where you can (often via the device maker's firmware), and never expose CODESYS runtimes to untrusted networks: firewall, segment and put remote access behind an authenticated VPN. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>21-year-old Linux Netfilter IPv6 fragment bug can let crafted packets slip past host firewalls</title>
+      <link>https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html</link>
+      <guid isPermaLink="false">2026-12-04|https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html|21-year-old Linux Netfilter IPv6 fragment bug can let crafted packets slip past host firewalls</guid>
+      <pubDate>Fri, 04 Dec 2026 06:57:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.1 (Red Hat) · CVE-2026-139281] A flaw in Netfilter connection tracking's IPv6 fragment reassembly, present since kernel 2.6.15 in 2006, can let crafted IPv6 packets bypass firewall rules; Red Hat rates it 9.1 while Ubuntu calls it medium priority. Fixed stable kernels include 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65 and 7.3.6, and RHEL 8 shipped RHSA-2026:107608, but Debian stable releases were still listed as vulnerable. No attacks have been confirmed, though patch details have been public since August. Prioritise hosts whose own nftables/iptables rules are the only thing protecting a sensitive service, and consider disabling IPv6 where it is unused until you can update. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>'DevGating' PyPI malware splits its payload across two packages and only fires inside real dev environments</title>
+      <link>https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html</link>
+      <guid isPermaLink="false">2026-12-04|https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html|'DevGating' PyPI malware splits its payload across two packages and only fires inside real dev environments</guid>
+      <pubDate>Fri, 04 Dec 2026 06:56:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>Island researchers detail a PyPI campaign active since 25 September, spanning four waves and eight packages (including mailreader, confext, webreader, pafer, resion, pafex, colook and basic-crypt), that hides an encrypted pickle in one package and the loader in another published from a different account. The payload only decrypts when a requests/urllib3 module is already loaded, so isolated scanning or sandboxing of either package sees nothing, and it persists via a .pth file that survives uninstalling the package. Check environments and lockfiles for these names, hunt for unexpected .pth files in site-packages, and flag outbound traffic to npoint[.]io. The lesson for SCA tooling: judge packages in combination, not one file at a time. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Unpatched gemini-mcp-tool flaw lets a prompt-injected agent flip Gemini CLI into --yolo and run host commands</title>
+      <link>https://i10x.ai/news/gemini-mcp-tool-cve-2026-142216-model-argument-injection-yolo-no-fix</link>
+      <guid isPermaLink="false">2026-12-04|https://i10x.ai/news/gemini-mcp-tool-cve-2026-142216-model-argument-injection-yolo-no-fix|Unpatched gemini-mcp-tool flaw lets a prompt-injected agent flip Gemini CLI into --yolo and run host commands</guid>
+      <pubDate>Fri, 04 Dec 2026 06:55:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[High 7.5 (CVSS 3.1) / 7.7 (CVSS 4.0) · CVE-2026-142216] gemini-mcp-tool, an MCP server that lets Claude Code and other agents hand prompts to Google Gemini, passes its model parameter straight onto the Gemini CLI command line in all versions through 1.1.8. Hidden instructions in a web page, README or issue can get the agent to call ask-gemini or brainstorm with a value like --yolo, enabling auto-approve so Gemini can run shell commands and edit files without asking. There is no fixed release and no reported in-the-wild use. Find the server in your MCP configs, check whether GEMINI_MCP_BACKEND=gemini is set, set security.disableYoloMode to true in ~/.gemini/settings.json, stop auto-allowing those tools, or remove the server until it is fixed. (Source: i10x)</description>
+    </item>
+    <item>
+      <title>Update: NSA tells national security systems to speed up post-quantum migration after AI labs privately disclose crypto findings</title>
+      <link>https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html</link>
+      <guid isPermaLink="false">2026-12-04|https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html|Update: NSA tells national security systems to speed up post-quantum migration after AI labs privately disclose crypto findings</guid>
+      <pubDate>Fri, 04 Dec 2026 06:54:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>Following the AI-found lattice attack covered on 2 December, the NSA told owners and vendors of National Security Systems to accelerate their move to post-quantum cryptography after frontier AI companies privately disclosed discoveries affecting some cryptography in use today; a joint NSA, ONCD and CISA statement says this is not an immediate, widespread threat, and the affected algorithms were not named. Cloudflare and the UK NCSC say the published lattice research does not threaten deployed ML-KEM or ML-DSA. For defenders, the practical asks are unchanged but more urgent: inventory where you rely on public-key crypto and firmware signing, move TLS to 1.3 with post-quantum key exchange where supported, and design for crypto agility. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>American Bar Association website down for over a week after what it calls AI-powered malicious activity</title>
+      <link>https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/</link>
+      <guid isPermaLink="false">2026-12-04|https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/|American Bar Association website down for over a week after what it calls AI-powered malicious activity</guid>
+      <pubDate>Fri, 04 Dec 2026 06:53:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>The ABA took its website offline on 24 November after a high volume of what it describes as AI-powered malicious activity, and it remains down for remediation and testing with no restoration date. The ABA has not said how AI was used or whether data was taken; a claim of a breach and extortion demand made to BleepingComputer could not be verified. It is another example of organisations publicly attributing attack volume to AI tooling, so make sure rate limiting, bot management and alerting on web properties can cope with sudden, automated surges. (Source: BleepingComputer)</description>
+    </item>
     <item>
       <title>React2Keys: React2Shell mass exploitation looted 50,000+ credentials from Next.js hosts and 400+ organisations' pipelines</title>
       <link>https://www.securityweek.com/react2keys-campaign-steals-50000-credentials-via-react2shell-exploitation/</link>
@@ -646,70 +710,6 @@
       <pubDate>Sat, 21 Nov 2026 06:54:00 +0800</pubDate>
       <category>AI security</category>
       <description>Researchers from Waterloo, Zhejiang and KTH found that RL-based attack generators produce thousands of 'successful' injections that collapse into a handful of techniques, so agents hardened on them still fail against new ones. Their PIPETTE method groups attacks by technique, rewards novelty and trains agents to check each action against the user's request; on AgentDojo, off-the-shelf attacks succeeded under half a percent of the time with no loss in task completion. When buying AI red-team or guardrail services, ask how many distinct techniques were covered and how the agent holds up against attackers allowed hundreds of attempts. (Source: Help Net Security)</description>
-    </item>
-    <item>
-      <title>vCenter directory-service auth bypass was a Chinese APT zero-day for over two months before Broadcom's fix</title>
-      <link>https://www.securityweek.com/newly-patched-vmware-vcenter-flaw-exploited-as-zero-day-by-chinese-apt/</link>
-      <guid isPermaLink="false">2026-11-20|https://www.securityweek.com/newly-patched-vmware-vcenter-flaw-exploited-as-zero-day-by-chinese-apt/|vCenter directory-service auth bypass was a Chinese APT zero-day for over two months before Broadcom's fix</guid>
-      <pubDate>Fri, 20 Nov 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 9.8 · CVE-2026-123890] Mandiant says the suspected China-nexus group Armory Castle (formerly UNC5221) used a custom tool, Bonesaw, to abuse a VMware Directory Service flaw that turns an unauthenticated network request into an admin session. They then pulled SAML signing material, created an SSO admin, forged tokens, took the vCenter master key and moved on to ESXi; initial access in one case came through a BeyondTrust Remote Support zero-day. Fixes are in vCenter 9.1.1.0200, 9.0.2.0200 and 8.0 U3m, and there is no public patch for end-of-support 7.0. Patch now, and hunt for unexpected SSO admin accounts, forged SAML sessions and signs of LMDB theft. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>Update: clustered Cisco Expressway root RCE exploited soon after a public GitHub PoC, with AI-assisted pivot scripts</title>
-      <link>https://www.securityweek.com/hackers-exploit-cisco-expressway-vulnerability-soon-after-poc-release/</link>
-      <guid isPermaLink="false">2026-11-20|https://www.securityweek.com/hackers-exploit-cisco-expressway-vulnerability-soon-after-poc-release/|Update: clustered Cisco Expressway root RCE exploited soon after a public GitHub PoC, with AI-assisted pivot scripts</guid>
-      <pubDate>Fri, 20 Nov 2026 06:59:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 9.8 · CVE-2026-76466] Russian firm F6 investigated a breach where attackers rooted two internet-facing Expressway X15.5.3 cluster nodes, pivoted to two internal nodes, and ran custom Python scripts (with comments suggesting AI help) to map SMB shares, poke SQL Server and WinRM, and mine GitLab for credentials. Only clustered Expressway Core and Edge deployments are affected, and Cisco's advisory still does not mention exploitation. Upgrade to X15.5.20 (X14 and older must migrate); if you cannot yet, block TCP 4371-4372 to everything but trusted cluster peers and review the Erlang system logs. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>Update: Java4Shell probing begins as Cisco, Elastic, Red Hat, Atlassian and Siemens publish advisories</title>
-      <link>https://www.securityweek.com/java4shell-exploitation-attempts-begin-as-vendors-rush-out-advisories/</link>
-      <guid isPermaLink="false">2026-11-20|https://www.securityweek.com/java4shell-exploitation-attempts-begin-as-vendors-rush-out-advisories/|Update: Java4Shell probing begins as Cisco, Elastic, Red Hat, Atlassian and Siemens publish advisories</guid>
-      <pubDate>Fri, 20 Nov 2026 06:58:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical (Red Hat) · CVE-2026-114938] GreyNoise, watchTowr, Cloudflare and Previdian all report scanning and blind exploit attempts against the OpenJDK AVX-512 Base64 decoder bug, though no confirmed compromises yet; VulnCheck already offers a full RCE exploit to customers. Vendor status is uneven: Cisco lists more than a dozen affected products with no fix, Siemens says take Industrial Edge Management offline, Elastic says Elasticsearch 7.17.3+ is affected, and Keycloak shipped patched 26.8.2-3 images. Install patched JDK builds and restart Java services; where that is not yet possible, follow vendor workarounds such as disabling AVX-512 on Atlassian Data Center hosts. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>Update: PHP 8.5.13, 8.4.28, 8.3.37 and 8.2.36 land with fixes for 18 CVEs, including PHP-FPM request smuggling</title>
-      <link>https://www.bleepingcomputer.com/news/security/php-security-updates-fix-18-flaws-including-critical-rce-bugs</link>
-      <guid isPermaLink="false">2026-11-20|https://www.bleepingcomputer.com/news/security/php-security-updates-fix-18-flaws-including-critical-rce-bugs|Update: PHP 8.5.13, 8.4.28, 8.3.37 and 8.2.36 land with fixes for 18 CVEs, including PHP-FPM request smuggling</guid>
-      <pubDate>Fri, 20 Nov 2026 06:57:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[Critical 9.2 · CVE-2026-129289 · CVE-2026-129474 · CVE-2026-129496 · CVE-2026-126714 · CVE-2026-115560 · CVE-2026-129291 · CVE-2026-128090] The pre-announced PHP security release is out. The headline bug is a PHP-FPM request smuggling flaw (CVSS 9.2) that hits nginx, Apache, HAProxy or LSAPI setups reusing backend connections, alongside several use-after-free and session-handling RCEs and a PHAR signature downgrade; the PHP team says the critical ones need non-default or unusual configurations. Upgrade every supported branch now. Until then, set session.upload_progress.enabled=0, turn off persistent backend connections to PHP-FPM, and keep FPM/LSAPI listeners off untrusted networks. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>Drupal core: anonymous re-run of install.php can lead to site takeover or RCE</title>
-      <link>https://www.bleepingcomputer.com/news/security/drupal-patches-critical-rce-flaw-warns-exploits-may-surface-quickly/</link>
-      <guid isPermaLink="false">2026-11-20|https://www.bleepingcomputer.com/news/security/drupal-patches-critical-rce-flaw-warns-exploits-may-surface-quickly/|Drupal core: anonymous re-run of install.php can lead to site takeover or RCE</guid>
-      <pubDate>Fri, 20 Nov 2026 06:56:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[Critical · CVE-2026-132165 · CVE-2026-132166] Drupal fixed a critical core bug that lets an unauthenticated visitor trigger the installer again and take over the site or run code, plus a moderately critical gadget chain that needs admin rights and untrusted deserialization. The security team warned exploits could appear within hours or days. Upgrade to 10.6.22, 11.3.22 or 11.4.13; if you cannot, block /core/install.php at the web server and make sure the server cannot write to or chmod settings.php. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>Splunk fixes about 140 bugs across Enterprise, Enterprise Security and SOAR, five of them critical</title>
-      <link>https://www.securityweek.com/splunk-patches-nearly-140-flaws-across-three-core-products/</link>
-      <guid isPermaLink="false">2026-11-20|https://www.securityweek.com/splunk-patches-nearly-140-flaws-across-three-core-products/|Splunk fixes about 140 bugs across Enterprise, Enterprise Security and SOAR, five of them critical</guid>
-      <pubDate>Fri, 20 Nov 2026 06:55:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[Critical · CVE-2026-76536 · CVE-2026-76535 · CVE-2026-131202 · CVE-2026-131253 · CVE-2026-131287] Splunk Enterprise has two critical issues that let unauthenticated attackers read or change clustering configuration via an empty shared secret or run arbitrary SPL; Enterprise Security has an ess_admin-to-RCE chain; SOAR has two authenticated RCEs. No exploitation is reported. Upgrade Enterprise to 10.6.1, 10.4.5, 10.2.9, 10.0.12 or 9.4.17, Enterprise Security/PCI app to 8.7.0 and SOAR to 8.8.0, and make sure clustering shared secrets are actually set. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>Amazon decoys catch ARTEX-style agents hunting exposed LiteLLM, Dify, Langflow and RAGFlow installs for API keys</title>
-      <link>https://thehackernews.com/2026/11/amazon-uncovers-ai-agent-campaign.html</link>
-      <guid isPermaLink="false">2026-11-20|https://thehackernews.com/2026/11/amazon-uncovers-ai-agent-campaign.html|Amazon decoys catch ARTEX-style agents hunting exposed LiteLLM, Dify, Langflow and RAGFlow installs for API keys</guid>
-      <pubDate>Fri, 20 Nov 2026 06:54:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>[CVE-2025-3248 · CVE-2026-28797] Amazon's MadPot honeypots, posing as LLM apps, logged autonomous attacker agents (moderate confidence ARTEX, operated by China-linked groups) that found exposed AI gateways and apps, pulled provider keys via default LiteLLM master keys, open management endpoints, SSRF and leaked env/source-map files, then validated and pooled the keys. Cloudflare separately saw ARTEX abuse a stolen CI/CD API token to fire hundreds of database dump requests and plant artex-* Workers. Treat AI gateways as production: require auth, change default master keys, patch Langflow to 1.3.0+ and RAGFlow to 0.25.0+, scope and expire API tokens, rotate exposed keys and watch AI provider spend. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Nudge Security: business-platform AI agents mostly run on their creator's OAuth grants, so logs show the human</title>
-      <link>https://www.helpnetsecurity.com/2026/11/19/ai-agents-employee-credentials-nudge-security-report/</link>
-      <guid isPermaLink="false">2026-11-20|https://www.helpnetsecurity.com/2026/11/19/ai-agents-employee-credentials-nudge-security-report/|Nudge Security: business-platform AI agents mostly run on their creator's OAuth grants, so logs show the human</guid>
-      <pubDate>Fri, 20 Nov 2026 06:53:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>Telemetry in Nudge Security's 2026 AI adoption report shows the median organization with agents runs seven of them across multiple platforms such as Rovo, Zapier, ChatGPT Agents and Cursor Automations, usually borrowing an employee's OAuth token or API key rather than having their own identity. That makes agent actions indistinguishable from the employee's in audit logs and widens the blast radius of a stolen token. Inventory agents and whose access they use, prune unused AI OAuth grants, rotate any secret pasted into a prompt, and move agent identities under your IdP where possible. (Source: Help Net Security)</description>
     </item>
   </channel>
 </rss>

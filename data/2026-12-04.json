@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-04",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "WP Rocket unauthenticated RCE is under active attack; patch to 3.24.2 and hunt for planted files",
+      "cve": ["CVE-2026-125812"],
+      "severity": "Critical 9.8",
+      "summary": "Attackers began probing a critical remote code execution bug in the premium WP Rocket caching plugin on 25 November, with Wordfence blocking tens of thousands of attempts the following day. Every release before 3.24.2 is affected, but only on sites that have LazyLoad for CSS background images or Host Fonts Locally switched on (both off by default). Update to 3.24.2 now, then check wp-content, wp-content/uploads and wp-content/wp-rocket-config for unexpected wp-media-*.php files, because the patch does not remove anything already dropped. Also review logs for suspicious rocket_beacon requests and outbound connections to nip.io or trycloudflare.com tunnels.",
+      "source": "The Hacker News",
+      "published": "2026-12-01",
+      "url": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "Mitel confirms new MiCollab and MiVB SVI flaws are exploited, with no patch yet",
+      "cve": [],
+      "severity": "Critical (vendor rating)",
+      "summary": "Mitel's advisory MISA-2026-0015 says previously undisclosed vulnerabilities in MiCollab 10.3 (10.3.0.18) and earlier and MiVoice Business Solution Virtual Instance R2.1.0.9-2 and earlier are being actively exploited against systems reachable from untrusted networks. The flaws have no CVE IDs, no public PoC and are not yet in CISA KEV; fixes are still in development. This follows the separate MISA-2026-0012 flaws that CISA added to KEV on 25 November. Take these appliances off untrusted networks where possible, apply Mitel's hardening scripts (KB000129466) while accepting they disrupt some features, and look for new files under /pictures/ and unexpected outbound HTTPS.",
+      "source": "Daily CyberSecurity (SecurityOnline)",
+      "published": "2026-12-03",
+      "url": "https://securityonline.info/mitel-micollab-mivb-svi-zero-day-exploited/"
+    },
+    {
+      "category": "zero-day",
+      "title": "PLC2SHELL: critical pre-auth CODESYS runtime flaw puts PLCs from many vendors at risk",
+      "cve": ["CVE-2026-127148"],
+      "severity": "Critical 9.8",
+      "summary": "Limes Security's PLC2SHELL research found 11 CVEs in the CODESYS Control runtime embedded in PLCs from many manufacturers, led by CVE-2026-127148, which lets an attacker take over a controller without credentials. Windows-based and toolkit products are fixed in 3.5.22.50, while Linux-based runtimes (including Raspberry Pi, PFC100/200, PLCnext and Virtual Control SL) must wait for 4.24.0.0, planned for December 2026. No exploitation was known when CISA assessed it, and researchers are withholding exploit details. Patch where you can (often via the device maker's firmware), and never expose CODESYS runtimes to untrusted networks: firewall, segment and put remote access behind an authenticated VPN.",
+      "source": "The Hacker News",
+      "published": "2026-12-03",
+      "url": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "21-year-old Linux Netfilter IPv6 fragment bug can let crafted packets slip past host firewalls",
+      "cve": ["CVE-2026-139281"],
+      "severity": "Critical 9.1 (Red Hat)",
+      "summary": "A flaw in Netfilter connection tracking's IPv6 fragment reassembly, present since kernel 2.6.15 in 2006, can let crafted IPv6 packets bypass firewall rules; Red Hat rates it 9.1 while Ubuntu calls it medium priority. Fixed stable kernels include 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65 and 7.3.6, and RHEL 8 shipped RHSA-2026:107608, but Debian stable releases were still listed as vulnerable. No attacks have been confirmed, though patch details have been public since August. Prioritise hosts whose own nftables/iptables rules are the only thing protecting a sensitive service, and consider disabling IPv6 where it is unused until you can update.",
+      "source": "The Hacker News",
+      "published": "2026-12-03",
+      "url": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html"
+    },
+    {
+      "category": "appsec",
+      "title": "'DevGating' PyPI malware splits its payload across two packages and only fires inside real dev environments",
+      "cve": [],
+      "severity": "",
+      "summary": "Island researchers detail a PyPI campaign active since 25 September, spanning four waves and eight packages (including mailreader, confext, webreader, pafer, resion, pafex, colook and basic-crypt), that hides an encrypted pickle in one package and the loader in another published from a different account. The payload only decrypts when a requests/urllib3 module is already loaded, so isolated scanning or sandboxing of either package sees nothing, and it persists via a .pth file that survives uninstalling the package. Check environments and lockfiles for these names, hunt for unexpected .pth files in site-packages, and flag outbound traffic to npoint[.]io. The lesson for SCA tooling: judge packages in combination, not one file at a time.",
+      "source": "The Hacker News",
+      "published": "2026-12-03",
+      "url": "https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html"
+    },
+    {
+      "category": "ai",
+      "title": "Unpatched gemini-mcp-tool flaw lets a prompt-injected agent flip Gemini CLI into --yolo and run host commands",
+      "cve": ["CVE-2026-142216"],
+      "severity": "High 7.5 (CVSS 3.1) / 7.7 (CVSS 4.0)",
+      "summary": "gemini-mcp-tool, an MCP server that lets Claude Code and other agents hand prompts to Google Gemini, passes its model parameter straight onto the Gemini CLI command line in all versions through 1.1.8. Hidden instructions in a web page, README or issue can get the agent to call ask-gemini or brainstorm with a value like --yolo, enabling auto-approve so Gemini can run shell commands and edit files without asking. There is no fixed release and no reported in-the-wild use. Find the server in your MCP configs, check whether GEMINI_MCP_BACKEND=gemini is set, set security.disableYoloMode to true in ~/.gemini/settings.json, stop auto-allowing those tools, or remove the server until it is fixed.",
+      "source": "i10x",
+      "published": "2026-12-03",
+      "url": "https://i10x.ai/news/gemini-mcp-tool-cve-2026-142216-model-argument-injection-yolo-no-fix"
+    },
+    {
+      "category": "ai",
+      "title": "Update: NSA tells national security systems to speed up post-quantum migration after AI labs privately disclose crypto findings",
+      "cve": [],
+      "severity": "",
+      "summary": "Following the AI-found lattice attack covered on 2 December, the NSA told owners and vendors of National Security Systems to accelerate their move to post-quantum cryptography after frontier AI companies privately disclosed discoveries affecting some cryptography in use today; a joint NSA, ONCD and CISA statement says this is not an immediate, widespread threat, and the affected algorithms were not named. Cloudflare and the UK NCSC say the published lattice research does not threaten deployed ML-KEM or ML-DSA. For defenders, the practical asks are unchanged but more urgent: inventory where you rely on public-key crypto and firmware signing, move TLS to 1.3 with post-quantum key exchange where supported, and design for crypto agility.",
+      "source": "The Hacker News",
+      "published": "2026-12-03",
+      "url": "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html"
+    },
+    {
+      "category": "ai",
+      "title": "American Bar Association website down for over a week after what it calls AI-powered malicious activity",
+      "cve": [],
+      "severity": "",
+      "summary": "The ABA took its website offline on 24 November after a high volume of what it describes as AI-powered malicious activity, and it remains down for remediation and testing with no restoration date. The ABA has not said how AI was used or whether data was taken; a claim of a breach and extortion demand made to BleepingComputer could not be verified. It is another example of organisations publicly attributing attack volume to AI tooling, so make sure rate limiting, bot management and alerting on web properties can cope with sudden, automated surges.",
+      "source": "BleepingComputer",
+      "published": "2026-12-03",
+      "url": "https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/"
+    }
+  ]
+}
