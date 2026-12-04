@@ -6,7 +6,79 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>Update: Azure API Management flaw gets a CVE and joins CISA KEV alongside two PingIDM bugs</title>
+      <link>https://windowsforum.com/news/cisa-flags-three-exploited-vulnerabilities-in-azure-api-management-and-pingidm.455388/</link>
+      <guid isPermaLink="false">2026-12-05|https://windowsforum.com/news/cisa-flags-three-exploited-vulnerabilities-in-azure-api-management-and-pingidm.455388/|Update: Azure API Management flaw gets a CVE and joins CISA KEV alongside two PingIDM bugs</guid>
+      <pubDate>Sat, 05 Dec 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.8 (APIM), 9.3 (PingIDM) · CVE-2026-139934 · CVE-2026-80325 · CVE-2026-80326] CISA added three flaws to KEV on 4 December: an authorization bug in Azure API Management (CVE-2026-139934, CVSS 9.8) that Microsoft's 3 December advisory marks as exploited, and two authenticated PingIDM issues (CVSS 4.0 9.3) whose exploitation is so far backed only by the KEV listing. The APIM issue affects Classic Developer, Basic, Standard and Premium tiers; Microsoft fixed the platform on 19 November, so there is nothing to patch, but customers flagged in Service Health notices under tracking ID MZK9-GH0 should rotate APIM secrets and any Key Vault secrets APIM references, then review what those credentials could reach. PingIDM owners should check versions against advisory PingIDM-SECADV202607 (7.3 through 8.1 lines are listed) and apply its upgrade and configuration steps, since upgraded installs need a config change rather than just a new build. (Source: WindowsForum)</description>
+    </item>
+    <item>
+      <title>Acronis Backup plugin for cPanel/WHM exploited in targeted attacks; CISA adds it to KEV</title>
+      <link>https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/</link>
+      <guid isPermaLink="false">2026-12-05|https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/|Acronis Backup plugin for cPanel/WHM exploited in targeted attacks; CISA adds it to KEV</guid>
+      <pubDate>Sat, 05 Dec 2026 06:59:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[High · CVE-2026-87887] Acronis advisory SEC-12645 says an incorrect-authorization flaw in its Backup plugin for cPanel &amp; WHM, also present in the Plesk extension, has been used in limited, targeted attacks to let unprivileged remote users read sensitive data. CISA added it to KEV on 3 December with the standard two-week federal deadline. cPanel/WHM users on 1.9.4 should roll back to the hotfixed 1.9.3.1031 build, and Plesk users should move to build 1.8.12-659. Afterwards, look for unexpected edits to protection plans and unfamiliar pre/post commands in Backup Options, which Acronis names as compromise indicators. This is the second exploited Acronis cPanel plugin bug this year after CVE-2026-87886 in September. (Source: BleepingComputer)</description>
+    </item>
+    <item>
+      <title>TeamCity auth bypass lets anyone impersonate a build agent; watchTowr already sees exploit attempts</title>
+      <link>https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html</link>
+      <guid isPermaLink="false">2026-12-05|https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html|TeamCity auth bypass lets anyone impersonate a build agent; watchTowr already sees exploit attempts</guid>
+      <pubDate>Sat, 05 Dec 2026 06:58:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[Critical 9.1 · CVE-2026-136858] A flaw in every TeamCity On-Premises release lets an unauthenticated attacker with HTTP(S) access pose as a registered build agent, letting them hijack builds, collect secrets handed to the agent and tamper with artifacts. Exploitation needs a valid agent ID, but IDs start at 1 and are easy to guess, and watchTowr reports attempted exploitation shortly after disclosure. Upgrade to 2026.1.7, 2026.2.3 or 2026.3, or install JetBrains' security patch plugin (2021.2 and later) if a restart is not possible; TeamCity Cloud is already handled. As defence in depth, limit /app/agents and its subpaths at the reverse proxy to known build-agent source addresses. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>G.SKILL's official site served trojanized RGB software that backdoors a signed Electron app</title>
+      <link>https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/</link>
+      <guid isPermaLink="false">2026-12-05|https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/|G.SKILL's official site served trojanized RGB software that backdoors a signed Electron app</guid>
+      <pubDate>Sat, 05 Dec 2026 06:57:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>Download links on gskill.com were swapped to point at a lookalike domain, gskill[.]cfd (registered 1 December), which served a ZIP with an unsigned MSI posing as Trident Z Lighting Control. The installer drops the legitimately signed Twake Desktop app with a tampered app.asar, so the signed binary loads malicious JavaScript that persists at login, beacons to privatel11ayer[.]com and can run further code and payloads. It is unknown how long the links were altered or how many people installed it, and G.SKILL had not commented. Block gskill[.]cfd, privatel11ayer[.]com and 91.219.238[.]66, hunt for a TechMaxliteTechSoft install folder, and treat any machine that ran the installer as compromised, rotating credentials from a clean device. (Source: BleepingComputer)</description>
+    </item>
+    <item>
+      <title>Perplexity details an autonomous AI attacker that failed against it but breached two other companies</title>
+      <link>https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html</link>
+      <guid isPermaLink="false">2026-12-05|https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html|Perplexity details an autonomous AI attacker that failed against it but breached two other companies</guid>
+      <pubDate>Sat, 05 Dec 2026 06:56:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>Perplexity says an LLM-driven agent built on the open-source CAIRN harness hammered its platform in late October and early November, firing about 48,000 requests in 13 minutes across 40+ throwaway accounts and roughly 290 proxies while guessing API routes, probing S3 and trying SSRF via DNS rebinding to reach cloud metadata. It gained no access to Perplexity's internal systems or secrets, but the same operation compromised two unnamed firms: one through a live OAuth credential left in deleted git history, the other through an exposed management API on a demo environment. Defenders should scrub secrets from git history, retire or lock down demo environments, and validate outbound URLs at connection time to defeat rebinding. An exposed attacker server was reported at 185.87.121[.]140. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Max-severity Gemini CLI GitHub Actions flaw lets issue text drive commands on runners using old workflows</title>
+      <link>https://cybersecuritynews.com/gemini-cli-security-flaw</link>
+      <guid isPermaLink="false">2026-12-05|https://cybersecuritynews.com/gemini-cli-security-flaw|Max-severity Gemini CLI GitHub Actions flaw lets issue text drive commands on runners using old workflows</guid>
+      <pubDate>Sat, 05 Dec 2026 06:55:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[Critical 10.0 (CVSS 4.0) · CVE-2026-85259] Google disclosed GHSA-g6vw-c6rx-j9ph on 1 December: legacy workflows for Gemini CLI and the run-gemini-cli action pass issue titles and bodies into templates in a way that lets an outsider who can file an issue get commands run and files read on the runner. Revisions from 12 May 2026 onward are hardened, but updating the npm package does not touch workflow files you copied into your repos. No public PoC or exploitation was known as of 2 December. Search .github/workflows for run-gemini-cli, refresh copied templates, pin the action to a full commit SHA, drop --yolo and unneeded shell tools, set persist-credentials: false and minimal token scopes, and review past runs and rotate any tokens that may have been exposed. (Source: Cyber Security News)</description>
+    </item>
+    <item>
+      <title>Chrome will distrust ECDSA P-256 certificate authorities from March 2027 amid post-quantum warnings</title>
+      <link>https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/</link>
+      <guid isPermaLink="false">2026-12-05|https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/|Chrome will distrust ECDSA P-256 certificate authorities from March 2027 amid post-quantum warnings</guid>
+      <pubDate>Sat, 05 Dec 2026 06:54:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>Google says Chrome will stop trusting CA keys on ECDSA P-256 from 15 March 2027 and show full-page warnings for sites whose chains still use them; affected CAs have been notified. The move lands a day after the NSA urged faster post-quantum migration, citing AI companies' private disclosures about cryptographic weaknesses, though Google has not said the two are linked. BleepingComputer found P-256 CA chains on many major sites, so this is a broad operational change. Inventory certificate chains for P-256 CAs and replace them before March, and plan to move server keys and enable hybrid ML-KEM key exchange. (Source: BleepingComputer)</description>
+    </item>
+    <item>
+      <title>NVIDIA GPU driver use-after-free lets a GPU pod reach root on the host</title>
+      <link>https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html</link>
+      <guid isPermaLink="false">2026-12-05|https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html|NVIDIA GPU driver use-after-free lets a GPU pod reach root on the host</guid>
+      <pubDate>Sat, 05 Dec 2026 06:53:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[CVE-2026-47597] A use-after-free in the NVIDIA GPU kernel module can let code in a GPU-enabled container escalate to root on the underlying host, a direct risk to shared AI training and inference clusters. Fixed driver branches are 580.178.04, 595.91.07, 610.57.04 and 615.71.09. Update node drivers, prioritising multi-tenant Kubernetes GPU pools, and avoid running untrusted workloads on GPU nodes until they are patched. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Unpatched vLLM MoRIIO connector bug leaks data to unauthenticated remote users; PoC public</title>
+      <link>https://radar.offseq.com/threat/cve-2026-144769-information-disclosure-in-vllm-project-vllm-7a7b35cfeac075fc</link>
+      <guid isPermaLink="false">2026-12-05|https://radar.offseq.com/threat/cve-2026-144769-information-disclosure-in-vllm-project-vllm-7a7b35cfeac075fc|Unpatched vLLM MoRIIO connector bug leaks data to unauthenticated remote users; PoC public</guid>
+      <pubDate>Sat, 05 Dec 2026 06:52:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[Medium 6.9 (CVSS 4.0) · CVE-2026-144769] VulDB published an information disclosure flaw in vLLM's MoRIIO connector (validate_transfer_block_ids) affecting releases up to 0.31.0, reachable remotely without authentication, with proof-of-concept code public. There is no fixed release yet; a fix is pending in vllm-project/vllm pull request 66712, and no exploitation has been reported. If you run vLLM with the MoRIIO KV-transfer connector, keep that interface off untrusted networks and track the PR for a patched release. (Source: OffSeq Threat Radar)</description>
+    </item>
     <item>
       <title>WP Rocket unauthenticated RCE is under active attack; patch to 3.24.2 and hunt for planted files</title>
       <link>https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html</link>
@@ -654,62 +726,6 @@
       <pubDate>Sun, 22 Nov 2026 06:55:00 +0800</pubDate>
       <category>AI security</category>
       <description>Bell Canada told enterprise customers that an intruder it calls an 'agentic' threat actor accessed a pre-production environment of its Maximo network-provisioning system on November 17. The data included business contact details, ticket titles and some network-element IP addresses, but Bell says no credentials or sensitive personal information; services were not affected. Bell has not named the actor, explained what 'agentic' means, or said how many customers were hit, and is sharing IOCs privately with customers and the Canadian Centre for Cyber Security. Bell enterprise customers should get those IOCs and watch for phishing that uses the leaked ticket context; everyone else should treat pre-production systems holding real customer data as production. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>'FastUnlock': public PoC uses Narrator at the Windows lock screen to run programs on a stolen, locked PC; no patch yet</title>
-      <link>https://thehackernews.com/2026/11/new-unpatched-windows-0-day-fastunlock.html</link>
-      <guid isPermaLink="false">2026-11-21|https://thehackernews.com/2026/11/new-unpatched-windows-0-day-fastunlock.html|'FastUnlock': public PoC uses Narrator at the Windows lock screen to run programs on a stolen, locked PC; no patch yet</guid>
-      <pubDate>Sat, 21 Nov 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Unpatched, PoC public] A researcher posting as 'Nightmare Eclipse' released a GitHub proof of concept that abuses Narrator and the Microsoft-account recovery options on the lock screen to launch programs under a limited built-in account, and ThreatLocker confirmed it works. It needs physical access, and TPM-only BitLocker does not help because the drive is already unlocked at the lock screen. There is no CVE or fix and no sign of real-world use yet. Add a BitLocker startup PIN on sensitive laptops, have users shut down or hibernate rather than lock when a device leaves their hands, and watch for a Microsoft update. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Linux KVM use-after-free on AMD hosts with nested virtualization lets a guest reach host memory</title>
-      <link>https://thehackernews.com/2026/11/new-linux-kvm-flaw-cve-2026-99312-lets.html</link>
-      <guid isPermaLink="false">2026-11-21|https://thehackernews.com/2026/11/new-linux-kvm-flaw-cve-2026-99312-lets.html|Linux KVM use-after-free on AMD hosts with nested virtualization lets a guest reach host memory</guid>
-      <pubDate>Sat, 21 Nov 2026 06:59:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[High 8.8 · CVE-2026-99312] A dangling pointer left after a nested VM is stopped lets a guest touch freed host memory on AMD KVM hosts with nested virtualization on, which is the kvm_amd default; Intel hosts are not affected. The bug came in with a 2022 fix and was found by Terra Security via DigitalOcean's bug bounty; no exploit is public. Upstream fixes are in 7.3.5, 6.18.64 and 6.12.118, but Debian, Ubuntu and RHEL 9/10 packages were not yet fixed at publication. Patch and reboot hosts (guest updates do nothing), or set kvm_amd nested=0 until a kernel is available. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Amazon: China-nexus operators let Cairn AI agents find and exploit a MONAI Label zero-day to root a university server</title>
-      <link>https://www.bleepingcomputer.com/news/security/hackers-use-autonomous-ai-tool-cairn-to-find-zero-day-take-over-server/</link>
-      <guid isPermaLink="false">2026-11-21|https://www.bleepingcomputer.com/news/security/hackers-use-autonomous-ai-tool-cairn-to-find-zero-day-take-over-server/|Amazon: China-nexus operators let Cairn AI agents find and exploit a MONAI Label zero-day to root a university server</guid>
-      <pubDate>Sat, 21 Nov 2026 06:58:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>Amazon Threat Intelligence found a publicly exposed instance of the open-source Cairn pentest framework and traced a September campaign against East Asian universities in which autonomous agents went from mapping an API to a working path-traversal file write in MONAI Label in about 11 minutes, then got a root reverse shell via sitecustomize.py. The agents spent hours on failed Redis, Log4Shell, SSRF and credential-spray attempts without human steering. MONAI Label shipped a fix on November 18 (GHSA-qc22-rmgc-vg94); update it and keep AI/ML tooling off the internet. Reported source IPs include 142.4.98[.]145 and 142.4.107[.]34. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>Depthfirst publishes PoCs turning low-privilege database accounts into OS code execution on PostgreSQL, MySQL, Oracle and ClickHouse</title>
-      <link>https://thehackernews.com/2026/11/researcher-demonstrates-database-rce.html</link>
-      <guid isPermaLink="false">2026-11-21|https://thehackernews.com/2026/11/researcher-demonstrates-database-rce.html|Depthfirst publishes PoCs turning low-privilege database accounts into OS code execution on PostgreSQL, MySQL, Oracle and ClickHouse</guid>
-      <pubDate>Sat, 21 Nov 2026 06:57:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[Oracle Text 9.9 · CVE-2026-116331 · CVE-2026-101786 · CVE-2026-114819 · CVE-2026-91609] Researcher Zheng Yu showed that accounts with only object or temp-table creation rights can reach code execution on PostgreSQL (fixed in 18.7, 17.12, 16.16, 15.20, 14.25) and MySQL 26.7.0-26.7.1, and that two Oracle bugs in Oracle Text and ORDS GraphQL chain into an unauthenticated attack; ClickHouse fixed a similar issue without a CVE. No in-the-wild use is reported, but the proofs of concept are public. Apply the October and November fixes, strip the TEMPORARY privilege and temp-table rights from app accounts that do not need them, and keep ORDS endpoints off the internet. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Intruder on an N-able cloud server knocks out Mail Assure and SpamExperts management in three regions</title>
-      <link>https://thehackernews.com/2026/11/n-able-confirms-hackers-accessed-cloud.html</link>
-      <guid isPermaLink="false">2026-11-21|https://thehackernews.com/2026/11/n-able-confirms-hackers-accessed-cloud.html|Intruder on an N-able cloud server knocks out Mail Assure and SpamExperts management in three regions</guid>
-      <pubDate>Sat, 21 Nov 2026 06:56:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>N-able confirmed unauthorized access to one server, with the management portals, APIs, quarantine and logging for Mail Assure and SpamExperts Hosted Cloud down in the Americas, APAC and Europe since November 16; mail filtering itself kept running. The company says it has no evidence of customer data or mailbox access so far and that this is separate from the recent N-central flaws. MSPs and customers on these services should watch for N-able's guidance, expect blind spots in quarantine and logs, and be ready to rotate any API credentials tied to the platform. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Signal now blocks OS-level AI agents like Siri and Gemini from reading chats unless the user opts in</title>
-      <link>https://www.theregister.com/security/2026/11/20/signal-slams-door-on-prying-ai-agents-to-protect-privacy/5311466</link>
-      <guid isPermaLink="false">2026-11-21|https://www.theregister.com/security/2026/11/20/signal-slams-door-on-prying-ai-agents-to-protect-privacy/5311466|Signal now blocks OS-level AI agents like Siri and Gemini from reading chats unless the user opts in</guid>
-      <pubDate>Sat, 21 Nov 2026 06:55:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>Signal's iOS and Android apps now block screenshots by default, which stops on-device assistants that read the screen from seeing messages; users can turn it off after a warning. Signal says this is only a partial fix because agents may read app data from the file system, and it cannot yet do the same on macOS. For defenders, it is a reminder to inventory which OS assistants and agents have screen or data access on managed devices and to restrict them for sensitive apps. (Source: The Register)</description>
-    </item>
-    <item>
-      <title>Research: automated prompt-injection red teams mostly rediscover the same trick; PIPETTE rewards new techniques instead</title>
-      <link>https://www.helpnetsecurity.com/2026/11/20/ai-prompt-injection-red-team/</link>
-      <guid isPermaLink="false">2026-11-21|https://www.helpnetsecurity.com/2026/11/20/ai-prompt-injection-red-team/|Research: automated prompt-injection red teams mostly rediscover the same trick; PIPETTE rewards new techniques instead</guid>
-      <pubDate>Sat, 21 Nov 2026 06:54:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>Researchers from Waterloo, Zhejiang and KTH found that RL-based attack generators produce thousands of 'successful' injections that collapse into a handful of techniques, so agents hardened on them still fail against new ones. Their PIPETTE method groups attacks by technique, rewards novelty and trains agents to check each action against the user's request; on AgentDojo, off-the-shelf attacks succeeded under half a percent of the time with no loss in task completion. When buying AI red-team or guardrail services, ask how many distinct techniques were covered and how the agent holds up against attackers allowed hundreds of attempts. (Source: Help Net Security)</description>
     </item>
   </channel>
 </rss>

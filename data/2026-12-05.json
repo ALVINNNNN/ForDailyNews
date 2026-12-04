@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-05",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Update: Azure API Management flaw gets a CVE and joins CISA KEV alongside two PingIDM bugs",
+      "cve": ["CVE-2026-139934", "CVE-2026-80325", "CVE-2026-80326"],
+      "severity": "Critical 9.8 (APIM), 9.3 (PingIDM)",
+      "summary": "CISA added three flaws to KEV on 4 December: an authorization bug in Azure API Management (CVE-2026-139934, CVSS 9.8) that Microsoft's 3 December advisory marks as exploited, and two authenticated PingIDM issues (CVSS 4.0 9.3) whose exploitation is so far backed only by the KEV listing. The APIM issue affects Classic Developer, Basic, Standard and Premium tiers; Microsoft fixed the platform on 19 November, so there is nothing to patch, but customers flagged in Service Health notices under tracking ID MZK9-GH0 should rotate APIM secrets and any Key Vault secrets APIM references, then review what those credentials could reach. PingIDM owners should check versions against advisory PingIDM-SECADV202607 (7.3 through 8.1 lines are listed) and apply its upgrade and configuration steps, since upgraded installs need a config change rather than just a new build.",
+      "source": "WindowsForum",
+      "published": "2026-12-04",
+      "url": "https://windowsforum.com/news/cisa-flags-three-exploited-vulnerabilities-in-azure-api-management-and-pingidm.455388/"
+    },
+    {
+      "category": "zero-day",
+      "title": "Acronis Backup plugin for cPanel/WHM exploited in targeted attacks; CISA adds it to KEV",
+      "cve": ["CVE-2026-87887"],
+      "severity": "High",
+      "summary": "Acronis advisory SEC-12645 says an incorrect-authorization flaw in its Backup plugin for cPanel & WHM, also present in the Plesk extension, has been used in limited, targeted attacks to let unprivileged remote users read sensitive data. CISA added it to KEV on 3 December with the standard two-week federal deadline. cPanel/WHM users on 1.9.4 should roll back to the hotfixed 1.9.3.1031 build, and Plesk users should move to build 1.8.12-659. Afterwards, look for unexpected edits to protection plans and unfamiliar pre/post commands in Backup Options, which Acronis names as compromise indicators. This is the second exploited Acronis cPanel plugin bug this year after CVE-2026-87886 in September.",
+      "source": "BleepingComputer",
+      "published": "2026-12-04",
+      "url": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/"
+    },
+    {
+      "category": "appsec",
+      "title": "TeamCity auth bypass lets anyone impersonate a build agent; watchTowr already sees exploit attempts",
+      "cve": ["CVE-2026-136858"],
+      "severity": "Critical 9.1",
+      "summary": "A flaw in every TeamCity On-Premises release lets an unauthenticated attacker with HTTP(S) access pose as a registered build agent, letting them hijack builds, collect secrets handed to the agent and tamper with artifacts. Exploitation needs a valid agent ID, but IDs start at 1 and are easy to guess, and watchTowr reports attempted exploitation shortly after disclosure. Upgrade to 2026.1.7, 2026.2.3 or 2026.3, or install JetBrains' security patch plugin (2021.2 and later) if a restart is not possible; TeamCity Cloud is already handled. As defence in depth, limit /app/agents and its subpaths at the reverse proxy to known build-agent source addresses.",
+      "source": "The Hacker News",
+      "published": "2026-12-03",
+      "url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html"
+    },
+    {
+      "category": "appsec",
+      "title": "G.SKILL's official site served trojanized RGB software that backdoors a signed Electron app",
+      "cve": [],
+      "severity": "",
+      "summary": "Download links on gskill.com were swapped to point at a lookalike domain, gskill[.]cfd (registered 1 December), which served a ZIP with an unsigned MSI posing as Trident Z Lighting Control. The installer drops the legitimately signed Twake Desktop app with a tampered app.asar, so the signed binary loads malicious JavaScript that persists at login, beacons to privatel11ayer[.]com and can run further code and payloads. It is unknown how long the links were altered or how many people installed it, and G.SKILL had not commented. Block gskill[.]cfd, privatel11ayer[.]com and 91.219.238[.]66, hunt for a TechMaxliteTechSoft install folder, and treat any machine that ran the installer as compromised, rotating credentials from a clean device.",
+      "source": "BleepingComputer",
+      "published": "2026-12-04",
+      "url": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/"
+    },
+    {
+      "category": "ai",
+      "title": "Perplexity details an autonomous AI attacker that failed against it but breached two other companies",
+      "cve": [],
+      "severity": "",
+      "summary": "Perplexity says an LLM-driven agent built on the open-source CAIRN harness hammered its platform in late October and early November, firing about 48,000 requests in 13 minutes across 40+ throwaway accounts and roughly 290 proxies while guessing API routes, probing S3 and trying SSRF via DNS rebinding to reach cloud metadata. It gained no access to Perplexity's internal systems or secrets, but the same operation compromised two unnamed firms: one through a live OAuth credential left in deleted git history, the other through an exposed management API on a demo environment. Defenders should scrub secrets from git history, retire or lock down demo environments, and validate outbound URLs at connection time to defeat rebinding. An exposed attacker server was reported at 185.87.121[.]140.",
+      "source": "The Hacker News",
+      "published": "2026-12-03",
+      "url": "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html"
+    },
+    {
+      "category": "ai",
+      "title": "Max-severity Gemini CLI GitHub Actions flaw lets issue text drive commands on runners using old workflows",
+      "cve": ["CVE-2026-85259"],
+      "severity": "Critical 10.0 (CVSS 4.0)",
+      "summary": "Google disclosed GHSA-g6vw-c6rx-j9ph on 1 December: legacy workflows for Gemini CLI and the run-gemini-cli action pass issue titles and bodies into templates in a way that lets an outsider who can file an issue get commands run and files read on the runner. Revisions from 12 May 2026 onward are hardened, but updating the npm package does not touch workflow files you copied into your repos. No public PoC or exploitation was known as of 2 December. Search .github/workflows for run-gemini-cli, refresh copied templates, pin the action to a full commit SHA, drop --yolo and unneeded shell tools, set persist-credentials: false and minimal token scopes, and review past runs and rotate any tokens that may have been exposed.",
+      "source": "Cyber Security News",
+      "published": "2026-12-02",
+      "url": "https://cybersecuritynews.com/gemini-cli-security-flaw"
+    },
+    {
+      "category": "ai",
+      "title": "Chrome will distrust ECDSA P-256 certificate authorities from March 2027 amid post-quantum warnings",
+      "cve": [],
+      "severity": "",
+      "summary": "Google says Chrome will stop trusting CA keys on ECDSA P-256 from 15 March 2027 and show full-page warnings for sites whose chains still use them; affected CAs have been notified. The move lands a day after the NSA urged faster post-quantum migration, citing AI companies' private disclosures about cryptographic weaknesses, though Google has not said the two are linked. BleepingComputer found P-256 CA chains on many major sites, so this is a broad operational change. Inventory certificate chains for P-256 CAs and replace them before March, and plan to move server keys and enable hybrid ML-KEM key exchange.",
+      "source": "BleepingComputer",
+      "published": "2026-12-04",
+      "url": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/"
+    },
+    {
+      "category": "ai",
+      "title": "NVIDIA GPU driver use-after-free lets a GPU pod reach root on the host",
+      "cve": ["CVE-2026-47597"],
+      "severity": "",
+      "summary": "A use-after-free in the NVIDIA GPU kernel module can let code in a GPU-enabled container escalate to root on the underlying host, a direct risk to shared AI training and inference clusters. Fixed driver branches are 580.178.04, 595.91.07, 610.57.04 and 615.71.09. Update node drivers, prioritising multi-tenant Kubernetes GPU pools, and avoid running untrusted workloads on GPU nodes until they are patched.",
+      "source": "The Hacker News",
+      "published": "2026-12-03",
+      "url": "https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html"
+    },
+    {
+      "category": "ai",
+      "title": "Unpatched vLLM MoRIIO connector bug leaks data to unauthenticated remote users; PoC public",
+      "cve": ["CVE-2026-144769"],
+      "severity": "Medium 6.9 (CVSS 4.0)",
+      "summary": "VulDB published an information disclosure flaw in vLLM's MoRIIO connector (validate_transfer_block_ids) affecting releases up to 0.31.0, reachable remotely without authentication, with proof-of-concept code public. There is no fixed release yet; a fix is pending in vllm-project/vllm pull request 66712, and no exploitation has been reported. If you run vLLM with the MoRIIO KV-transfer connector, keep that interface off untrusted networks and track the PR for a patched release.",
+      "source": "OffSeq Threat Radar",
+      "published": "2026-12-04",
+      "url": "https://radar.offseq.com/threat/cve-2026-144769-information-disclosure-in-vllm-project-vllm-7a7b35cfeac075fc"
+    }
+  ]
+}
