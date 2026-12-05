@@ -6,7 +6,55 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>Eight OpenEMR flaws exploited within a day of disclosure for credential theft, web shells and an SSH backdoor</title>
+      <link>https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/</link>
+      <guid isPermaLink="false">2026-12-06|https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/|Eight OpenEMR flaws exploited within a day of disclosure for credential theft, web shells and an SSH backdoor</guid>
+      <pubDate>Sun, 06 Dec 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Exploited · CVE-2026-124469 · CVE-2026-32238] VulnCheck's honeypots logged 1,053 attacks on OpenEMR between November 9 and 27 from 14 IPs in seven countries, starting one day after a large batch of new CVEs was published; eight vulnerabilities were targeted, and attackers grabbed database credentials and dropped PHP shells within minutes. One operator chained CVE-2026-124469 and CVE-2026-32238 to install a multi-architecture implant that adds an SSH backdoor. The flaws were not in CISA KEV at the time of reporting. Upgrade to OpenEMR 8.5.0, keep instances off the open internet if you cannot patch yet, and hunt exposed servers for web shells and unknown SSH keys. (Source: BleepingComputer)</description>
+    </item>
+    <item>
+      <title>Veeam Service Provider Console flaws patched in August are now reported exploited</title>
+      <link>https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/</link>
+      <guid isPermaLink="false">2026-12-06|https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/|Veeam Service Provider Console flaws patched in August are now reported exploited</guid>
+      <pubDate>Sun, 06 Dec 2026 06:59:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Exploited · CVE-2026-58072 · CVE-2026-58073] Canada's Cyber Centre updated its Veeam advisory on December 2 to warn of open-source reports that two Veeam Service Provider Console flaws are being actively exploited, and the EU vulnerability database added both to its known-exploited list on November 23. Veeam fixed them in August in VSPC 9.3.0.35057. MSPs and anyone running VSPC should confirm they are on that build or later and review console servers for signs of compromise, since backup consoles are a favourite ransomware pivot. (Source: SecurityWeek)</description>
+    </item>
+    <item>
+      <title>OpenMage LTS (Magento 1 fork) media-update flaw abused to plant a web shell on a live store</title>
+      <link>https://gbhackers.com/openmage-magento-zero-day-vulnerability/</link>
+      <guid isPermaLink="false">2026-12-06|https://gbhackers.com/openmage-magento-zero-day-vulnerability/|OpenMage LTS (Magento 1 fork) media-update flaw abused to plant a web shell on a live store</guid>
+      <pubDate>Sun, 06 Dec 2026 06:58:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[CVSS 6.6 (7.2 in some setups)] OpenMage's product-media API trusted stored gallery filenames and only checked declared file types, so a privileged API user could write files outside the media directory and reach code execution if the server runs them. Maintainers confirmed one store on 20.19.1 was backdoored, with SQL injection used to tamper with gallery data first; no CVE has been assigned (advisory GHSA-qjwx-wccq-qmj5). Update to 20.18.6, 20.19.4 or 21.0.0-beta7, strip media-update rights from API roles that don't need them, make sure PHP cannot execute in the media directory (Nginx needs its own rule), and look for stray PHP files before assuming you are clean. (Source: GBHackers)</description>
+    </item>
+    <item>
+      <title>Device-code phishing registered 468 rogue Windows devices across 305 Entra ID tenants in November</title>
+      <link>https://bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants</link>
+      <guid isPermaLink="false">2026-12-06|https://bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants|Device-code phishing registered 468 rogue Windows devices across 305 Entra ID tenants in November</guid>
+      <pubDate>Sun, 06 Dec 2026 06:57:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>Huntress tracked an ongoing campaign that tricks users into typing an attacker's device code on Microsoft's genuine sign-in page, then uses the tokens to join a fake Windows device to Entra ID and mint a Primary Refresh Token, keeping access even after a password reset. Rogue devices typically follow an 'MH-' plus 16 hex character naming pattern and report Windows build 10.0.19041.928, consistent with the public ROADtools kit; the apparent goal is data from OneDrive, SharePoint and Exchange. Delete the rogue device before revoking sessions and resetting credentials, block device-code flow with Conditional Access where it isn't needed, and restrict who can register devices. (Source: BleepingComputer)</description>
+    </item>
+    <item>
+      <title>Unpatched Bito AI code-review extension lets any website read files and run commands on a developer's machine</title>
+      <link>https://www.akamai.com/blog/security-research/akamai-bito-flaw-950k-installs-command-execution</link>
+      <guid isPermaLink="false">2026-12-06|https://www.akamai.com/blog/security-research/akamai-bito-flaw-950k-installs-command-execution|Unpatched Bito AI code-review extension lets any website read files and run commands on a developer's machine</guid>
+      <pubDate>Sun, 06 Dec 2026 06:56:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[Critical (no fix)] Akamai found that Bito's 'AI Code Reviews' extension for VS Code and Cursor (versions 1.6.8 and 1.7.0, 950,000+ installs) runs an unauthenticated local HTTP server with a permissive CORS policy, exposing path-traversal file read/write and command injection to web pages that find its port. That puts source code, SSH keys, API keys and the Bito session token at risk, and the stolen token survived sign-out in testing. Bito has not responded or shipped a fix after 177 days, so uninstall the extension, ask Bito to revoke tokens, rotate secrets in workspaces it touched, and check Git hooks and shell start-up files for tampering. (Source: Akamai)</description>
+    </item>
+    <item>
+      <title>AWS honeypots: exploit attempts on AI software up about 800% this year, with new sensors hit in 107 minutes</title>
+      <link>https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence</link>
+      <guid isPermaLink="false">2026-12-06|https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence|AWS honeypots: exploit attempts on AI software up about 800% this year, with new sensors hit in 107 minutes</guid>
+      <pubDate>Sun, 06 Dec 2026 06:55:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>AWS's MadPot decoy network saw exploit attempts against known CVEs in AI software climb from roughly 680,000 in Q1 2026 to 6.2 million in Q3, while the median time for an AI-targeted exploit to reach a fresh sensor fell to 107 minutes. On a decoy MCP server, what AWS assesses with moderate confidence was an AI agent read the tool list, stole credentials, set up persistence and ran 94 actions in 12.7 minutes; another actor tried to plant MCP tool definitions with hidden instructions. Treat model servers, inference APIs and MCP endpoints as production assets: require authentication, keep self-hosted model servers off the internet, pin and vet tool definitions, and log model invocations per identity. (Source: Amazon (AWS))</description>
+    </item>
     <item>
       <title>Update: Azure API Management flaw gets a CVE and joins CISA KEV alongside two PingIDM bugs</title>
       <link>https://windowsforum.com/news/cisa-flags-three-exploited-vulnerabilities-in-azure-api-management-and-pingidm.455388/</link>
@@ -678,54 +726,6 @@
       <pubDate>Mon, 23 Nov 2026 06:58:00 +0800</pubDate>
       <category>AI security</category>
       <description>A Commission spokesperson confirmed a cyber campaign first detected on October 22 was carried out with AI tools; an EU official told Politico that CERT-EU identified the public ARTEX AI pentest framework, which the Commission itself declined to name. Sysper (pay, leave, timesheets), MyPMO (medical reimbursements) and translation services were disrupted for roughly ten days, and Sysper went down again on November 18; the Commission says it has no evidence of a staff-wide data breach but has not said whether any personal data was taken. Defenders should treat ARTEX-style agent tooling as a real intrusion accelerator: shrink exposed attack surface on internal HR and business apps, alert on rapid automated recon and exploitation, and follow CERT-EU's earlier ARTEX guidance. (Source: The Brussels Times)</description>
-    </item>
-    <item>
-      <title>Attackers abused a Microsoft Entra Connect Health API flaw to read tenant metadata; fixed server-side</title>
-      <link>https://www.bleepingcomputer.com/news/security/microsoft-entra-connect-health-flaw-exploited-to-steal-tenant-data/</link>
-      <guid isPermaLink="false">2026-11-22|https://www.bleepingcomputer.com/news/security/microsoft-entra-connect-health-flaw-exploited-to-steal-tenant-data/|Attackers abused a Microsoft Entra Connect Health API flaw to read tenant metadata; fixed server-side</guid>
-      <pubDate>Sun, 22 Nov 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Exploited] Microsoft is notifying admins that a bug in the Entra Connect Health API, introduced in July and found on November 9, was exploited for read-only access to tenant-level data such as admin and technical contact emails, tenant IDs, domains, license tier and sync status. A server-side fix went out on November 19; Microsoft says no passwords, tokens or valid keys were exposed and customers do not need to patch anything. It has not said who was behind it or how many tenants were hit, and MSPs report notices for multiple customers. Expect targeted phishing at the exposed admin addresses: enforce phishing-resistant MFA on privileged accounts and review Entra sign-in and audit logs plus Connect Health settings. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>Update: CISA puts vCenter, Apache Roller, Cisco Expressway and an old SAP NetWeaver bug in KEV, due November 23</title>
-      <link>https://thehackernews.com/2026/11/hackers-exploit-critical-vmware-cisco.html</link>
-      <guid isPermaLink="false">2026-11-22|https://thehackernews.com/2026/11/hackers-exploit-critical-vmware-cisco.html|Update: CISA puts vCenter, Apache Roller, Cisco Expressway and an old SAP NetWeaver bug in KEV, due November 23</guid>
-      <pubDate>Sun, 22 Nov 2026 06:59:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[KEV · CVE-2026-123890 · CVE-2026-129448 · CVE-2026-76466 · CVE-2025-42884] CISA added four exploited flaws to KEV on November 20: the vCenter auth bypass tied to the Armory Castle espionage group (CVSS 9.8), the pre-auth Apache Roller XML-RPC deserialization RCE (9.8), the Cisco Expressway hard-coded credential root RCE (9.8), and a 2025 SAP NetWeaver Enterprise Portal JNDI injection (6.5). The first three were covered earlier this week; the SAP entry is new, though the article notes no public reporting on how it is being exploited. Federal agencies must remediate by November 23, so treat any unpatched instance of these four as urgent, and apply SAP's November 2025 fix if you have not. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Ruby2Shell: one-byte heap overflow in Ruby case conversion reachable pre-auth via Rails and Sinatra; upgrade Ruby</title>
-      <link>https://www.securityweek.com/ruby-patches-ruby2shell-vulnerability-that-could-lead-to-rce/</link>
-      <guid isPermaLink="false">2026-11-22|https://www.securityweek.com/ruby-patches-ruby2shell-vulnerability-that-could-lead-to-rce/|Ruby2Shell: one-byte heap overflow in Ruby case conversion reachable pre-auth via Rails and Sinatra; upgrade Ruby</guid>
-      <pubDate>Sun, 22 Nov 2026 06:58:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[High 7.4 · CVE-2026-132825] Ruby 4.0.10, 3.4.13 and 3.3.14 fix seven memory-safety bugs in the regex engine and string case mapping, led by Ruby2Shell, an off-by-one heap write when changing case in legacy single-byte encodings such as ISO-8859-1. Researchers say unauthenticated requests can reach it in default Rails and classic Sinatra apps through method-override middleware; versions back to 2.4.0 are affected and EOL 3.2 and older get no fix. No attacks are reported and experts expect real-world RCE to be hard, but a PoC release is planned. Upgrade Ruby, rebuild container images, restart app servers and workers, and check products that bundle their own Ruby (GitLab, GitHub Enterprise Server, Mastodon, Discourse and others) for fixed releases. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>Spring's November fixes include a CVSS 9.8 SpEL injection in Spring Security and filter injection bugs in Spring AI</title>
-      <link>https://securityonline.info/spring-security-vulnerabilities-november-2026/</link>
-      <guid isPermaLink="false">2026-11-22|https://securityonline.info/spring-security-vulnerabilities-november-2026/|Spring's November fixes include a CVSS 9.8 SpEL injection in Spring Security and filter injection bugs in Spring AI</guid>
-      <pubDate>Sun, 22 Nov 2026 06:57:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[Critical 9.8 · CVE-2026-59273 · CVE-2026-59367 · CVE-2026-123886 · CVE-2026-59378 · CVE-2026-59369 · CVE-2026-59361] The Spring team's November release fixes a batch of flaws; the worst, CVE-2026-59273, is a SpEL injection in Spring Security Web's ELRequestMatcher that can give pre-auth code execution when raw user input reaches the matcher. Others include a fixed admin password in the spring-ldap-test embedded LDAP server that listens on all interfaces (9.4), SpEL injection via Spring Data Elasticsearch @Query (8.8), an Actuator health-path login bypass (8.2), and vector-store filter injection in Spring AI. None are reported exploited. Update to Spring Security 7.1.3/7.0.9, Spring Data Elasticsearch 6.1.3/6.0.9 and Spring AI 2.0.3 (or the matching patched lines), and make sure test LDAP servers are never reachable from untrusted networks. (Source: SecurityOnline)</description>
-    </item>
-    <item>
-      <title>One malicious webpage let researchers pull Meta Muse chats, memories and stored credentials; Meta fixed it</title>
-      <link>https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html</link>
-      <guid isPermaLink="false">2026-11-22|https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html|One malicious webpage let researchers pull Meta Muse chats, memories and stored credentials; Meta fixed it</guid>
-      <pubDate>Sun, 22 Nov 2026 06:56:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>NebuSec showed that when Meta's Muse agent browsed an attacker's page, it could send the user's conversation history and saved memories to an outside server without any approval prompt, getting past the Sentinel egress gate. Chaining a bug in Muse's built-in browser with a shared Linux kernel flaw gave root on the user's cloud VM, reaching the credentials Muse holds for connected accounts. This was a lab demonstration, not an in-the-wild attack, and the researchers say every issue was fixed before publication, though Meta has not confirmed it publicly. For teams running browsing agents, it is a reminder to keep credentials out of the agent's runtime and not to trust a single egress filter. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Bell Canada says an 'agentic' threat actor got into a pre-production Maximo system and took enterprise customer data</title>
-      <link>https://www.bleepingcomputer.com/news/security/bell-canada-says-agentic-hacker-stole-enterprise-customer-data/</link>
-      <guid isPermaLink="false">2026-11-22|https://www.bleepingcomputer.com/news/security/bell-canada-says-agentic-hacker-stole-enterprise-customer-data/|Bell Canada says an 'agentic' threat actor got into a pre-production Maximo system and took enterprise customer data</guid>
-      <pubDate>Sun, 22 Nov 2026 06:55:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>Bell Canada told enterprise customers that an intruder it calls an 'agentic' threat actor accessed a pre-production environment of its Maximo network-provisioning system on November 17. The data included business contact details, ticket titles and some network-element IP addresses, but Bell says no credentials or sensitive personal information; services were not affected. Bell has not named the actor, explained what 'agentic' means, or said how many customers were hit, and is sharing IOCs privately with customers and the Canadian Centre for Cyber Security. Bell enterprise customers should get those IOCs and watch for phishing that uses the leaked ticket context; everyone else should treat pre-production systems holding real customer data as production. (Source: BleepingComputer)</description>
     </item>
   </channel>
 </rss>

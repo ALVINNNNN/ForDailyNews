@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-06",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Eight OpenEMR flaws exploited within a day of disclosure for credential theft, web shells and an SSH backdoor",
+      "cve": ["CVE-2026-124469", "CVE-2026-32238"],
+      "severity": "Exploited",
+      "summary": "VulnCheck's honeypots logged 1,053 attacks on OpenEMR between November 9 and 27 from 14 IPs in seven countries, starting one day after a large batch of new CVEs was published; eight vulnerabilities were targeted, and attackers grabbed database credentials and dropped PHP shells within minutes. One operator chained CVE-2026-124469 and CVE-2026-32238 to install a multi-architecture implant that adds an SSH backdoor. The flaws were not in CISA KEV at the time of reporting. Upgrade to OpenEMR 8.5.0, keep instances off the open internet if you cannot patch yet, and hunt exposed servers for web shells and unknown SSH keys.",
+      "source": "BleepingComputer",
+      "published": "2026-12-04",
+      "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/"
+    },
+    {
+      "category": "zero-day",
+      "title": "Veeam Service Provider Console flaws patched in August are now reported exploited",
+      "cve": ["CVE-2026-58072", "CVE-2026-58073"],
+      "severity": "Exploited",
+      "summary": "Canada's Cyber Centre updated its Veeam advisory on December 2 to warn of open-source reports that two Veeam Service Provider Console flaws are being actively exploited, and the EU vulnerability database added both to its known-exploited list on November 23. Veeam fixed them in August in VSPC 9.3.0.35057. MSPs and anyone running VSPC should confirm they are on that build or later and review console servers for signs of compromise, since backup consoles are a favourite ransomware pivot.",
+      "source": "SecurityWeek",
+      "published": "2026-12-04",
+      "url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/"
+    },
+    {
+      "category": "zero-day",
+      "title": "OpenMage LTS (Magento 1 fork) media-update flaw abused to plant a web shell on a live store",
+      "cve": [],
+      "severity": "CVSS 6.6 (7.2 in some setups)",
+      "summary": "OpenMage's product-media API trusted stored gallery filenames and only checked declared file types, so a privileged API user could write files outside the media directory and reach code execution if the server runs them. Maintainers confirmed one store on 20.19.1 was backdoored, with SQL injection used to tamper with gallery data first; no CVE has been assigned (advisory GHSA-qjwx-wccq-qmj5). Update to 20.18.6, 20.19.4 or 21.0.0-beta7, strip media-update rights from API roles that don't need them, make sure PHP cannot execute in the media directory (Nginx needs its own rule), and look for stray PHP files before assuming you are clean.",
+      "source": "GBHackers",
+      "published": "2026-12-04",
+      "url": "https://gbhackers.com/openmage-magento-zero-day-vulnerability/"
+    },
+    {
+      "category": "appsec",
+      "title": "Device-code phishing registered 468 rogue Windows devices across 305 Entra ID tenants in November",
+      "cve": [],
+      "severity": "",
+      "summary": "Huntress tracked an ongoing campaign that tricks users into typing an attacker's device code on Microsoft's genuine sign-in page, then uses the tokens to join a fake Windows device to Entra ID and mint a Primary Refresh Token, keeping access even after a password reset. Rogue devices typically follow an 'MH-' plus 16 hex character naming pattern and report Windows build 10.0.19041.928, consistent with the public ROADtools kit; the apparent goal is data from OneDrive, SharePoint and Exchange. Delete the rogue device before revoking sessions and resetting credentials, block device-code flow with Conditional Access where it isn't needed, and restrict who can register devices.",
+      "source": "BleepingComputer",
+      "published": "2026-12-03",
+      "url": "https://bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants"
+    },
+    {
+      "category": "ai",
+      "title": "Unpatched Bito AI code-review extension lets any website read files and run commands on a developer's machine",
+      "cve": [],
+      "severity": "Critical (no fix)",
+      "summary": "Akamai found that Bito's 'AI Code Reviews' extension for VS Code and Cursor (versions 1.6.8 and 1.7.0, 950,000+ installs) runs an unauthenticated local HTTP server with a permissive CORS policy, exposing path-traversal file read/write and command injection to web pages that find its port. That puts source code, SSH keys, API keys and the Bito session token at risk, and the stolen token survived sign-out in testing. Bito has not responded or shipped a fix after 177 days, so uninstall the extension, ask Bito to revoke tokens, rotate secrets in workspaces it touched, and check Git hooks and shell start-up files for tampering.",
+      "source": "Akamai",
+      "published": "2026-12-03",
+      "url": "https://www.akamai.com/blog/security-research/akamai-bito-flaw-950k-installs-command-execution"
+    },
+    {
+      "category": "ai",
+      "title": "AWS honeypots: exploit attempts on AI software up about 800% this year, with new sensors hit in 107 minutes",
+      "cve": [],
+      "severity": "",
+      "summary": "AWS's MadPot decoy network saw exploit attempts against known CVEs in AI software climb from roughly 680,000 in Q1 2026 to 6.2 million in Q3, while the median time for an AI-targeted exploit to reach a fresh sensor fell to 107 minutes. On a decoy MCP server, what AWS assesses with moderate confidence was an AI agent read the tool list, stole credentials, set up persistence and ran 94 actions in 12.7 minutes; another actor tried to plant MCP tool definitions with hidden instructions. Treat model servers, inference APIs and MCP endpoints as production assets: require authentication, keep self-hosted model servers off the internet, pin and vet tool definitions, and log model invocations per identity.",
+      "source": "Amazon (AWS)",
+      "published": "2026-12-03",
+      "url": "https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence"
+    }
+  ]
+}
