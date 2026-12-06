@@ -6,7 +6,63 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>vBulletin2Shell: public PoC lands for pre-auth PHP object injection RCE in vBulletin 6.2.x</title>
+      <link>https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/</link>
+      <guid isPermaLink="false">2026-12-07|https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/|vBulletin2Shell: public PoC lands for pre-auth PHP object injection RCE in vBulletin 6.2.x</guid>
+      <pubDate>Mon, 07 Dec 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.8 · CVE-2026-137330] An unsafe deserialization bug in how vBulletin processes BBCode attachment settings lets an unauthenticated attacker run code on the forum server; researcher Duarte Santos has published a working proof of concept and full write-up. vBulletin fixed it in the November 19 Patch Level 1 releases for 6.2.2, 6.2.3 and 6.2.4 (vBulletin Cloud is patched automatically), and no in-the-wild exploitation had been reported at publication. Self-hosted operators should move to 6.2.4 Patch Level 1 now; if that has to wait, block POSTs to /ajax/render/contententry_editor and the equivalent routestring parameter in both query string and body. The same update also closes two privacy bugs, CVE-2026-137328 and CVE-2026-137329. (Source: BleepingComputer)</description>
+    </item>
+    <item>
+      <title>LiteLLM proxy file-read bug (CVSS 10) leaks the master key and provider API keys to unauthenticated callers</title>
+      <link>https://cvebrief.com/cve/cve-2026-145672/</link>
+      <guid isPermaLink="false">2026-12-07|https://cvebrief.com/cve/cve-2026-145672/|LiteLLM proxy file-read bug (CVSS 10) leaks the master key and provider API keys to unauthenticated callers</guid>
+      <pubDate>Mon, 07 Dec 2026 06:59:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[Critical 10.0 · CVE-2026-145672] Callback parameters on LiteLLM's LLM routes let a remote attacker point the enterprise proxy at arbitrary local files, so reading something like /proc/self/environ hands over LITELLM_MASTER_KEY and upstream model provider keys, which means full admin control of the gateway. Affected lines run up to 1.103.9, 1.104.0-1.104.7, 1.105.0-1.105.5 and 1.106.0-1.106.4; fixes are in 1.103.10, 1.104.8, 1.105.6 and 1.106.5. Upgrade, then rotate the master key and every provider credential the proxy held, and keep the proxy off the public internet. The advisory is framed around Enterprise-licensed proxies, so confirm your edition against the vendor advisory. (Source: CVE Brief (CVE record / VulnCheck))</description>
+    </item>
+    <item>
+      <title>pnpm 12 path traversal (CVSS 10) lets a malicious dependency overwrite git hooks when the global virtual store is on</title>
+      <link>https://cvebrief.com/cve/cve-2026-145650/</link>
+      <guid isPermaLink="false">2026-12-07|https://cvebrief.com/cve/cve-2026-145650/|pnpm 12 path traversal (CVSS 10) lets a malicious dependency overwrite git hooks when the global virtual store is on</guid>
+      <pubDate>Mon, 07 Dec 2026 06:58:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[Critical 10.0 · CVE-2026-145650] With pnpm's enable-global-virtual-store setting active, a package can ship a crafted version string in its manifest that makes pnpm write files outside the store, for example into .git/hooks, which turns a dependency install into code execution on developer machines and CI runners. pnpm 12.0.0 through 12.9.x is affected and 12.10.0 fixes it; no public exploit was listed. Upgrade pnpm in local toolchains, CI images and Corepack pins, or disable enable-global-virtual-store until you can. (Source: CVE Brief (CVE record / VulnCheck))</description>
+    </item>
+    <item>
+      <title>Obot MCP gateway: any signed-in user could bypass MCP server access checks by renaming themselves 'anonymous'</title>
+      <link>https://cvebrief.com/cve/cve-2026-145654/</link>
+      <guid isPermaLink="false">2026-12-07|https://cvebrief.com/cve/cve-2026-145654/|Obot MCP gateway: any signed-in user could bypass MCP server access checks by renaming themselves 'anonymous'</guid>
+      <pubDate>Mon, 07 Dec 2026 06:57:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[Critical 9.6 · CVE-2026-145654] Obot, an open-source platform that brokers access to MCP servers, trusted the username when deciding access, so an authenticated user who changed their name to 'anonymous' could reach MCP servers and tools they were never granted. Versions 0.21.1 up to 0.28.1 are affected and 0.28.2 fixes it; a separate OAuth state-validation bug (CVE-2026-145653) was disclosed alongside it. Upgrade, review MCP tool-call logs for unexpected users, and treat the gateway's authorization layer as security-critical infrastructure rather than a convenience proxy. (Source: CVE Brief (CVE record / VulnCheck))</description>
+    </item>
+    <item>
+      <title>FBI public alert: attackers are running autonomous AI frameworks like ARTEX against government and critical infrastructure</title>
+      <link>https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html</link>
+      <guid isPermaLink="false">2026-12-07|https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html|FBI public alert: attackers are running autonomous AI frameworks like ARTEX against government and critical infrastructure</guid>
+      <pubDate>Mon, 07 Dec 2026 06:56:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>The FBI's new PSA says human-directed campaigns using agentic offensive tools have been hitting U.S. government and critical-infrastructure targets since at least October; CISA lists ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI as the frameworks in play. The guidance assumes machine-speed intrusions: shrink exposed admin surfaces, enforce phishing-resistant MFA and least privilege, rate-limit and alert on bulk API or record access, keep tamper-resistant logs, and pre-approve automated containment with human review. It also tells organisations not to let AI tools that read untrusted input take sensitive actions without human sign-off, and lists 'artex' in user agents or account names plus password spraying as hunting leads. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>ArtexPot: open-source honeypot plants traps that compromise ARTEX attack agents in minutes</title>
+      <link>https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/</link>
+      <guid isPermaLink="false">2026-12-07|https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/|ArtexPot: open-source honeypot plants traps that compromise ARTEX attack agents in minutes</guid>
+      <pubDate>Mon, 07 Dec 2026 06:55:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>NebuSec released ArtexPot, a honeypot that feeds poisoned content to AI pentest agents; against ARTEX 0.3.15 it compromised the agent's execution environment in 33 of 36 runs, often in under three minutes, and a public test returned reverse shells from ARTEX and one unidentified framework. The research also turned up a git-dumper bypass reported to its maintainer on November 28. For teams running their own AI security agents the lesson cuts both ways: isolate workers in throwaway sandboxes, strip credentials from their environments, restrict outbound traffic, and halt parallel workers when something looks wrong. Hacking back without authorisation remains illegal in many places. (Source: BleepingComputer)</description>
+    </item>
+    <item>
+      <title>Operation ShadowCloud used 104 GitHub repos as C2, logging 80,409 espionage commands in commit history</title>
+      <link>https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html</link>
+      <guid isPermaLink="false">2026-12-07|https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html|Operation ShadowCloud used 104 GitHub repos as C2, logging 80,409 espionage commands in commit history</guid>
+      <pubDate>Mon, 07 Dec 2026 06:54:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[CVE-2026-42980] Follow-up research on the GitDoor and GraphDoor backdoors shows a Chinese-speaking operator tasking victims in 23 countries through commits to 104 GitHub repositories since November 2024, and the activity continued after public disclosure; one upload was a Windows kernel exploit for the June-patched CVE-2026-42980, though successful use is unconfirmed. Because the traffic goes to GitHub, it blends in with normal developer activity. Watch for unusual GitHub API or raw-content access from servers that have no reason to talk to GitHub, especially mail and government systems, and make sure the June Windows patches are applied. (Source: The Hacker News)</description>
+    </item>
     <item>
       <title>Eight OpenEMR flaws exploited within a day of disclosure for credential theft, web shells and an SSH backdoor</title>
       <link>https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/</link>
@@ -702,30 +758,6 @@
       <pubDate>Tue, 24 Nov 2026 06:55:00 +0800</pubDate>
       <category>AppSec</category>
       <description>[Critical 9.6] Element Digital researchers used Claude Code to analyze a decompiled copy of the Elecbrakes app and found that the controllers take braking commands over Bluetooth as plain, unauthenticated bytes. Anyone in radio range could apply the brakes or apply more force than intended. CISA has issued three CVEs, two of them scored 9.6, in advisory ICSA-26-323-02. The in-car and trailer-mounted models have patches that owners must install by hand, but the older ELBC2000 will not get one. For builders of connected devices, the takeaway is to require pairing and message authentication on every safety-critical BLE command, not just some of them. (Source: The Register)</description>
-    </item>
-    <item>
-      <title>Attackers used a GL.iNet GoodCloud flaw to plant malware on routers and remote KVMs; some infections date back months</title>
-      <link>https://www.bleepingcomputer.com/news/security/hackers-exploit-glinet-cloud-flaw-to-infect-routers-kvm-devices/</link>
-      <guid isPermaLink="false">2026-11-23|https://www.bleepingcomputer.com/news/security/hackers-exploit-glinet-cloud-flaw-to-infect-routers-kvm-devices/|Attackers used a GL.iNet GoodCloud flaw to plant malware on routers and remote KVMs; some infections date back months</guid>
-      <pubDate>Mon, 23 Nov 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Exploited] GL.iNet says an unauthorized party abused a vulnerability in its GoodCloud remote-management service to push malware onto some routers and KVM devices (RM1, RM10, RM1PE, RM4PE, RMQ1 and others); the cloud hole is closed, but that does not clean devices already hit. Analysis of the dropped ni.sh script shows it hides as 'crond -i /tmp/.log', swaps netstat to conceal connections, adds SSH keys and on some units opens root reverse shells, with files dating to December 2025. Check for that process, install the latest security firmware (BleepingComputer lists 1.10.3+ for most RM KVMs and 1.8.7+ for RMQ1; stable router builds were due November 22), reflash without keeping settings if infected, rotate exposed credentials, and examine computers attached to compromised KVMs. Hunt for traffic to 170.39.226[.]219, 66.245.219[.]252 and 65.20.71[.]131. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>GPGME double free triggered by an OpenPGP key with an oversized user ID; update to 2.3.1 and rebuild apps that bundle it</title>
-      <link>https://thehackernews.com/2026/11/gnupg-warns-critical-gpgme-flaw-could.html</link>
-      <guid isPermaLink="false">2026-11-23|https://thehackernews.com/2026/11/gnupg-warns-critical-gpgme-flaw-could.html|GPGME double free triggered by an OpenPGP key with an oversized user ID; update to 2.3.1 and rebuild apps that bundle it</guid>
-      <pubDate>Mon, 23 Nov 2026 06:59:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[Critical (vendor) · CVE-2026-129975] GnuPG disclosed a double free in GPGME's status and colon-line parsing: a failed buffer reallocation on a key with a very long user ID leaves a stale pointer that is freed twice, and the project does not rule out remote code execution. Everything using GPGME before 2.3.0 is affected, including mail and XMPP clients, Samba and Gpg4win; no attacks are reported and there is no workaround. Upgrade to GPGME 2.3.1 (or 1.24.4 / the advisory patch on the legacy branch) and Gpg4win 5.1.2 on Windows, and remember that statically linked or bundled copies need a vendor rebuild, not just a system package update. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>European Commission confirms AI tools were used in a campaign that knocked HR and payroll systems offline for about ten days</title>
-      <link>https://www.brusselstimes.com/2414026/european-commission-confirms-ai-assisted-cyberattack-on-internal-systems-tbtb</link>
-      <guid isPermaLink="false">2026-11-23|https://www.brusselstimes.com/2414026/european-commission-confirms-ai-assisted-cyberattack-on-internal-systems-tbtb|European Commission confirms AI tools were used in a campaign that knocked HR and payroll systems offline for about ten days</guid>
-      <pubDate>Mon, 23 Nov 2026 06:58:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>A Commission spokesperson confirmed a cyber campaign first detected on October 22 was carried out with AI tools; an EU official told Politico that CERT-EU identified the public ARTEX AI pentest framework, which the Commission itself declined to name. Sysper (pay, leave, timesheets), MyPMO (medical reimbursements) and translation services were disrupted for roughly ten days, and Sysper went down again on November 18; the Commission says it has no evidence of a staff-wide data breach but has not said whether any personal data was taken. Defenders should treat ARTEX-style agent tooling as a real intrusion accelerator: shrink exposed attack surface on internal HR and business apps, alert on rapid automated recon and exploitation, and follow CERT-EU's earlier ARTEX guidance. (Source: The Brussels Times)</description>
     </item>
   </channel>
 </rss>

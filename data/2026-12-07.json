@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-07",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "vBulletin2Shell: public PoC lands for pre-auth PHP object injection RCE in vBulletin 6.2.x",
+      "cve": ["CVE-2026-137330"],
+      "severity": "Critical 9.8",
+      "summary": "An unsafe deserialization bug in how vBulletin processes BBCode attachment settings lets an unauthenticated attacker run code on the forum server; researcher Duarte Santos has published a working proof of concept and full write-up. vBulletin fixed it in the November 19 Patch Level 1 releases for 6.2.2, 6.2.3 and 6.2.4 (vBulletin Cloud is patched automatically), and no in-the-wild exploitation had been reported at publication. Self-hosted operators should move to 6.2.4 Patch Level 1 now; if that has to wait, block POSTs to /ajax/render/contententry_editor and the equivalent routestring parameter in both query string and body. The same update also closes two privacy bugs, CVE-2026-137328 and CVE-2026-137329.",
+      "source": "BleepingComputer",
+      "published": "2026-12-03",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/"
+    },
+    {
+      "category": "ai",
+      "title": "LiteLLM proxy file-read bug (CVSS 10) leaks the master key and provider API keys to unauthenticated callers",
+      "cve": ["CVE-2026-145672"],
+      "severity": "Critical 10.0",
+      "summary": "Callback parameters on LiteLLM's LLM routes let a remote attacker point the enterprise proxy at arbitrary local files, so reading something like /proc/self/environ hands over LITELLM_MASTER_KEY and upstream model provider keys, which means full admin control of the gateway. Affected lines run up to 1.103.9, 1.104.0-1.104.7, 1.105.0-1.105.5 and 1.106.0-1.106.4; fixes are in 1.103.10, 1.104.8, 1.105.6 and 1.106.5. Upgrade, then rotate the master key and every provider credential the proxy held, and keep the proxy off the public internet. The advisory is framed around Enterprise-licensed proxies, so confirm your edition against the vendor advisory.",
+      "source": "CVE Brief (CVE record / VulnCheck)",
+      "published": "2026-12-06",
+      "url": "https://cvebrief.com/cve/cve-2026-145672/"
+    },
+    {
+      "category": "appsec",
+      "title": "pnpm 12 path traversal (CVSS 10) lets a malicious dependency overwrite git hooks when the global virtual store is on",
+      "cve": ["CVE-2026-145650"],
+      "severity": "Critical 10.0",
+      "summary": "With pnpm's enable-global-virtual-store setting active, a package can ship a crafted version string in its manifest that makes pnpm write files outside the store, for example into .git/hooks, which turns a dependency install into code execution on developer machines and CI runners. pnpm 12.0.0 through 12.9.x is affected and 12.10.0 fixes it; no public exploit was listed. Upgrade pnpm in local toolchains, CI images and Corepack pins, or disable enable-global-virtual-store until you can.",
+      "source": "CVE Brief (CVE record / VulnCheck)",
+      "published": "2026-12-06",
+      "url": "https://cvebrief.com/cve/cve-2026-145650/"
+    },
+    {
+      "category": "ai",
+      "title": "Obot MCP gateway: any signed-in user could bypass MCP server access checks by renaming themselves 'anonymous'",
+      "cve": ["CVE-2026-145654"],
+      "severity": "Critical 9.6",
+      "summary": "Obot, an open-source platform that brokers access to MCP servers, trusted the username when deciding access, so an authenticated user who changed their name to 'anonymous' could reach MCP servers and tools they were never granted. Versions 0.21.1 up to 0.28.1 are affected and 0.28.2 fixes it; a separate OAuth state-validation bug (CVE-2026-145653) was disclosed alongside it. Upgrade, review MCP tool-call logs for unexpected users, and treat the gateway's authorization layer as security-critical infrastructure rather than a convenience proxy.",
+      "source": "CVE Brief (CVE record / VulnCheck)",
+      "published": "2026-12-06",
+      "url": "https://cvebrief.com/cve/cve-2026-145654/"
+    },
+    {
+      "category": "ai",
+      "title": "FBI public alert: attackers are running autonomous AI frameworks like ARTEX against government and critical infrastructure",
+      "cve": [],
+      "severity": "",
+      "summary": "The FBI's new PSA says human-directed campaigns using agentic offensive tools have been hitting U.S. government and critical-infrastructure targets since at least October; CISA lists ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI as the frameworks in play. The guidance assumes machine-speed intrusions: shrink exposed admin surfaces, enforce phishing-resistant MFA and least privilege, rate-limit and alert on bulk API or record access, keep tamper-resistant logs, and pre-approve automated containment with human review. It also tells organisations not to let AI tools that read untrusted input take sensitive actions without human sign-off, and lists 'artex' in user agents or account names plus password spraying as hunting leads.",
+      "source": "The Hacker News",
+      "published": "2026-12-05",
+      "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html"
+    },
+    {
+      "category": "ai",
+      "title": "ArtexPot: open-source honeypot plants traps that compromise ARTEX attack agents in minutes",
+      "cve": [],
+      "severity": "",
+      "summary": "NebuSec released ArtexPot, a honeypot that feeds poisoned content to AI pentest agents; against ARTEX 0.3.15 it compromised the agent's execution environment in 33 of 36 runs, often in under three minutes, and a public test returned reverse shells from ARTEX and one unidentified framework. The research also turned up a git-dumper bypass reported to its maintainer on November 28. For teams running their own AI security agents the lesson cuts both ways: isolate workers in throwaway sandboxes, strip credentials from their environments, restrict outbound traffic, and halt parallel workers when something looks wrong. Hacking back without authorisation remains illegal in many places.",
+      "source": "BleepingComputer",
+      "published": "2026-12-06",
+      "url": "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/"
+    },
+    {
+      "category": "appsec",
+      "title": "Operation ShadowCloud used 104 GitHub repos as C2, logging 80,409 espionage commands in commit history",
+      "cve": ["CVE-2026-42980"],
+      "severity": "",
+      "summary": "Follow-up research on the GitDoor and GraphDoor backdoors shows a Chinese-speaking operator tasking victims in 23 countries through commits to 104 GitHub repositories since November 2024, and the activity continued after public disclosure; one upload was a Windows kernel exploit for the June-patched CVE-2026-42980, though successful use is unconfirmed. Because the traffic goes to GitHub, it blends in with normal developer activity. Watch for unusual GitHub API or raw-content access from servers that have no reason to talk to GitHub, especially mail and government systems, and make sure the June Windows patches are applied.",
+      "source": "The Hacker News",
+      "published": "2026-12-04",
+      "url": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html"
+    }
+  ]
+}
