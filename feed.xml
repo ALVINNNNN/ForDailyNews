@@ -6,7 +6,63 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 07 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>Unpatched Exchange Server SE zero-day lets a crafted email run script in OWA; Microsoft re-enables emergency mitigation</title>
+      <link>https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html</link>
+      <guid isPermaLink="false">2026-12-08|https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html|Unpatched Exchange Server SE zero-day lets a crafted email run script in OWA; Microsoft re-enables emergency mitigation</guid>
+      <pubDate>Tue, 08 Dec 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.3 · CVE-2026-145693] Microsoft confirmed exploitation of a new Exchange spoofing flaw in which a malicious email, once opened in Outlook on the web, executes JavaScript in the victim's session so an unauthenticated attacker can read and send mail as them. There is no security update yet for on-prem Exchange Server Subscription Edition (any update level), Exchange 2016 and 2019 will not get one, and Exchange Online is unaffected. Microsoft re-activated the temporary protection used for May's CVE-2026-42897: the Emergency Mitigation Service applies it automatically on June 2026 or later SE builds, others must run the latest EOMT. Confirm the mitigation shows as applied and not blocked (Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked), keep users off OWA in IE or Edge IE mode (not covered), and review OWA and mailbox audit logs. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>NHN Cloud confirms attackers used NVIDIA GPU driver flaws to break into its Gwangju container infrastructure</title>
+      <link>https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/</link>
+      <guid isPermaLink="false">2026-12-08|https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/|NHN Cloud confirms attackers used NVIDIA GPU driver flaws to break into its Gwangju container infrastructure</guid>
+      <pubDate>Tue, 08 Dec 2026 06:59:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>South Korean provider NHN Cloud, whose customers include the Bank of Korea and government bodies, says intruders exploited NVIDIA GPU driver vulnerabilities to compromise containers in its Gwangju region, with the first attempt traced to November 29. The specific CVEs used have not been disclosed; NVIDIA patched five high-severity GPU display driver bugs on September 30, and no personal data theft has been confirmed so far. NHN blocked attacker addresses, disabled the abused management API and isolated nodes. Anyone running shared GPU workloads should confirm NVIDIA drivers carry the September fixes, and NHN customers should look for traffic to 84.32.70[.]155 and 66.165.226[.]43. (Source: BleepingComputer)</description>
+    </item>
+    <item>
+      <title>HashiCorp bot accounts abused to push secret-stealing workflows; release signing keys reportedly exfiltrated</title>
+      <link>https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/</link>
+      <guid isPermaLink="false">2026-12-08|https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/|HashiCorp bot accounts abused to push secret-stealing workflows; release signing keys reportedly exfiltrated</guid>
+      <pubDate>Tue, 08 Dec 2026 06:58:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>On December 5, two HashiCorp bot accounts pushed branches with malicious GitHub Actions workflows and Go tests to 12 repositories, and Aikido says CI secrets were stolen from at least six, including Vault, Packer, the AWS, Google and Azure Terraform providers and the developer portal. The haul reportedly includes production and staging release-signing keys, an Artifactory token, a Terraform Registry sync token, GitHub tokens and a Vercel token for the docs site. No tampered release or default-branch change has been found, and HashiCorp had not commented at publication. Pin current versions, keep Terraform lock files, pause automatic upgrades, and do not treat a valid signature on a new release as proof of safety until HashiCorp confirms key rotation. (Source: BleepingComputer)</description>
+    </item>
+    <item>
+      <title>TeamViewer warns of CVSS 10.0 remote code execution flaw in Remote, Tensor and ONE</title>
+      <link>https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html</link>
+      <guid isPermaLink="false">2026-12-08|https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html|TeamViewer warns of CVSS 10.0 remote code execution flaw in Remote, Tensor and ONE</guid>
+      <pubDate>Tue, 08 Dec 2026 06:57:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[Critical 10.0 · CVE-2026-125690] TeamViewer disclosed a maximum-severity RCE bug reported through its bug bounty on December 4 that affects TeamViewer Remote, Tensor and ONE (DEX, Frontline and Engage are not affected). Technical details are being withheld and the company says it has seen no exploitation. A server-side change now limits new connections to vulnerable clients to partners that have connected before, but that is a stopgap. Update all affected clients right away, and where that cannot happen quickly, stop the TeamViewer applications and services on those machines. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Apache Submarine ML platform has a 9.8 authentication flaw that will never be patched</title>
+      <link>https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html</link>
+      <guid isPermaLink="false">2026-12-08|https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html|Apache Submarine ML platform has a 9.8 authentication flaw that will never be patched</guid>
+      <pubDate>Tue, 08 Dec 2026 06:56:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[Critical 9.8 · CVE-2026-129817] An improper-authentication bug affects every version of Apache Submarine, the machine-learning platform that was retired to the Apache Attic in July 2024, so no fix is coming. No exploitation has been reported, but exposed instances should be assumed reachable by unauthenticated attackers. Restrict access to trusted networks and users, review API logs for unexpected activity, and plan a move to a maintained platform such as Kubeflow, MLflow, Ray or KServe. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Nextcloud MCP Server fixes unauthenticated access to user app-password scopes</title>
+      <link>https://tldrdailynews.com/news/technology/technology/nextcloud-mcp-server-patched-for-unauthenticated-access-flaw-kjtogl-dwz</link>
+      <guid isPermaLink="false">2026-12-08|https://tldrdailynews.com/news/technology/technology/nextcloud-mcp-server-patched-for-unauthenticated-access-flaw-kjtogl-dwz|Nextcloud MCP Server fixes unauthenticated access to user app-password scopes</guid>
+      <pubDate>Tue, 08 Dec 2026 06:55:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[High 8.6 · CVE-2026-62970] Nextcloud MCP Server versions before 0.126.4 skipped password checks on some management endpoints (/users/{id}/scopes and /access), letting an unauthenticated caller who knows a username read or change that user's app-password scopes and login names, or lock them out. No exploitation has been reported. Upgrade to 0.126.4 or later and review access logs for unexpected scope changes; note this summary comes from an aggregator briefing built on the CVE record. (Source: TLDR Daily News)</description>
+    </item>
+    <item>
+      <title>ReLeak: three zero-click Microsoft 365 Copilot data-exfiltration chains, now patched</title>
+      <link>https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/</link>
+      <guid isPermaLink="false">2026-12-08|https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/|ReLeak: three zero-click Microsoft 365 Copilot data-exfiltration chains, now patched</guid>
+      <pubDate>Tue, 08 Dec 2026 06:54:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[High 8.6 (CVE-2026-78501) · CVE-2026-124115 · CVE-2026-124132 · CVE-2026-78501] Cato AI Labs, the team behind EchoLeak, detailed three ways injected instructions could make Microsoft 365 Copilot leak data without user clicks: smuggling it in an image URL that Bing fetched, writing it into a OneDrive/SharePoint file that Microsoft's background processing later retrieved, and sending it out of the code-interpreter sandbox despite documented egress blocking. Microsoft fixed the paths on September 17, November 11 and November 15, and Cato knows of no in-the-wild abuse. Fixes are service-side, but defenders should treat Copilot as an exfiltration channel when content from outside the tenant reaches it, and keep DLP and audit logging on for Copilot activity. (Source: BleepingComputer)</description>
+    </item>
     <item>
       <title>vBulletin2Shell: public PoC lands for pre-auth PHP object injection RCE in vBulletin 6.2.x</title>
       <link>https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/</link>
@@ -710,54 +766,6 @@
       <pubDate>Wed, 25 Nov 2026 06:54:00 +0800</pubDate>
       <category>AI security</category>
       <description>CERT-In advisory CIAD-2026-0062 describes attackers, helped by AI agent frameworks such as ARTEX, PentAGI, CAIRN and CyberStrikeAI, changing business records and approval relationships inside banks, NBFCs and payment providers so that legitimate disbursement processes sent multi-crore sums to mule accounts without tripping alerts. The abuse targets business logic rather than payment APIs. Verify changes to payee records and approval chains, tighten reconciliation, make sure monitoring covers misuse of trusted workflows, and patch internet-facing AI apps such as Langflow and RAGFlow; one related CyberStrikeAI IP is 43.240.29[.]11. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Mandiant sees attackers exploiting a deserialization bug in the long-abandoned Idunno.AntiCsrf ASP.NET module for pre-auth RCE</title>
-      <link>https://thehackernews.com/2026/11/hackers-exploit-critical-aspnet-anti.html</link>
-      <guid isPermaLink="false">2026-11-24|https://thehackernews.com/2026/11/hackers-exploit-critical-aspnet-anti.html|Mandiant sees attackers exploiting a deserialization bug in the long-abandoned Idunno.AntiCsrf ASP.NET module for pre-auth RCE</guid>
-      <pubDate>Tue, 24 Nov 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 9.3 · CVE-2026-131914] Idunno.AntiCsrf 0.9.1 (including the 0.9.1 Beta), a third-party anti-CSRF module for classic ASP.NET that has not been updated since 2008, deserializes untrusted input, so one unauthenticated POST can run code inside the IIS worker process. Mandiant says it has seen this exploited in the wild, and there is no patch because the project is dead. Search Web.config files and bin/ folders for Idunno.AntiCsrf or AntiCsrfModule, replace it with ASP.NET's built-in anti-forgery features, and look in IIS logs for odd POSTs to .aspx pages that returned 302 or 500. If you find signs of compromise, rotate machineKey values and database credentials and check webroots for files that shouldn't be there. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Norway's NSM says an Azure API Management flaw was used to go after secrets at energy companies</title>
-      <link>https://www.securityweek.com/azure-flaw-exploited-to-target-secrets-at-norwegian-energy-firms/</link>
-      <guid isPermaLink="false">2026-11-24|https://www.securityweek.com/azure-flaw-exploited-to-target-secrets-at-norwegian-energy-firms/|Norway's NSM says an Azure API Management flaw was used to go after secrets at energy companies</guid>
-      <pubDate>Tue, 24 Nov 2026 06:59:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>Norway's National Security Authority says an unknown actor abused a weakness in Azure API Management Classic tiers to target tokens, secrets and named values, and Equinor and Skagerak Energi have both reported incidents, though both say they found no evidence of data theft or compromise. Microsoft found the issue on November 18 and closed the access path the next day. The v2 tiers are not affected, and no CVE has been given. If you run APIM Classic, treat named values, identity-provider client secrets, subscription keys and management API tokens as exposed and rotate them, then work out what data could be reached through the service. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>Dragos bait prompts show at least three AI inference providers were breached and leaked customer prompts without noticing</title>
-      <link>https://www.securityweek.com/ai-inference-providers-failed-to-detect-hacking-and-prompt-theft-says-dragos/</link>
-      <guid isPermaLink="false">2026-11-24|https://www.securityweek.com/ai-inference-providers-failed-to-detect-hacking-and-prompt-theft-says-dragos/|Dragos bait prompts show at least three AI inference providers were breached and leaked customer prompts without noticing</guid>
-      <pubDate>Tue, 24 Nov 2026 06:58:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>From July to November, Dragos sent about two million prompts carrying trackable URLs, hostnames and fake credentials through AI inference providers. The bait was later used by attackers, which showed that at least three providers had been compromised and that customer prompts were being stolen without the providers spotting it. The biggest haul was about 200 AWS test keys taken in late October, and OpenRouter has since dropped three providers. Assume anything sent to a third-party model endpoint could be read by someone else: keep secrets out of prompts and agent context, and choose providers by how well they can detect intrusions. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>pwn.ai turns a Ghostscript font-loading use-after-free into sandbox-escape RCE through uploads in about ten apps</title>
-      <link>https://thehackernews.com/2026/11/researchers-demonstrate-ghostscript.html</link>
-      <guid isPermaLink="false">2026-11-24|https://thehackernews.com/2026/11/researchers-demonstrate-ghostscript.html|pwn.ai turns a Ghostscript font-loading use-after-free into sandbox-escape RCE through uploads in about ten apps</guid>
-      <pubDate>Tue, 24 Nov 2026 06:57:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[High 8.5 · CVE-2026-125396] A use-after-free in Ghostscript's font-loading code switches off the -dSAFER sandbox. Researchers at pwn.ai showed it can be reached over the network through print jobs, email and file uploads in about ten applications. Ghostscript 10.08.0, released in September, fixes it, but some distro packages were still vulnerable when the research was published. The public PoC shows only the memory-corruption part, and no attacks have been reported. Find every Ghostscript copy you actually run, including copies inside containers and other apps, and update it. Until then, require authentication on print queues, restrict which file types you accept, and add AppArmor confinement where you can. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Depthfirst details 'phpAfterShell', a session-file corruption path to RCE fixed in last week's PHP releases</title>
-      <link>https://www.securityweek.com/phpaftershell-vulnerability-revives-php2shells-attack-path/</link>
-      <guid isPermaLink="false">2026-11-24|https://www.securityweek.com/phpaftershell-vulnerability-revives-php2shells-attack-path/|Depthfirst details 'phpAfterShell', a session-file corruption path to RCE fixed in last week's PHP releases</guid>
-      <pubDate>Tue, 24 Nov 2026 06:56:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[Critical 9.2 · CVE-2026-126714] Depthfirst has published details of phpAfterShell, which brings back the PHP2Shell attack route. If a PHP process stops partway through writing a session file to default file storage (most easily triggered through upload-progress tracking), a later session_start() can load the corrupted data and, if the app has a usable deserialization gadget, run code. The fix is in the November 19 releases, PHP 8.5.13, 8.4.28, 8.3.37 and 8.2.36, as well as 8.6.0. No exploitation has been reported. If you haven't installed those releases yet, do so now, and think about turning off session upload progress where you don't use it. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>Elecbrakes trailer brake controllers accept unauthenticated Bluetooth braking commands; the oldest model will not be fixed</title>
-      <link>https://www.theregister.com/security/2026/11/23/bluetooth-brakes-are-broken-as-researchers-find-anyone-can-control-them/5311748</link>
-      <guid isPermaLink="false">2026-11-24|https://www.theregister.com/security/2026/11/23/bluetooth-brakes-are-broken-as-researchers-find-anyone-can-control-them/5311748|Elecbrakes trailer brake controllers accept unauthenticated Bluetooth braking commands; the oldest model will not be fixed</guid>
-      <pubDate>Tue, 24 Nov 2026 06:55:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[Critical 9.6] Element Digital researchers used Claude Code to analyze a decompiled copy of the Elecbrakes app and found that the controllers take braking commands over Bluetooth as plain, unauthenticated bytes. Anyone in radio range could apply the brakes or apply more force than intended. CISA has issued three CVEs, two of them scored 9.6, in advisory ICSA-26-323-02. The in-car and trailer-mounted models have patches that owners must install by hand, but the older ELBC2000 will not get one. For builders of connected devices, the takeaway is to require pairing and message authentication on every safety-critical BLE command, not just some of them. (Source: The Register)</description>
     </item>
   </channel>
 </rss>

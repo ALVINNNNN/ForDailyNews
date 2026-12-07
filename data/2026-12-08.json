@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-08",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Unpatched Exchange Server SE zero-day lets a crafted email run script in OWA; Microsoft re-enables emergency mitigation",
+      "cve": ["CVE-2026-145693"],
+      "severity": "Critical 9.3",
+      "summary": "Microsoft confirmed exploitation of a new Exchange spoofing flaw in which a malicious email, once opened in Outlook on the web, executes JavaScript in the victim's session so an unauthenticated attacker can read and send mail as them. There is no security update yet for on-prem Exchange Server Subscription Edition (any update level), Exchange 2016 and 2019 will not get one, and Exchange Online is unaffected. Microsoft re-activated the temporary protection used for May's CVE-2026-42897: the Emergency Mitigation Service applies it automatically on June 2026 or later SE builds, others must run the latest EOMT. Confirm the mitigation shows as applied and not blocked (Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked), keep users off OWA in IE or Edge IE mode (not covered), and review OWA and mailbox audit logs.",
+      "source": "The Hacker News",
+      "published": "2026-12-07",
+      "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "NHN Cloud confirms attackers used NVIDIA GPU driver flaws to break into its Gwangju container infrastructure",
+      "cve": [],
+      "severity": "",
+      "summary": "South Korean provider NHN Cloud, whose customers include the Bank of Korea and government bodies, says intruders exploited NVIDIA GPU driver vulnerabilities to compromise containers in its Gwangju region, with the first attempt traced to November 29. The specific CVEs used have not been disclosed; NVIDIA patched five high-severity GPU display driver bugs on September 30, and no personal data theft has been confirmed so far. NHN blocked attacker addresses, disabled the abused management API and isolated nodes. Anyone running shared GPU workloads should confirm NVIDIA drivers carry the September fixes, and NHN customers should look for traffic to 84.32.70[.]155 and 66.165.226[.]43.",
+      "source": "BleepingComputer",
+      "published": "2026-12-07",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/"
+    },
+    {
+      "category": "appsec",
+      "title": "HashiCorp bot accounts abused to push secret-stealing workflows; release signing keys reportedly exfiltrated",
+      "cve": [],
+      "severity": "",
+      "summary": "On December 5, two HashiCorp bot accounts pushed branches with malicious GitHub Actions workflows and Go tests to 12 repositories, and Aikido says CI secrets were stolen from at least six, including Vault, Packer, the AWS, Google and Azure Terraform providers and the developer portal. The haul reportedly includes production and staging release-signing keys, an Artifactory token, a Terraform Registry sync token, GitHub tokens and a Vercel token for the docs site. No tampered release or default-branch change has been found, and HashiCorp had not commented at publication. Pin current versions, keep Terraform lock files, pause automatic upgrades, and do not treat a valid signature on a new release as proof of safety until HashiCorp confirms key rotation.",
+      "source": "BleepingComputer",
+      "published": "2026-12-07",
+      "url": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/"
+    },
+    {
+      "category": "appsec",
+      "title": "TeamViewer warns of CVSS 10.0 remote code execution flaw in Remote, Tensor and ONE",
+      "cve": ["CVE-2026-125690"],
+      "severity": "Critical 10.0",
+      "summary": "TeamViewer disclosed a maximum-severity RCE bug reported through its bug bounty on December 4 that affects TeamViewer Remote, Tensor and ONE (DEX, Frontline and Engage are not affected). Technical details are being withheld and the company says it has seen no exploitation. A server-side change now limits new connections to vulnerable clients to partners that have connected before, but that is a stopgap. Update all affected clients right away, and where that cannot happen quickly, stop the TeamViewer applications and services on those machines.",
+      "source": "The Hacker News",
+      "published": "2026-12-07",
+      "url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html"
+    },
+    {
+      "category": "ai",
+      "title": "Apache Submarine ML platform has a 9.8 authentication flaw that will never be patched",
+      "cve": ["CVE-2026-129817"],
+      "severity": "Critical 9.8",
+      "summary": "An improper-authentication bug affects every version of Apache Submarine, the machine-learning platform that was retired to the Apache Attic in July 2024, so no fix is coming. No exploitation has been reported, but exposed instances should be assumed reachable by unauthenticated attackers. Restrict access to trusted networks and users, review API logs for unexpected activity, and plan a move to a maintained platform such as Kubeflow, MLflow, Ray or KServe.",
+      "source": "The Hacker News",
+      "published": "2026-12-07",
+      "url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html"
+    },
+    {
+      "category": "ai",
+      "title": "Nextcloud MCP Server fixes unauthenticated access to user app-password scopes",
+      "cve": ["CVE-2026-62970"],
+      "severity": "High 8.6",
+      "summary": "Nextcloud MCP Server versions before 0.126.4 skipped password checks on some management endpoints (/users/{id}/scopes and /access), letting an unauthenticated caller who knows a username read or change that user's app-password scopes and login names, or lock them out. No exploitation has been reported. Upgrade to 0.126.4 or later and review access logs for unexpected scope changes; note this summary comes from an aggregator briefing built on the CVE record.",
+      "source": "TLDR Daily News",
+      "published": "2026-12-07",
+      "url": "https://tldrdailynews.com/news/technology/technology/nextcloud-mcp-server-patched-for-unauthenticated-access-flaw-kjtogl-dwz"
+    },
+    {
+      "category": "ai",
+      "title": "ReLeak: three zero-click Microsoft 365 Copilot data-exfiltration chains, now patched",
+      "cve": ["CVE-2026-124115", "CVE-2026-124132", "CVE-2026-78501"],
+      "severity": "High 8.6 (CVE-2026-78501)",
+      "summary": "Cato AI Labs, the team behind EchoLeak, detailed three ways injected instructions could make Microsoft 365 Copilot leak data without user clicks: smuggling it in an image URL that Bing fetched, writing it into a OneDrive/SharePoint file that Microsoft's background processing later retrieved, and sending it out of the code-interpreter sandbox despite documented egress blocking. Microsoft fixed the paths on September 17, November 11 and November 15, and Cato knows of no in-the-wild abuse. Fixes are service-side, but defenders should treat Copilot as an exfiltration channel when content from outside the tenant reaches it, and keep DLP and audit logging on for Copilot activity.",
+      "source": "BleepingComputer",
+      "published": "2026-12-03",
+      "url": "https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/"
+    }
+  ]
+}
