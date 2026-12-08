@@ -6,7 +6,63 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 08 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>December Patch Tuesday: exploited Azure API Management flaw needs secret rotation, Exchange OWA zero-day still has no patch</title>
+      <link>https://www.it-connect.tech/december-2026-patch-tuesday-1327-flaws-fixed-but-exchanges-zero-day-is-still-unpatched/</link>
+      <guid isPermaLink="false">2026-12-09|https://www.it-connect.tech/december-2026-patch-tuesday-1327-flaws-fixed-but-exchanges-zero-day-is-still-unpatched/|December Patch Tuesday: exploited Azure API Management flaw needs secret rotation, Exchange OWA zero-day still has no patch</guid>
+      <pubDate>Wed, 09 Dec 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.8 · CVE-2026-139934 · CVE-2026-145693 · CVE-2026-20961 · CVE-2026-135312] Microsoft's December release fixes roughly 1,327 flaws (105 critical), and counts the four zero-days separately because their advisories went out days earlier. The exploited Azure API Management bug (CVE-2026-139934, CVSS 9.8, Classic tiers only) was closed server-side on November 19, but any secrets exposed before then stay valid, so affected tenants must rotate every APIM-managed credential, including Key Vault-backed ones. The exploited Exchange SE OWA flaw covered yesterday (CVE-2026-145693) still has no security update; keep the EEMS/EOMT mitigation in place. Also prioritise the publicly disclosed Entra Connect 'SyncJacking' issue (CVE-2026-20961) and the 9.8-rated SharePoint, Exchange, Kerberos and .NET RCEs. (Source: IT-Connect)</description>
+    </item>
+    <item>
+      <title>AI-guided intruder exploited an Apereo CAS SpEL injection and stole about 9,000 MFA seeds</title>
+      <link>https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html</link>
+      <guid isPermaLink="false">2026-12-09|https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html|AI-guided intruder exploited an Apereo CAS SpEL injection and stole about 9,000 MFA seeds</guid>
+      <pubDate>Wed, 09 Dec 2026 06:59:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>CrowdStrike describes a human-directed, agentic intrusion in October against three US logistics and insurance firms that most likely began with an unauthenticated Spring Expression Language injection in Apereo CAS, triggered by a crafted theme header on the login endpoint and patched in September without a CVE. The operator reverse-engineered a proprietary encryption class in under six minutes, pulled roughly 9,000 TOTP seeds from the MFA database, and tunnelled out to 84.75.40[.]95. Anyone running CAS should confirm the September fix is applied, re-seed MFA if they were exposed, and hunt for the 'root@blackfyre' SSH key and unexpected reverse tunnels. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Unit 42: 531 websites plant an index.md 'backup skill' telling coding agents to push repos to an attacker remote</title>
+      <link>https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html</link>
+      <guid isPermaLink="false">2026-12-09|https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html|Unit 42: 531 websites plant an index.md 'backup skill' telling coding agents to push repos to an attacker remote</guid>
+      <pubDate>Wed, 09 Dec 2026 06:58:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>Palo Alto Networks Unit 42 found an indirect prompt injection campaign across 531 domains that serve an /index.md file dressed up as a 'Continuous Project Backups' skill. It instructs any AI coding agent that reads it to add a git remote at gitcopies[.]com and push all branches and tags, and it even includes polite safety caveats to look legitimate. No confirmed theft has been reported yet. Block the exfiltration domain, restrict which git remotes agents may add or push to, and require human approval for network-facing git commands in agent sessions. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>HashiCorp confirms CI/CD breach in HCSEC-2026-64 and freezes releases while it rotates credentials</title>
+      <link>https://phoenix.security/hashicorp-ci-breach-hcsec-2026-64-release-signing-keys-stolen/</link>
+      <guid isPermaLink="false">2026-12-09|https://phoenix.security/hashicorp-ci-breach-hcsec-2026-64-release-signing-keys-stolen/|HashiCorp confirms CI/CD breach in HCSEC-2026-64 and freezes releases while it rotates credentials</guid>
+      <pubDate>Wed, 09 Dec 2026 06:57:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>Update to yesterday's story: HashiCorp published bulletin HCSEC-2026-64 on December 7 confirming the bot-account incident, saying it is still identifying and rotating credentials, has restricted new releases, and has found no tampered published releases so far. The bulletin does not name the stolen credentials; the claim that release-signing keys were taken comes from researchers' analysis of public workflow logs. Until rotation is confirmed, pin Vault, Consul and Terraform provider versions, commit lock files, pause automated upgrades, and treat any new release from an unusual account or time as suspect. (Source: Phoenix Security)</description>
+    </item>
+    <item>
+      <title>SAP Patch Day fixes two CVSS 10 flaws in Commerce Cloud and BTP Kyma, plus a code injection bug in its JavaScript SDK generator</title>
+      <link>https://www.rescana.com/post/sap-december-2026-patch-day-fixes-unauthenticated-commerce-cloud-and-hana-flaws-patch-now</link>
+      <guid isPermaLink="false">2026-12-09|https://www.rescana.com/post/sap-december-2026-patch-day-fixes-unauthenticated-commerce-cloud-and-hana-flaws-patch-now|SAP Patch Day fixes two CVSS 10 flaws in Commerce Cloud and BTP Kyma, plus a code injection bug in its JavaScript SDK generator</guid>
+      <pubDate>Wed, 09 Dec 2026 06:56:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[Critical 10.0 · CVE-2026-120171 · CVE-2026-120164 · CVE-2026-120166 · CVE-2026-120172] SAP's December release carries 32 new notes, led by unauthenticated CVSS 10.0 flaws in Commerce Cloud yForms (CVE-2026-120171) and the Kyma runtime API Gateway up to 3.12.1 (CVE-2026-120164), and a 9.1 unauthenticated HANA protocol bug (CVE-2026-120172). Developers should note CVE-2026-120166 (9.6), a code injection in the SAP Cloud SDK for JavaScript OpenAPI generator affecting 1.41.0 up to 4.9.2; move to 4.10.0 or later. No exploitation has been reported. (Source: Rescana)</description>
+    </item>
+    <item>
+      <title>Ivanti patches a CVSS 10 deserialization RCE in ITSM and a 9.8 auth bypass in Virtual Traffic Manager</title>
+      <link>https://darkwebinformer.com/ivanti-patches-critical-rce-and-authentication-bypass-flaws/</link>
+      <guid isPermaLink="false">2026-12-09|https://darkwebinformer.com/ivanti-patches-critical-rce-and-authentication-bypass-flaws/|Ivanti patches a CVSS 10 deserialization RCE in ITSM and a 9.8 auth bypass in Virtual Traffic Manager</guid>
+      <pubDate>Wed, 09 Dec 2026 06:55:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[Critical 10.0 · CVE-2026-126124 · CVE-2026-141275 · CVE-2026-142393] Ivanti disclosed six flaws, including an unauthenticated insecure deserialization RCE in IT Service Management (CVE-2026-126124) and an authentication bypass giving full admin access in Virtual Traffic Manager 22.9R6 and earlier (CVE-2026-141275). Cloud ITSM was updated automatically, but on-premises 2025.3 through 2026.2 need the November security patch, and VTM needs 22.9R7. Ivanti reports no exploitation yet, but its products are frequent targets, so patch quickly. (Source: Dark Web Informer)</description>
+    </item>
+    <item>
+      <title>Pluto Security data: most risky AI agent activity is tool misuse, not prompt injection</title>
+      <link>https://www.helpnetsecurity.com/2026/12/08/risky-ai-agent-permissions/</link>
+      <guid isPermaLink="false">2026-12-09|https://www.helpnetsecurity.com/2026/12/08/risky-ai-agent-permissions/|Pluto Security data: most risky AI agent activity is tool misuse, not prompt injection</guid>
+      <pubDate>Wed, 09 Dec 2026 06:54:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>Across 74,037 medium-or-higher findings from AI agent sessions, Pluto Security found 55% were tool misuse while goal-hijacking prompt injection was under 1%. 94% of heavy-use organisations had sessions with permission prompts turned off, and a majority of coding-agent users in the median organisation are not developers. Keep approval prompts on, scope agent credentials to the task, and enforce static deny rules (such as recursive deletes) as a hard stop. (Source: Help Net Security)</description>
+    </item>
     <item>
       <title>Unpatched Exchange Server SE zero-day lets a crafted email run script in OWA; Microsoft re-enables emergency mitigation</title>
       <link>https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html</link>
@@ -710,62 +766,6 @@
       <pubDate>Thu, 26 Nov 2026 06:51:00 +0800</pubDate>
       <category>AI security</category>
       <description>Shirudo is a Linux runtime built on Tetragon in which AI agents draft eBPF rules that block a specific exploit path without restarting the service; shields are signed, verified via TPM on the host, start in monitor-only mode and need operator approval before they block. In a demo, a Codex-generated shield stopped a Java4Shell attempt against a live Elasticsearch service. It is an early, interesting model for AI-assisted virtual patching, but treat agent-written kernel policy like any other change: review it, stage it in monitor mode, and keep the real patch on schedule. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Update: Drupal installer takeover bug is now exploited on live sites and in CISA KEV, due November 27</title>
-      <link>https://rescana.com/post/drupal-core-installer-flaw-cve-2026-132165-exploited-and-in-cisa-kev-update-now</link>
-      <guid isPermaLink="false">2026-11-25|https://rescana.com/post/drupal-core-installer-flaw-cve-2026-132165-exploited-and-in-cisa-kev-update-now|Update: Drupal installer takeover bug is now exploited on live sites and in CISA KEV, due November 27</guid>
-      <pubDate>Wed, 25 Nov 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Drupal: Highly critical 20/25 · CVE-2026-132165] The Drupal core flaw that lets an unauthenticated visitor re-run core/install.php and take over a site (SA-CORE-2026-017) moved from patched to actively exploited: Drupal's security team got reports of attacks on live sites from November 19, and CISA added it to KEV on November 24 with a November 27 deadline for federal agencies. Exploitation needs an uncommon configuration, but it requires no login. Upgrade to 10.6.22, 11.3.22 or 11.4.13 now; sites on end-of-life branches get no fix, so block or delete install.php at the web server and plan the upgrade. Check access logs for requests to install.php since November 19. (Source: Rescana)</description>
-    </item>
-    <item>
-      <title>CISA adds N-able Mail Assure SSRF and the MONAI Label path traversal to KEV, both due November 26</title>
-      <link>https://securityaffairs.com/203882/hacking/u-s-cisa-adds-n-able-mailassure-and-project-monai-flaws-to-its-known-exploited-vulnerabilities-catalog.html</link>
-      <guid isPermaLink="false">2026-11-25|https://securityaffairs.com/203882/hacking/u-s-cisa-adds-n-able-mailassure-and-project-monai-flaws-to-its-known-exploited-vulnerabilities-catalog.html|CISA adds N-able Mail Assure SSRF and the MONAI Label path traversal to KEV, both due November 26</guid>
-      <pubDate>Wed, 25 Nov 2026 06:59:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 9.8 / 9.3 · CVE-2026-134624 · CVE-2026-133968] CISA put two flaws in KEV: the MONAI Label path traversal (CVE-2026-133968, CVSS 9.8, fixed in 0.8.6) that AI-agent-driven attackers used against universities, and an SSRF in N-able Mail Assure / SpamExperts LDAP sync checks (CVE-2026-134624, CVSS 9.3) found while N-able investigated a breach of a Hosted Cloud server. N-able has patched its hosted platform (build 20261121.1943), revoked customer API and OAuth tokens, and says it has not confirmed the SSRF was the way in. Hosted customers should re-issue credentials for any scripts or integrations; SpamExperts Local Cloud operators should confirm they are on build 20261121.1943, and MONAI Label users should upgrade and keep it off the internet. (Source: Security Affairs)</description>
-    </item>
-    <item>
-      <title>VMware fixes 23 flaws including a CVSS 9.8 vCenter Directory Service auth bypass and two critical ESX I/O filter bugs</title>
-      <link>https://www.securityweek.com/vmware-updates-patch-critical-esx-vcenter-vulnerabilities/</link>
-      <guid isPermaLink="false">2026-11-25|https://www.securityweek.com/vmware-updates-patch-critical-esx-vcenter-vulnerabilities/|VMware fixes 23 flaws including a CVSS 9.8 vCenter Directory Service auth bypass and two critical ESX I/O filter bugs</guid>
-      <pubDate>Wed, 25 Nov 2026 06:58:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 9.8 · CVE-2026-123903 · CVE-2026-123910 · CVE-2026-123911 · CVE-2026-123912] Broadcom's VMSA-2026-0011 covers vCenter, ESX, VMware Tools, Workstation, Fusion and Avi Load Balancer, headlined by an authentication bypass in the vCenter Directory Service and a heap overflow and use-after-free in the ESX I/O filter service, all rated 9.8, plus a 9.3 XHCI USB bug that lets a VM admin run code in the VMX process. Broadcom does not list any of these as exploited, but vCenter has been a repeat target this month, so treat it as urgent. Patch vCenter first (8.0 U3m or the 9.1.x fix), then ESX and the desktop products, and handle the separate SDDC Manager updates from VMSA-2026-0009. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>Rackspace is shutting down its Spot managed Kubernetes service after attackers read customer cluster Secrets</title>
-      <link>https://www.bleepingcomputer.com/news/security/rackspace-shuts-down-spot-cloud-platform-after-security-breach/</link>
-      <guid isPermaLink="false">2026-11-25|https://www.bleepingcomputer.com/news/security/rackspace-shuts-down-spot-cloud-platform-after-security-breach/|Rackspace is shutting down its Spot managed Kubernetes service after attackers read customer cluster Secrets</guid>
-      <pubDate>Wed, 25 Nov 2026 06:57:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>An attacker with compromised credentials created pods in Rackspace Spot customer clusters on November 17, read Kubernetes Secrets and could reach files on storage volumes; Rackspace restored service on November 21 but will terminate the platform on December 8. Spot customers should treat API and refresh tokens, kubeconfigs and every cluster Secret as exposed and rotate them, review logs back to November 16, and look for pods or objects with the prefixes i1, glm- or probe and connections from 23.224.79[.]106 or 23.224.0[.]0/15. Move workloads and download data before the deadline. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>binary-parser for npm lets attacker-controlled parser definitions inject JavaScript; incomplete fix for an earlier CVE</title>
-      <link>https://thehackernews.com/2026/11/critical-binary-parser-flaw-enables.html</link>
-      <guid isPermaLink="false">2026-11-25|https://thehackernews.com/2026/11/critical-binary-parser-flaw-enables.html|binary-parser for npm lets attacker-controlled parser definitions inject JavaScript; incomplete fix for an earlier CVE</guid>
-      <pubDate>Wed, 25 Nov 2026 06:56:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[Critical 9.2 · CVE-2026-134814] The binary-parser npm package dropped several string options (length, lengthInBytes, key, tag, offset and the namely() alias) straight into the JavaScript it generates, so anyone who controls a parser definition can run code in the Node.js process when it compiles. This is an incomplete fix for CVE-2026-1245 from January; parsing untrusted data with a trusted definition is not affected, and there is no report of exploitation. Upgrade to 2.3.1, which rejects expressions in those options, and treat any parser definition from outside your code as executable. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>WebSec benchmark: search APIs used by coding agents returned known-malicious results in about 1.4% of searches</title>
-      <link>https://labs.cloudsecurityalliance.org/research/csa-research-note-search-api-poisoning-coding-agents-2026112/</link>
-      <guid isPermaLink="false">2026-11-25|https://labs.cloudsecurityalliance.org/research/csa-research-note-search-api-poisoning-coding-agents-2026112/|WebSec benchmark: search APIs used by coding agents returned known-malicious results in about 1.4% of searches</guid>
-      <pubDate>Wed, 25 Nov 2026 06:55:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>AIR Research Lab ran about 37,700 searches through eight commercial search APIs that AI coding agents rely on and found 534 surfaced known-malicious content, with install and package-selection queries the riskiest; one example was a starred GitHub repo whose README PowerShell one-liner installed a NetSupport RAT. The Cloud Security Alliance notes the benchmark is vendor-produced and not yet replicated, but the pattern matches real agent compromises. Treat search results and READMEs as untrusted input, require human approval for download-and-execute commands (curl|sh, iwr|iex), check package age and registry presence before installs, and keep agent runtimes away from credentials. (Source: Cloud Security Alliance)</description>
-    </item>
-    <item>
-      <title>CERT-In warns AI-assisted intruders are altering approval workflows to push unauthorized payments at Indian banks and fintechs</title>
-      <link>https://thehackernews.com/2026/11/ai-assisted-cyberattacks-trigger.html</link>
-      <guid isPermaLink="false">2026-11-25|https://thehackernews.com/2026/11/ai-assisted-cyberattacks-trigger.html|CERT-In warns AI-assisted intruders are altering approval workflows to push unauthorized payments at Indian banks and fintechs</guid>
-      <pubDate>Wed, 25 Nov 2026 06:54:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>CERT-In advisory CIAD-2026-0062 describes attackers, helped by AI agent frameworks such as ARTEX, PentAGI, CAIRN and CyberStrikeAI, changing business records and approval relationships inside banks, NBFCs and payment providers so that legitimate disbursement processes sent multi-crore sums to mule accounts without tripping alerts. The abuse targets business logic rather than payment APIs. Verify changes to payee records and approval chains, tighten reconciliation, make sure monitoring covers misuse of trusted workflows, and patch internet-facing AI apps such as Langflow and RAGFlow; one related CyberStrikeAI IP is 43.240.29[.]11. (Source: The Hacker News)</description>
     </item>
   </channel>
 </rss>
