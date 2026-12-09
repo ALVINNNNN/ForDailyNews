@@ -6,7 +6,47 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 09 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>NemesIIS ASP.NET RCE exploited within a day of its patch; Huntress counts 500+ hit IIS servers</title>
+      <link>https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet</link>
+      <guid isPermaLink="false">2026-12-10|https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet|NemesIIS ASP.NET RCE exploited within a day of its patch; Huntress counts 500+ hit IIS servers</guid>
+      <pubDate>Thu, 10 Dec 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.8 · CVE-2026-142748] A code injection flaw in classic ASP.NET on the .NET Framework lets an unauthenticated attacker run code on an IIS server with one HTTP request; ASP.NET Core and .NET 5+ are not affected. Microsoft fixed it in the December 8 .NET Framework updates, and Huntress saw exploitation begin on December 9, reaching more than 532 servers in about 465 organizations, with attackers moving from discovery commands to webshells, XMRig miners, the GodPotato privilege-escalation tool and NukeRAT (one payload pulled from kaquanhao.oss-cn-hongkong[.]aliyuncs[.]com). Patch and restart internet-facing IIS first, use WAF rules where you cannot patch yet, and on any server that shows signs of compromise isolate it, preserve IIS logs, hunt for webshells and new accounts, and regenerate machine keys. (Source: Huntress)</description>
+    </item>
+    <item>
+      <title>Update: honeypot catches exploitation attempt against Ivanti ITSM a day after the CVSS 10 disclosure</title>
+      <link>https://www.securityweek.com/hackers-target-ivanti-itsm-a-day-after-max-severity-flaw-comes-to-light/</link>
+      <guid isPermaLink="false">2026-12-10|https://www.securityweek.com/hackers-target-ivanti-itsm-a-day-after-max-severity-flaw-comes-to-light/|Update: honeypot catches exploitation attempt against Ivanti ITSM a day after the CVSS 10 disclosure</guid>
+      <pubDate>Thu, 10 Dec 2026 06:59:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 10.0 · CVE-2026-126124 · CVE-2026-12744 · CVE-2026-12745] Previdian reports a honeypot running Ivanti IT Service Management was hit by an attacker who tried to run PowerShell commands and trigger an outbound connection to confirm code execution. It is not yet clear whether the target was the newly disclosed deserialization RCE (CVE-2026-126124) or two older 9.8 flaws patched in September, and Ivanti still says it has no evidence of in-the-wild exploitation. On-premises customers should move to ITSM 2026.3.1.3 or apply the November security update for 2025.3 through 2026.2 now rather than waiting for confirmation. (Source: SecurityWeek)</description>
+    </item>
+    <item>
+      <title>IIS2Bleed: researchers chain a 7.5-rated HTTP.sys memory leak into unauthenticated RCE on IIS</title>
+      <link>https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html</link>
+      <guid isPermaLink="false">2026-12-10|https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html|IIS2Bleed: researchers chain a 7.5-rated HTTP.sys memory leak into unauthenticated RCE on IIS</guid>
+      <pubDate>Thu, 10 Dec 2026 06:58:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[High 7.5 (researchers rate the chain 9.8) · CVE-2026-145705] An HTTP.sys over-read triggered by a multi-range request over HTTP/2 or HTTP/3 can leak web.config contents, including the ASP.NET machineKey, which the researchers then used to get code execution on a lab site in about a second. Microsoft rates it only as an information leak; it is fixed in the December 8 Windows updates, no exploitation or public exploit code was reported at release, and Huntress has not seen it used in the NemesIIS attacks. Install the update and restart; if you cannot, disable HTTP/2 and HTTP/3 in HTTP.sys, and rotate machine keys and stored secrets on any server that was exposed before patching. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>CircleCI's official MCP server gets a CVE for an unauthenticated command injection via a filename</title>
+      <link>https://tldrdailynews.com/news/technology/technology/circleci-mcp-server-patched-for-critical-unauthenticated-command-injection-wld1wre69u</link>
+      <guid isPermaLink="false">2026-12-10|https://tldrdailynews.com/news/technology/technology/circleci-mcp-server-patched-for-critical-unauthenticated-command-injection-wld1wre69u|CircleCI's official MCP server gets a CVE for an unauthenticated command injection via a filename</guid>
+      <pubDate>Thu, 10 Dec 2026 06:57:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[Critical · CVE-2026-95856] In @circleci/mcp-server-circleci before 0.16.1, the run_evaluation_tests tool dropped a caller-supplied prompt filename straight into shell commands, so anyone who could reach a shared-token remote deployment could run commands on the host; Pluto Security also found a DNS rebinding issue fixed in 0.17.0. The bug now has a CVE ID, and CircleCI has deprecated this server in favor of its hosted MCP server or the CLI-based one. If you still run it, upgrade, require per-request tokens, restrict allowed hosts and origins, and rotate any shared CircleCI token that was exposed. (Source: TLDR Daily News (research by Pluto Security))</description>
+    </item>
+    <item>
+      <title>Anthropic bars Claude from developing new attacks on widely used cryptography</title>
+      <link>https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html</link>
+      <guid isPermaLink="false">2026-12-10|https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html|Anthropic bars Claude from developing new attacks on widely used cryptography</guid>
+      <pubDate>Thu, 10 Dec 2026 06:56:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>Anthropic's usage policy now prohibits using Claude to devise novel or improved ways to break widely deployed cryptography, including post-quantum schemes, while still allowing work such as finding bugs in crypto implementations or replacing weak cipher suites. The change follows reports of a mathematical attack on a weaker elliptic-curve variant found by Anthropic and replicated by OpenAI; the affected algorithms have not been disclosed and NIST's post-quantum standards are said to be unaffected. For defenders this adds weight to existing advice: inventory where ECDSA P-256 is used and plan for the browser and Microsoft root-store distrust dates in early 2027 alongside a post-quantum migration. (Source: The Hacker News)</description>
+    </item>
     <item>
       <title>December Patch Tuesday: exploited Azure API Management flaw needs secret rotation, Exchange OWA zero-day still has no patch</title>
       <link>https://www.it-connect.tech/december-2026-patch-tuesday-1327-flaws-fixed-but-exchanges-zero-day-is-still-unpatched/</link>
@@ -686,86 +726,6 @@
       <pubDate>Fri, 27 Nov 2026 06:53:00 +0800</pubDate>
       <category>AI security</category>
       <description>From February 1, 2027, autonomous agents must use Google's now generally available Workspace MCP servers or CLI under a new AI Tools Addendum, with dedicated OAuth client IDs, narrower scopes and quotas; ordinary apps can keep using REST APIs. On Google Cloud, Agent Gateway adds IAM enforcement, default-deny egress and Model Armor prompt-injection screening, and the addendum bans training on or permanently storing raw Workspace data. Admins should inventory connected agents and OAuth grants now, and developers should move agent integrations over and add user confirmation and injection defenses before the deadline. (Source: Help Net Security)</description>
-    </item>
-    <item>
-      <title>Juniper now reports exploitation of the unauthenticated Session Smart Conductor command injection; upgrade to 7.0.5, 7.1.7 or 7.2.3</title>
-      <link>https://securityonline.info/juniper-session-smart-router-vulnerabilities/</link>
-      <guid isPermaLink="false">2026-11-26|https://securityonline.info/juniper-session-smart-router-vulnerabilities/|Juniper now reports exploitation of the unauthenticated Session Smart Conductor command injection; upgrade to 7.0.5, 7.1.7 or 7.2.3</guid>
-      <pubDate>Thu, 26 Nov 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 9.8 · CVE-2026-103406] Juniper updated bulletin JSA112183 on November 24 to say at least one malicious exploitation of CVE-2026-103406 has been reported to its SIRT; the October advisory had said no attacks were known. The bug lets an unauthenticated attacker run OS commands on Session Smart Conductor during key management, and the same bulletin fixes a 9.8 admin-takeover flaw in Session Smart Router (CVE-2026-103409). There is no workaround, so move to 7.0.5, 7.1.7, 7.2.3 or later and keep Conductor and router management interfaces off untrusted networks until you do. (Source: SecurityOnline)</description>
-    </item>
-    <item>
-      <title>Attackers used a CVSS 10 deserialization bug in the hex.pm registry server to run commands on six production hosts</title>
-      <link>https://thehackernews.com/2026/11/hackers-exploited-cvss-100-hexpm-rce.html</link>
-      <guid isPermaLink="false">2026-11-26|https://thehackernews.com/2026/11/hackers-exploited-cvss-100-hexpm-rce.html|Attackers used a CVSS 10 deserialization bug in the hex.pm registry server to run commands on six production hosts</guid>
-      <pubDate>Thu, 26 Nov 2026 06:59:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[Critical 10.0 · CVE-2026-129514 · CVE-2026-124283 · CVE-2026-133555 · CVE-2026-130411] The Elixir/Erlang package registry hex.pm disclosed that its server accepted Erlang-format request bodies containing struct maps before routing and authentication, a check removed back in 2016, which chained into OS command execution; the attacker sent 69 exploit requests and got code running on six servers before everything was patched. The team's audit found no tampered packages, but it cannot rule out reads of account data such as emails, password hashes and 2FA secrets, so all sessions were revoked. Hex users should change their password, reset 2FA and re-authenticate the client, fetch only from repo.hex.pm until the updated client ships, and anyone self-hosting the hexpm server should deploy the fix; related library fixes landed in ash 3.38.0, db_connection 2.10.3 and new flop releases. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>1Password says a hijacked employee GitHub account let an attacker plant code in backend services and pull customer account records</title>
-      <link>https://www.bleepingcomputer.com/news/security/1password-customer-data-stolen-after-employee-github-account-breach/</link>
-      <guid isPermaLink="false">2026-11-26|https://www.bleepingcomputer.com/news/security/1password-customer-data-stolen-after-employee-github-account-breach/|1Password says a hijacked employee GitHub account let an attacker plant code in backend services and pull customer account records</guid>
-      <pubDate>Thu, 26 Nov 2026 06:58:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>1Password found on November 19 that an employee's corporate GitHub account had been compromised and used to reach private repositories, reach the CI/CD environment and inject code into backend services that collected customer account metadata such as names, emails, IDs, public keys, SRP parameters and invitation or recovery tokens. The company says vaults and their encryption keys were not exposed, a small number of customers were notified, the stolen token was revoked and infrastructure credentials were rotated. It is a reminder to treat developer GitHub identities and CI secrets as production credentials: enforce phishing-resistant MFA and short-lived tokens, and alert on code pushed to deploy paths from unusual sessions; 1Password customers should watch for unexpected invitations, recovery requests and phishing. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>Update: Palo Alto ships PAN-OS fixes for the Fragnesia kernel bug that PHP2Shell attackers used to root firewalls</title>
-      <link>https://www.securityweek.com/palo-alto-networks-patches-fragnesia-flaw-used-to-root-firewalls/</link>
-      <guid isPermaLink="false">2026-11-26|https://www.securityweek.com/palo-alto-networks-patches-fragnesia-flaw-used-to-root-firewalls/|Update: Palo Alto ships PAN-OS fixes for the Fragnesia kernel bug that PHP2Shell attackers used to root firewalls</guid>
-      <pubDate>Thu, 26 Nov 2026 06:57:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Exploited · CVE-2026-46300 · CVE-2026-109618] Palo Alto Networks published PAN-SA-2026-0015 with fixed PAN-OS builds across the 10.2, 11.1, 11.2, 12.1 and 12.2 trains for CVE-2026-46300, the Linux kernel ESP-in-TCP privilege escalation that a China-linked group chained after PHP2Shell RCE to get root on 25 servers. The vendor says the only known path to exploiting it is first compromising an internet-exposed management interface via PHP2Shell. Install the hotfix for your train, confirm the October PHP2Shell patches are in place, and restrict management interfaces to a dedicated network or VPN. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>Eclypsium: most exploited flaws fixed in network appliance advisories last month sat in bundled PHP, Node.js and OpenSSH</title>
-      <link>https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-supply-chain-flaws-in-network-appliances/</link>
-      <guid isPermaLink="false">2026-11-26|https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-supply-chain-flaws-in-network-appliances/|Eclypsium: most exploited flaws fixed in network appliance advisories last month sat in bundled PHP, Node.js and OpenSSH</guid>
-      <pubDate>Thu, 26 Nov 2026 06:56:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[CVE-2026-109618 · CVE-2026-109619 · CVE-2026-76466 · CVE-2026-114625 · CVE-2026-19868] Eclypsium's InfraTrust Pulse reviewed 373 advisories from 23 infrastructure vendors between mid-October and November 19 and found 38 that addressed CISA KEV flaws, 33 of them in third-party components the vendors ship inside their appliances. PHP2Shell fixes were still partial or missing for several vendors as of November 20, and the report's priority list includes Cisco Expressway, Arista VeloCloud Orchestrator, Cisco ASA/FTD VPN and SonicWall SSO VPN bugs already exploited in the wild. Track bundled-component CVEs per appliance rather than per vendor, take management interfaces off the internet, and check devices that were exposed for backdoors that survive patching. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>GreyNoise tracks an agent-driven actor that has compromised 24 Check Point management servers across at least 22 organizations</title>
-      <link>https://www.securityweek.com/check-point-security-management-servers-hacked-in-ai-assisted-campaign/</link>
-      <guid isPermaLink="false">2026-11-26|https://www.securityweek.com/check-point-security-management-servers-hacked-in-ai-assisted-campaign/|GreyNoise tracks an agent-driven actor that has compromised 24 Check Point management servers across at least 22 organizations</guid>
-      <pubDate>Thu, 26 Nov 2026 06:55:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>GreyNoise says the actor it calls GT13 uses agentic harnesses to scan and exploit automatically from 99 IP addresses, with some hands-on-keyboard work, and has hit energy, finance, government, manufacturing and transport targets in several countries since early October. In one victim it tried a long list of old and new CVEs across Citrix, Ivanti, Exchange, vCenter, NetLogon and Check Point SmartConsole, which shows how cheaply AI tooling lets an attacker cycle through known bugs. Patch the whole edge and management estate rather than just the latest headline CVE, and review Check Point Security Management servers for unexpected admin sessions; GreyNoise believes the campaign is ongoing. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>Swiss NCSC confirms its first AI-agent intrusions, hitting critical infrastructure operators in at least two sectors</title>
-      <link>https://securityaffairs.com/204004/hacking/switzerland-confirms-first-ai-agent-cyberattacks-on-local-organisations.html</link>
-      <guid isPermaLink="false">2026-11-26|https://securityaffairs.com/204004/hacking/switzerland-confirms-first-ai-agent-cyberattacks-on-local-organisations.html|Swiss NCSC confirms its first AI-agent intrusions, hitting critical infrastructure operators in at least two sectors</guid>
-      <pubDate>Thu, 26 Nov 2026 06:54:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>Switzerland's NCSC says it received its first reports of attacks run with agentic offensive frameworks, and in every case it knows of the attackers got into the victims' systems through weak passwords, known flaws or exposed services. It notes that internet-reachable instances of agent tools such as ARTEX and CyberStrikeAI have nearly doubled since October. Its advice is basic but now urgent: shrink exposure with allow-lists or geo-blocking, put webmail and VPN behind MFA or passkeys, enforce least privilege, watch for unusual data volumes, and patch critical internet-facing flaws within 24 hours of release. (Source: Security Affairs)</description>
-    </item>
-    <item>
-      <title>Decoy container images show bots using AWS keys leaked in public registries within seconds and draining LLM API credit</title>
-      <link>https://www.helpnetsecurity.com/2026/11/25/docker-aws-key-exposure-bots/</link>
-      <guid isPermaLink="false">2026-11-26|https://www.helpnetsecurity.com/2026/11/25/docker-aws-key-exposure-bots/|Decoy container images show bots using AWS keys leaked in public registries within seconds and draining LLM API credit</guid>
-      <pubDate>Thu, 26 Nov 2026 06:53:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>Stony Brook University researchers pushed 300 nginx look-alike images carrying decoy AWS, OpenAI and Anthropic keys to eight registries; the AWS keys drew over 140,000 API calls from more than 5,000 IPs, with a median of 51 seconds and a fastest of under 8 seconds to first use. The bots watch newest-image listings and pull only the layers likely to hold credentials, and the LLM keys had their balances drained. Keep secrets out of image layers entirely (use build secrets and multi-stage builds), scan images before pushing, scope keys tightly, and rotate immediately if one ever ships in an image. (Source: Help Net Security)</description>
-    </item>
-    <item>
-      <title>WHMCS patches an unauthenticated cart SQL injection that exposes client data and admin password hashes</title>
-      <link>https://thehackernews.com/2026/11/whmcs-sql-injection-flaw-could-expose.html</link>
-      <guid isPermaLink="false">2026-11-26|https://thehackernews.com/2026/11/whmcs-sql-injection-flaw-could-expose.html|WHMCS patches an unauthenticated cart SQL injection that exposes client data and admin password hashes</guid>
-      <pubDate>Thu, 26 Nov 2026 06:52:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[High 8.7 · CVE-2026-82981 · CVE-2026-82979 · CVE-2026-93700] WHMCS fixed three flaws: a no-login SQL injection in the shopping cart (CVE-2026-82981), an authenticated Client Area SQL injection, and an email-campaign bug rated 9.0 that lets a logged-in client read configuration files including database credentials and possibly run code. Fixes are in 9.0.10 and 8.13.8, with 9.1.2 announced for the 9.1 line; 8.0 to 8.12 get no patch, and no attacks have been reported yet. Self-hosted operators should upgrade now, then delete planned or running email campaigns and empty the template cache as the advisory instructs. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>OpenAI and Cisco open-source Shirudo, where AI agents write signed eBPF shields to block exploits until a patch lands</title>
-      <link>https://thehackernews.com/2026/11/openai-and-cisco-unveil-ai-assisted.html</link>
-      <guid isPermaLink="false">2026-11-26|https://thehackernews.com/2026/11/openai-and-cisco-unveil-ai-assisted.html|OpenAI and Cisco open-source Shirudo, where AI agents write signed eBPF shields to block exploits until a patch lands</guid>
-      <pubDate>Thu, 26 Nov 2026 06:51:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>Shirudo is a Linux runtime built on Tetragon in which AI agents draft eBPF rules that block a specific exploit path without restarting the service; shields are signed, verified via TPM on the host, start in monitor-only mode and need operator approval before they block. In a demo, a Codex-generated shield stopped a Java4Shell attempt against a live Elasticsearch service. It is an early, interesting model for AI-assisted virtual patching, but treat agent-written kernel policy like any other change: review it, stage it in monitor mode, and keep the real patch on schedule. (Source: The Hacker News)</description>
     </item>
   </channel>
 </rss>

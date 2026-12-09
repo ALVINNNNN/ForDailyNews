@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-10",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "NemesIIS ASP.NET RCE exploited within a day of its patch; Huntress counts 500+ hit IIS servers",
+      "cve": ["CVE-2026-142748"],
+      "severity": "Critical 9.8",
+      "summary": "A code injection flaw in classic ASP.NET on the .NET Framework lets an unauthenticated attacker run code on an IIS server with one HTTP request; ASP.NET Core and .NET 5+ are not affected. Microsoft fixed it in the December 8 .NET Framework updates, and Huntress saw exploitation begin on December 9, reaching more than 532 servers in about 465 organizations, with attackers moving from discovery commands to webshells, XMRig miners, the GodPotato privilege-escalation tool and NukeRAT (one payload pulled from kaquanhao.oss-cn-hongkong[.]aliyuncs[.]com). Patch and restart internet-facing IIS first, use WAF rules where you cannot patch yet, and on any server that shows signs of compromise isolate it, preserve IIS logs, hunt for webshells and new accounts, and regenerate machine keys.",
+      "source": "Huntress",
+      "published": "2026-12-09",
+      "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+    },
+    {
+      "category": "zero-day",
+      "title": "Update: honeypot catches exploitation attempt against Ivanti ITSM a day after the CVSS 10 disclosure",
+      "cve": ["CVE-2026-126124", "CVE-2026-12744", "CVE-2026-12745"],
+      "severity": "Critical 10.0",
+      "summary": "Previdian reports a honeypot running Ivanti IT Service Management was hit by an attacker who tried to run PowerShell commands and trigger an outbound connection to confirm code execution. It is not yet clear whether the target was the newly disclosed deserialization RCE (CVE-2026-126124) or two older 9.8 flaws patched in September, and Ivanti still says it has no evidence of in-the-wild exploitation. On-premises customers should move to ITSM 2026.3.1.3 or apply the November security update for 2025.3 through 2026.2 now rather than waiting for confirmation.",
+      "source": "SecurityWeek",
+      "published": "2026-12-09",
+      "url": "https://www.securityweek.com/hackers-target-ivanti-itsm-a-day-after-max-severity-flaw-comes-to-light/"
+    },
+    {
+      "category": "appsec",
+      "title": "IIS2Bleed: researchers chain a 7.5-rated HTTP.sys memory leak into unauthenticated RCE on IIS",
+      "cve": ["CVE-2026-145705"],
+      "severity": "High 7.5 (researchers rate the chain 9.8)",
+      "summary": "An HTTP.sys over-read triggered by a multi-range request over HTTP/2 or HTTP/3 can leak web.config contents, including the ASP.NET machineKey, which the researchers then used to get code execution on a lab site in about a second. Microsoft rates it only as an information leak; it is fixed in the December 8 Windows updates, no exploitation or public exploit code was reported at release, and Huntress has not seen it used in the NemesIIS attacks. Install the update and restart; if you cannot, disable HTTP/2 and HTTP/3 in HTTP.sys, and rotate machine keys and stored secrets on any server that was exposed before patching.",
+      "source": "The Hacker News",
+      "published": "2026-12-09",
+      "url": "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html"
+    },
+    {
+      "category": "ai",
+      "title": "CircleCI's official MCP server gets a CVE for an unauthenticated command injection via a filename",
+      "cve": ["CVE-2026-95856"],
+      "severity": "Critical",
+      "summary": "In @circleci/mcp-server-circleci before 0.16.1, the run_evaluation_tests tool dropped a caller-supplied prompt filename straight into shell commands, so anyone who could reach a shared-token remote deployment could run commands on the host; Pluto Security also found a DNS rebinding issue fixed in 0.17.0. The bug now has a CVE ID, and CircleCI has deprecated this server in favor of its hosted MCP server or the CLI-based one. If you still run it, upgrade, require per-request tokens, restrict allowed hosts and origins, and rotate any shared CircleCI token that was exposed.",
+      "source": "TLDR Daily News (research by Pluto Security)",
+      "published": "2026-12-09",
+      "url": "https://tldrdailynews.com/news/technology/technology/circleci-mcp-server-patched-for-critical-unauthenticated-command-injection-wld1wre69u"
+    },
+    {
+      "category": "ai",
+      "title": "Anthropic bars Claude from developing new attacks on widely used cryptography",
+      "cve": [],
+      "severity": "",
+      "summary": "Anthropic's usage policy now prohibits using Claude to devise novel or improved ways to break widely deployed cryptography, including post-quantum schemes, while still allowing work such as finding bugs in crypto implementations or replacing weak cipher suites. The change follows reports of a mathematical attack on a weaker elliptic-curve variant found by Anthropic and replicated by OpenAI; the affected algorithms have not been disclosed and NIST's post-quantum standards are said to be unaffected. For defenders this adds weight to existing advice: inventory where ECDSA P-256 is used and plan for the browser and Microsoft root-store distrust dates in early 2027 alongside a post-quantum migration.",
+      "source": "The Hacker News",
+      "published": "2026-12-09",
+      "url": "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html"
+    }
+  ]
+}
