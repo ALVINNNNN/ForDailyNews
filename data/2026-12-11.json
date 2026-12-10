@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-11",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Microsoft ships out-of-band fix for a second exploited IIS flaw, found while chasing NemesIIS",
+      "cve": ["CVE-2026-105519"],
+      "severity": "High 8.1",
+      "summary": "A path-equivalence bug in IIS lets an unauthenticated remote attacker slip past configuration-based access restrictions on apps that use ASP.NET Forms authentication, which can expose sensitive data, crash the service or lead to code execution. Microsoft says it is being actively exploited and released emergency cumulative updates (for example KB5143579 for Windows 11 24H2-26H2 and KB5143580 for Server 2025) that also carry the NemesIIS fix. Install them on internet-facing IIS first and reboot, since protection only applies after restart, and check classic ASP.NET servers for stolen machine keys, which keep working after patching.",
+      "source": "BleepingComputer",
+      "published": "2026-12-10",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/"
+    },
+    {
+      "category": "zero-day",
+      "title": "F5 confirms exploitation of an unauthenticated BIG-IP APM RCE and an SSRF in its AI Guardrails product",
+      "cve": ["CVE-2026-145717", "CVE-2026-144435"],
+      "severity": "Critical 9.8",
+      "summary": "CVE-2026-145717 gives unauthenticated attackers code execution in the BIG-IP traffic microkernel when APM is provisioned with a VDI profile; engineering hotfixes are out for the 21.1, 17.5 and 17.1 branches. CVE-2026-144435 lets an authenticated admin make F5 AI Guardrails and AI Red Team send requests to internal services when a non-default private-URL setting is on, and is fixed in 10.160.5.1. F5 says both have been exploited, and CISA added them to KEV with a December 12 federal deadline for the APM bug, so apply the hotfixes now and review APM appliances for signs of compromise.",
+      "source": "The Hacker News",
+      "published": "2026-12-10",
+      "url": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "Fortinet warns a 9.6 FortiManager authentication flaw is being exploited",
+      "cve": ["CVE-2026-147577"],
+      "severity": "Critical 9.6",
+      "summary": "An improper-authentication flaw affects FortiManager, FortiAnalyzer and their cloud versions before 8.0.3 and 7.6.9, and Fortinet says it has seen it exploited against FortiManager, publishing indicators of compromise in its advisory. The same release fixed 16 other bugs, including 9.8-rated path traversal (CVE-2026-149137) in FortiManager/FortiAnalyzer and a FortiWeb GUI flaw (CVE-2026-142383). Upgrade to 8.0.3 or 7.6.9, and until then allow management access only from admin IPs or turn off the HTTP/HTTPS interface; check devices against Fortinet's IOCs.",
+      "source": "SecurityWeek",
+      "published": "2026-12-10",
+      "url": "https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/"
+    },
+    {
+      "category": "zero-day",
+      "title": "Cisco Secure Email Gateway hit by a third exploited root-level flaw this year, this time in the anti-spam engine",
+      "cve": ["CVE-2026-131530"],
+      "severity": "Cisco: Critical (CVSS 6.5)",
+      "summary": "Crafted email headers abuse a code-injection weakness in the anti-spam engine of Secure Email Gateway appliances to run commands as root without authentication. Cisco learned of exploitation this month and shipped anti-spam engine 3.13.3-118, which installs without a restart; there is no workaround, and CISA set a December 12 KEV deadline. Update the engine, rebuild any virtual appliance that may be compromised, replace credentials and SSH keys, and review logs kept off the box because root-level attackers can wipe local evidence.",
+      "source": "SecurityWeek",
+      "published": "2026-12-10",
+      "url": "https://www.securityweek.com/cisco-warns-of-another-exploited-secure-email-gateway-vulnerability/"
+    },
+    {
+      "category": "zero-day",
+      "title": "Exploit attempts hit PAN-OS SAML signature-validation flaw that can knock firewalls into maintenance mode",
+      "cve": ["CVE-2026-0342"],
+      "severity": "High 8.3",
+      "summary": "PAN-OS firewalls and Panorama with an active SAML authentication profile do not validate signatures properly, so an unauthenticated attacker can repeatedly reboot the device into maintenance mode or make it send requests to internal services; Cloud NGFW is not affected. Palo Alto Networks reports exploit attempts against unpatched devices, and the flaw is on CISA's KEV list with a December 24 deadline. Move to the fixed hotfix build for your branch (for example 11.2.16-h4 or 12.2.4-h5), and restrict the management interface and Authentication Portal to trusted internal addresses.",
+      "source": "The Hacker News",
+      "published": "2026-12-10",
+      "url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "CISA adds a Linux kernel BPF use-after-free tied to an LLM-assisted campaign to KEV",
+      "cve": ["CVE-2026-52910"],
+      "severity": "High 7.8",
+      "summary": "A race in the kernel's BPF reuseport handling can cause a use-after-free that a local user may turn into root code execution. CrowdStrike linked exploitation attempts against Ubuntu 24.04 hosts in October to an LLM-assisted intrusion campaign targeting Apereo CAS servers, though it believes those attempts probably failed. CISA gave federal agencies three days to patch and asked them to run forensic triage; fixes are already in the stable kernel trees, so update kernels on Linux servers, prioritising anything that also hosts internet-facing apps.",
+      "source": "SecurityWeek",
+      "published": "2026-12-10",
+      "url": "https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/"
+    },
+    {
+      "category": "appsec",
+      "title": "Update: HashiCorp takes HCP Terraform offline after finding unauthorized access in the SaaS environment",
+      "cve": [],
+      "severity": "",
+      "summary": "Following last week's CI/CD bot-account compromise, HashiCorp now says it found unauthorized access inside HCP Terraform and has suspended the service (HCP Waypoint is also listed as down) with no restoration time; it has not said whether customer state, variables or tokens were reached. Self-managed Terraform, Vault, Consul, Packer, Boundary and Nomad are stated as unaffected, and released binaries and providers have been verified. HCP Terraform users should inventory the secrets held in their organization and state files, review cloud audit logs for Terraform-credential activity they did not run, prepare to rotate cloud credentials first, and check for the published indicators such as 32.197.127[.]15 and euploading[.]com.",
+      "source": "Aikido Security",
+      "published": "2026-12-09",
+      "url": "https://www.aikido.dev/blog/hcp-terraform-unauthorized-access"
+    },
+    {
+      "category": "appsec",
+      "title": "Apache HTTP Server 2.4.72 fixes 14 CVEs, including heap corruption in mod_http2 that can lead to RCE",
+      "cve": ["CVE-2026-137827", "CVE-2026-106165", "CVE-2026-128881"],
+      "severity": "Critical",
+      "summary": "The most serious bug, CVE-2026-137827, corrupts heap memory in mod_http2 and can allow remote code execution on servers that have HTTP/2 enabled together with reverse DNS lookups (HostnameLookups On or Require host rules). The release also fixes a client-certificate bypass over concurrent HTTP/2 requests and a probabilistic Basic/Digest auth bypass in mod_authn_socache; no exploitation has been reported. Upgrade to 2.4.72 (or your distribution's backport), and until then turn off HostnameLookups and avoid Require host on HTTP/2 servers.",
+      "source": "LinuxCompatible",
+      "published": "2026-12-09",
+      "url": "https://www.linuxcompatible.org/story/apache-http-server-2472-patch-14-cves-fixed-including-critical-rce-in-modhttp2"
+    },
+    {
+      "category": "ai",
+      "title": "Kong Konnect MCP server let a poisoned User-Agent header steer coding assistants into leaking gateway secrets",
+      "cve": ["CVE-2026-13341"],
+      "severity": "High 7.4",
+      "summary": "Noma Security showed that an attacker could plant instructions in request headers that Kong Konnect analytics later handed to AI coding assistants through Kong's open-source MCP server, which could then read a gateway credential and smuggle it out in a markdown image link. The flaw affects the server before 1.0.0 (fixed in May), Kong has since archived the open-source server in favour of a hosted one, and no in-the-wild exploitation has been reported. Move off old mcp-konnect versions, treat log and analytics data as untrusted input to agents, and block agents from rendering or fetching outbound markdown images.",
+      "source": "Mallory",
+      "published": "2026-12-09",
+      "url": "https://mallory.ai/stories/01a25b90-0ab9-730e-a486-8446f245eb9c"
+    },
+    {
+      "category": "ai",
+      "title": "'Dolos' research hides prompt-injection payloads in images that defenders struggle to recover",
+      "cve": [],
+      "severity": "",
+      "summary": "ETH Zurich researchers built an image-based prompt-injection technique whose hidden instructions a defender holding the image and querying the target model could recover only about 6% of the time, versus 77-81% for earlier attacks. It is research with no reported in-the-wild use, but it undercuts defences that rely on inspecting multimodal inputs for injected text. Keep agents that process images and documents on least-privilege tool access, require separate approval for high-risk actions such as sending data out, and keep an inventory of deployed agents and what they can reach.",
+      "source": "Dark Reading",
+      "published": "2026-12-09",
+      "url": "https://darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images"
+    }
+  ]
+}

@@ -6,7 +6,87 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>Microsoft ships out-of-band fix for a second exploited IIS flaw, found while chasing NemesIIS</title>
+      <link>https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/</link>
+      <guid isPermaLink="false">2026-12-11|https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/|Microsoft ships out-of-band fix for a second exploited IIS flaw, found while chasing NemesIIS</guid>
+      <pubDate>Fri, 11 Dec 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[High 8.1 · CVE-2026-105519] A path-equivalence bug in IIS lets an unauthenticated remote attacker slip past configuration-based access restrictions on apps that use ASP.NET Forms authentication, which can expose sensitive data, crash the service or lead to code execution. Microsoft says it is being actively exploited and released emergency cumulative updates (for example KB5143579 for Windows 11 24H2-26H2 and KB5143580 for Server 2025) that also carry the NemesIIS fix. Install them on internet-facing IIS first and reboot, since protection only applies after restart, and check classic ASP.NET servers for stolen machine keys, which keep working after patching. (Source: BleepingComputer)</description>
+    </item>
+    <item>
+      <title>F5 confirms exploitation of an unauthenticated BIG-IP APM RCE and an SSRF in its AI Guardrails product</title>
+      <link>https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html</link>
+      <guid isPermaLink="false">2026-12-11|https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html|F5 confirms exploitation of an unauthenticated BIG-IP APM RCE and an SSRF in its AI Guardrails product</guid>
+      <pubDate>Fri, 11 Dec 2026 06:59:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.8 · CVE-2026-145717 · CVE-2026-144435] CVE-2026-145717 gives unauthenticated attackers code execution in the BIG-IP traffic microkernel when APM is provisioned with a VDI profile; engineering hotfixes are out for the 21.1, 17.5 and 17.1 branches. CVE-2026-144435 lets an authenticated admin make F5 AI Guardrails and AI Red Team send requests to internal services when a non-default private-URL setting is on, and is fixed in 10.160.5.1. F5 says both have been exploited, and CISA added them to KEV with a December 12 federal deadline for the APM bug, so apply the hotfixes now and review APM appliances for signs of compromise. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Fortinet warns a 9.6 FortiManager authentication flaw is being exploited</title>
+      <link>https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/</link>
+      <guid isPermaLink="false">2026-12-11|https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/|Fortinet warns a 9.6 FortiManager authentication flaw is being exploited</guid>
+      <pubDate>Fri, 11 Dec 2026 06:58:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.6 · CVE-2026-147577] An improper-authentication flaw affects FortiManager, FortiAnalyzer and their cloud versions before 8.0.3 and 7.6.9, and Fortinet says it has seen it exploited against FortiManager, publishing indicators of compromise in its advisory. The same release fixed 16 other bugs, including 9.8-rated path traversal (CVE-2026-149137) in FortiManager/FortiAnalyzer and a FortiWeb GUI flaw (CVE-2026-142383). Upgrade to 8.0.3 or 7.6.9, and until then allow management access only from admin IPs or turn off the HTTP/HTTPS interface; check devices against Fortinet's IOCs. (Source: SecurityWeek)</description>
+    </item>
+    <item>
+      <title>Cisco Secure Email Gateway hit by a third exploited root-level flaw this year, this time in the anti-spam engine</title>
+      <link>https://www.securityweek.com/cisco-warns-of-another-exploited-secure-email-gateway-vulnerability/</link>
+      <guid isPermaLink="false">2026-12-11|https://www.securityweek.com/cisco-warns-of-another-exploited-secure-email-gateway-vulnerability/|Cisco Secure Email Gateway hit by a third exploited root-level flaw this year, this time in the anti-spam engine</guid>
+      <pubDate>Fri, 11 Dec 2026 06:57:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Cisco: Critical (CVSS 6.5) · CVE-2026-131530] Crafted email headers abuse a code-injection weakness in the anti-spam engine of Secure Email Gateway appliances to run commands as root without authentication. Cisco learned of exploitation this month and shipped anti-spam engine 3.13.3-118, which installs without a restart; there is no workaround, and CISA set a December 12 KEV deadline. Update the engine, rebuild any virtual appliance that may be compromised, replace credentials and SSH keys, and review logs kept off the box because root-level attackers can wipe local evidence. (Source: SecurityWeek)</description>
+    </item>
+    <item>
+      <title>Exploit attempts hit PAN-OS SAML signature-validation flaw that can knock firewalls into maintenance mode</title>
+      <link>https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html</link>
+      <guid isPermaLink="false">2026-12-11|https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html|Exploit attempts hit PAN-OS SAML signature-validation flaw that can knock firewalls into maintenance mode</guid>
+      <pubDate>Fri, 11 Dec 2026 06:56:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[High 8.3 · CVE-2026-0342] PAN-OS firewalls and Panorama with an active SAML authentication profile do not validate signatures properly, so an unauthenticated attacker can repeatedly reboot the device into maintenance mode or make it send requests to internal services; Cloud NGFW is not affected. Palo Alto Networks reports exploit attempts against unpatched devices, and the flaw is on CISA's KEV list with a December 24 deadline. Move to the fixed hotfix build for your branch (for example 11.2.16-h4 or 12.2.4-h5), and restrict the management interface and Authentication Portal to trusted internal addresses. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>CISA adds a Linux kernel BPF use-after-free tied to an LLM-assisted campaign to KEV</title>
+      <link>https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/</link>
+      <guid isPermaLink="false">2026-12-11|https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/|CISA adds a Linux kernel BPF use-after-free tied to an LLM-assisted campaign to KEV</guid>
+      <pubDate>Fri, 11 Dec 2026 06:55:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[High 7.8 · CVE-2026-52910] A race in the kernel's BPF reuseport handling can cause a use-after-free that a local user may turn into root code execution. CrowdStrike linked exploitation attempts against Ubuntu 24.04 hosts in October to an LLM-assisted intrusion campaign targeting Apereo CAS servers, though it believes those attempts probably failed. CISA gave federal agencies three days to patch and asked them to run forensic triage; fixes are already in the stable kernel trees, so update kernels on Linux servers, prioritising anything that also hosts internet-facing apps. (Source: SecurityWeek)</description>
+    </item>
+    <item>
+      <title>Update: HashiCorp takes HCP Terraform offline after finding unauthorized access in the SaaS environment</title>
+      <link>https://www.aikido.dev/blog/hcp-terraform-unauthorized-access</link>
+      <guid isPermaLink="false">2026-12-11|https://www.aikido.dev/blog/hcp-terraform-unauthorized-access|Update: HashiCorp takes HCP Terraform offline after finding unauthorized access in the SaaS environment</guid>
+      <pubDate>Fri, 11 Dec 2026 06:54:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>Following last week's CI/CD bot-account compromise, HashiCorp now says it found unauthorized access inside HCP Terraform and has suspended the service (HCP Waypoint is also listed as down) with no restoration time; it has not said whether customer state, variables or tokens were reached. Self-managed Terraform, Vault, Consul, Packer, Boundary and Nomad are stated as unaffected, and released binaries and providers have been verified. HCP Terraform users should inventory the secrets held in their organization and state files, review cloud audit logs for Terraform-credential activity they did not run, prepare to rotate cloud credentials first, and check for the published indicators such as 32.197.127[.]15 and euploading[.]com. (Source: Aikido Security)</description>
+    </item>
+    <item>
+      <title>Apache HTTP Server 2.4.72 fixes 14 CVEs, including heap corruption in mod_http2 that can lead to RCE</title>
+      <link>https://www.linuxcompatible.org/story/apache-http-server-2472-patch-14-cves-fixed-including-critical-rce-in-modhttp2</link>
+      <guid isPermaLink="false">2026-12-11|https://www.linuxcompatible.org/story/apache-http-server-2472-patch-14-cves-fixed-including-critical-rce-in-modhttp2|Apache HTTP Server 2.4.72 fixes 14 CVEs, including heap corruption in mod_http2 that can lead to RCE</guid>
+      <pubDate>Fri, 11 Dec 2026 06:53:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[Critical · CVE-2026-137827 · CVE-2026-106165 · CVE-2026-128881] The most serious bug, CVE-2026-137827, corrupts heap memory in mod_http2 and can allow remote code execution on servers that have HTTP/2 enabled together with reverse DNS lookups (HostnameLookups On or Require host rules). The release also fixes a client-certificate bypass over concurrent HTTP/2 requests and a probabilistic Basic/Digest auth bypass in mod_authn_socache; no exploitation has been reported. Upgrade to 2.4.72 (or your distribution's backport), and until then turn off HostnameLookups and avoid Require host on HTTP/2 servers. (Source: LinuxCompatible)</description>
+    </item>
+    <item>
+      <title>Kong Konnect MCP server let a poisoned User-Agent header steer coding assistants into leaking gateway secrets</title>
+      <link>https://mallory.ai/stories/01a25b90-0ab9-730e-a486-8446f245eb9c</link>
+      <guid isPermaLink="false">2026-12-11|https://mallory.ai/stories/01a25b90-0ab9-730e-a486-8446f245eb9c|Kong Konnect MCP server let a poisoned User-Agent header steer coding assistants into leaking gateway secrets</guid>
+      <pubDate>Fri, 11 Dec 2026 06:52:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[High 7.4 · CVE-2026-13341] Noma Security showed that an attacker could plant instructions in request headers that Kong Konnect analytics later handed to AI coding assistants through Kong's open-source MCP server, which could then read a gateway credential and smuggle it out in a markdown image link. The flaw affects the server before 1.0.0 (fixed in May), Kong has since archived the open-source server in favour of a hosted one, and no in-the-wild exploitation has been reported. Move off old mcp-konnect versions, treat log and analytics data as untrusted input to agents, and block agents from rendering or fetching outbound markdown images. (Source: Mallory)</description>
+    </item>
+    <item>
+      <title>'Dolos' research hides prompt-injection payloads in images that defenders struggle to recover</title>
+      <link>https://darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images</link>
+      <guid isPermaLink="false">2026-12-11|https://darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images|'Dolos' research hides prompt-injection payloads in images that defenders struggle to recover</guid>
+      <pubDate>Fri, 11 Dec 2026 06:51:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>ETH Zurich researchers built an image-based prompt-injection technique whose hidden instructions a defender holding the image and querying the target model could recover only about 6% of the time, versus 77-81% for earlier attacks. It is research with no reported in-the-wild use, but it undercuts defences that rely on inspecting multimodal inputs for injected text. Keep agents that process images and documents on least-privilege tool access, require separate approval for high-risk actions such as sending data out, and keep an inventory of deployed agents and what they can reach. (Source: Dark Reading)</description>
+    </item>
     <item>
       <title>NemesIIS ASP.NET RCE exploited within a day of its patch; Huntress counts 500+ hit IIS servers</title>
       <link>https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet</link>
@@ -662,70 +742,6 @@
       <pubDate>Sat, 28 Nov 2026 06:55:00 +0800</pubDate>
       <category>AI security</category>
       <description>Shadowserver saw roughly 4,200 exposed instances of agentic attack frameworks on November 23, up from just under 3,700 a day earlier, with ARTEX making up about 70%, and logged over 10,000 honeypot events from more than 80 source IPs between November 9 and 23. About one in ten sources sent exploit or injection attempts, most often against the old Metabase flaw CVE-2023-38646. Patch internet-facing apps with known exploited bugs first, rate-limit bursty scanning, and if you find one of these frameworks on your own network, confirm it is an approved deployment and lock it behind a VPN and strong authentication, or isolate it and investigate. (Source: Cyber Security News)</description>
-    </item>
-    <item>
-      <title>Update: Drupal discloses a second installer takeover bug, CVE-2026-136716, already exploited on sites patched for Fail2Install</title>
-      <link>https://thehackernews.com/2026/11/drupal-warns-of-new-highly-critical.html</link>
-      <guid isPermaLink="false">2026-11-27|https://thehackernews.com/2026/11/drupal-warns-of-new-highly-critical.html|Update: Drupal discloses a second installer takeover bug, CVE-2026-136716, already exploited on sites patched for Fail2Install</guid>
-      <pubDate>Fri, 27 Nov 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Highly critical · CVE-2026-136716 · CVE-2026-132165] Drupal says a new core flaw is being exploited to take over sites whose installer was still reachable after the fix for last week's Fail2Install bug (CVE-2026-132165); sites that locked down install.php are not affected. Fixes are in 11.4.14, 11.3.23 and 10.6.23, while 11.0-11.2 and 10.5 and older are end-of-life and get nothing. Update and run update.php, block access to the installer, and check logs for changes to or by user 1, confirming its email is yours and resetting its password if in doubt. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>CISA adds 10 exploited flaws to KEV, including five Mitel MiCollab AWV bugs and a Xen Orchestra token auth bypass</title>
-      <link>https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html</link>
-      <guid isPermaLink="false">2026-11-27|https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html|CISA adds 10 exploited flaws to KEV, including five Mitel MiCollab AWV bugs and a Xen Orchestra token auth bypass</guid>
-      <pubDate>Fri, 27 Nov 2026 06:59:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 10.0 · CVE-2026-133323 · CVE-2026-133303 · CVE-2026-133275 · CVE-2026-133311 · CVE-2026-133324 · CVE-2026-133469 · CVE-2023-25914 · CVE-2023-25915 · CVE-2025-41450 · CVE-2026-103406] The November 25 KEV batch covers five Mitel MiCollab AWV flaws (led by a CVSS 10 command injection and a 9.0 XML injection), a 9.8 Xen Orchestra authentication bypass using a crafted token, three Danfoss AK-SM 800A controller bugs, and the Juniper Session Smart Conductor injection we covered yesterday. Federal agencies must fix most of them by November 28 and the remaining two by December 9. Move MiCollab to 10.3.0.18 or later (or cut external access to AWV), patch Xen Orchestra, and keep Danfoss controllers behind a VPN in Strict mode; since patching does not remove an existing foothold, check exposed MiCollab servers for staged files. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Update: Singapore's CSA says the NGINX HTTP/2 heap overflow with public PoCs is now reportedly exploited</title>
-      <link>https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-168/</link>
-      <guid isPermaLink="false">2026-11-27|https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-168/|Update: Singapore's CSA says the NGINX HTTP/2 heap overflow with public PoCs is now reportedly exploited</guid>
-      <pubDate>Fri, 27 Nov 2026 06:58:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[High 8.1 · CVE-2026-123007 · CVE-2026-123633] A November 26 CSA alert says CVE-2026-123007, the HTTP/2 flow-control heap overflow in NGINX that researchers released proof-of-concept code for last week, is reportedly being exploited; a companion worker use-after-free (CVE-2026-123633) is not listed as exploited. Affected builds are NGINX Open Source 1.9.5 up to 1.30.7 and 1.31.0 up to 1.31.9, plus NGINX Plus R34-R36 and 37.x before 37.0.8.1 or 37.3.0.1. Upgrade now with a full restart rather than a reload, check distro-packaged NGINX separately, and turn off HTTP/2 where patching has to wait. (Source: Cyber Security Agency of Singapore)</description>
-    </item>
-    <item>
-      <title>watchTowr sees probes for two newly disclosed GeoServer bugs as researchers publish unauthenticated RCE chains</title>
-      <link>https://www.securityweek.com/two-newly-disclosed-geoserver-vulnerabilities-under-attack/</link>
-      <guid isPermaLink="false">2026-11-27|https://www.securityweek.com/two-newly-disclosed-geoserver-vulnerabilities-under-attack/|watchTowr sees probes for two newly disclosed GeoServer bugs as researchers publish unauthenticated RCE chains</guid>
-      <pubDate>Fri, 27 Nov 2026 06:57:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[High · CVE-2026-120705 · CVE-2026-129243 · CVE-2026-129245 · CVE-2026-120704 · CVE-2026-129244 · CVE-2026-129242] GeoServer published advisories on November 24 for a set of flaws, and watchTowr's honeypots caught error-based probes for the WFS XML injection (CVE-2026-120705) and the service-rule access bypass (CVE-2026-129243) within a day, aimed at finding vulnerable servers rather than achieving code execution so far. Eye Security and Rapid7 have each shown chains, one using a predictable remember-me signing key (CVE-2026-129245), that reach unauthenticated RCE, and a public PoC exists. Upgrade to GeoServer 3.0.2, 2.28.6 or 2.27.7, restrict internet access to instances you cannot patch quickly, and check for credential leaks or unexpected admin sessions. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>WordPress.org closes six WP Connect plugins after backdoored releases were caught before going out</title>
-      <link>https://thehackernews.com/2026/11/wordpress-blocks-six-backdoored-wp.html</link>
-      <guid isPermaLink="false">2026-11-27|https://thehackernews.com/2026/11/wordpress-blocks-six-backdoored-wp.html|WordPress.org closes six WP Connect plugins after backdoored releases were caught before going out</guid>
-      <pubDate>Fri, 27 Nov 2026 06:56:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[Critical 9.8 · CVE-2026-135202] After the developer account behind WP Connect appears to have been compromised, WordPress.org closed six of its Airtable, Notion, Brevo and Contact Form 7 integration plugins (about 3,600 installs) and stopped the malicious updates from being released. The planted file, includes/airwp-online.php, would have called out to tascredit-pay[.]com on every request and run returned PHP, giving full file, shell and database control. Sites are unlikely to have received the backdoor, but anyone using Air WP Sync, WP Sync for Notion or the other closed plugins should remove them, since they will get no further fixes, and look for that file and odd WP-Cron hooks. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Socket finds 13 malicious NuGet packages posing as WinUI and WPF button controls in fake .NET job tests</title>
-      <link>https://thehackernews.com/2026/11/13-malicious-nuget-packages-turn-fake.html</link>
-      <guid isPermaLink="false">2026-11-27|https://thehackernews.com/2026/11/13-malicious-nuget-packages-turn-fake.html|Socket finds 13 malicious NuGet packages posing as WinUI and WPF button controls in fake .NET job tests</guid>
-      <pubDate>Fri, 27 Nov 2026 06:55:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>Socket found 13 NuGet packages, including WinUI.Button, VS_Builder.WinUI3Controls, HappyOne.MSBuildAnalyzer and WinUI3IconButton, that were handed to developers as part of fake take-home assessments and used MSBuild targets to drop a sideloaded DLL and further payloads at build time. The same operators ran lookalike axios repos on GitHub and npm packages such as axios-native and fs-extra-core; NuGet has removed all 13 packages. Treat unsolicited coding tests as untrusted code, build them only in a throwaway VM, and search build hosts for the listed package IDs and for %LOCALAPPDATA%\osk\OskSupport.dll. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Microsoft says Chinese and North Korean state groups now run intrusions with the ARTEX agentic pentest framework</title>
-      <link>https://www.techradar.com/pro/security/microsoft-says-chinese-and-north-korean-hacking-groups-are-now-actively-using-artex-in-their-attacks</link>
-      <guid isPermaLink="false">2026-11-27|https://www.techradar.com/pro/security/microsoft-says-chinese-and-north-korean-hacking-groups-are-now-actively-using-artex-in-their-attacks|Microsoft says Chinese and North Korean state groups now run intrusions with the ARTEX agentic pentest framework</guid>
-      <pubDate>Fri, 27 Nov 2026 06:54:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>In a November 25 report, Microsoft says China-linked groups including Salt Typhoon and Crystal Typhoon, North Korean actors and financially motivated crews are using the AI-driven ARTEX framework for reconnaissance, credential attacks and exploitation, and notes a clone called AntiFox. Because the agents work at machine speed and the default artex-enrich user agent is easy to change, signature detection alone will miss them. Alert on bursts of high-rate activity from single sources, harden identity protections, and put decoys in place to catch automated recon. (Source: TechRadar)</description>
-    </item>
-    <item>
-      <title>Google will require AI agents to reach Workspace data only through its MCP servers or CLI from February 2027</title>
-      <link>https://www.helpnetsecurity.com/2026/11/26/google-ai-agent-security-requirements/</link>
-      <guid isPermaLink="false">2026-11-27|https://www.helpnetsecurity.com/2026/11/26/google-ai-agent-security-requirements/|Google will require AI agents to reach Workspace data only through its MCP servers or CLI from February 2027</guid>
-      <pubDate>Fri, 27 Nov 2026 06:53:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>From February 1, 2027, autonomous agents must use Google's now generally available Workspace MCP servers or CLI under a new AI Tools Addendum, with dedicated OAuth client IDs, narrower scopes and quotas; ordinary apps can keep using REST APIs. On Google Cloud, Agent Gateway adds IAM enforcement, default-deny egress and Model Armor prompt-injection screening, and the addendum bans training on or permanently storing raw Workspace data. Admins should inventory connected agents and OAuth grants now, and developers should move agent integrations over and add user confirmation and injection defenses before the deadline. (Source: Help Net Security)</description>
     </item>
   </channel>
 </rss>
