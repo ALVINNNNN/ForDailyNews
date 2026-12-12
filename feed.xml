@@ -6,7 +6,55 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>Vite dev-server flaw exploited to steal AI and cloud keys and drop Havoc; CISA deadline is tomorrow</title>
+      <link>https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html</link>
+      <guid isPermaLink="false">2026-12-13|https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html|Vite dev-server flaw exploited to steal AI and cloud keys and drop Havoc; CISA deadline is tomorrow</guid>
+      <pubDate>Sun, 13 Dec 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.1 · CVE-2026-140097] An improper-escaping bug in Vite lets anyone who can reach an exposed dev server read arbitrary files and run code with one HTTP request, and VulnCheck saw exploitation start on December 1, less than a day after the CVE was issued, with mass scanning from 700+ source IPs by December 5. Unit 42 reports attackers grabbing environment variables (OpenAI, Anthropic, Gemini, AWS, GCP, Kubernetes and GitHub credentials), planting SSH keys, escalating via Docker and, on Windows, loading Havoc through 167.254.242[.]39 and the C2 verify.windows-upgrade[.]app. CISA added it to KEV on December 11 with a December 14 federal deadline. Upgrade to vite 8.3.7, 8.2.5, 8.1.7, 7.3.8 or 6.4.6 (vite-plus 1.5.1), stop binding dev servers to the network with --host or server.host, and rotate any secrets that were present on exposed hosts. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Update: Mandiant ties SharePoint zero-day abuse to Plume Castle, which also planted a NetScaler bootkit that survives firmware upgrades</title>
+      <link>https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html</link>
+      <guid isPermaLink="false">2026-12-13|https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html|Update: Mandiant ties SharePoint zero-day abuse to Plume Castle, which also planted a NetScaler bootkit that survives firmware upgrades</guid>
+      <pubDate>Sun, 13 Dec 2026 06:59:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[5.3 · CVE-2026-56164] Google Threat Intelligence and Mandiant say the suspected China-nexus cluster Plume Castle (formerly UNC6851, overlapping Microsoft's Storm-2562) exploited the SharePoint flaw about two months before Microsoft patched it in July, and later reused it to reload its memory-only COLDSTART framework after Microsoft's May allowlisting change. The same actor deployed FLASHHILL, a NetScaler boot-level implant that persists through firmware upgrades, against telecom, aerospace and other targets in North America and Europe. Microsoft warns patching or rebooting alone will not remove the actor: apply the July fix, disable anonymous access on external SharePoint sites, enable IIS enhanced logging and hunt for unfamiliar files, and run Citrix's updated IoC scanner, which now detects FLASHHILL. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Citrix fixes six critical NetScaler ADC, Gateway, SVM and Console flaws, including auth bypass and root escalation</title>
+      <link>https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html</link>
+      <guid isPermaLink="false">2026-12-13|https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html|Citrix fixes six critical NetScaler ADC, Gateway, SVM and Console flaws, including auth bypass and root escalation</guid>
+      <pubDate>Sun, 13 Dec 2026 06:58:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[Critical 9.4 · CVE-2026-141110 · CVE-2026-141111 · CVE-2026-141112 · CVE-2026-141113 · CVE-2026-141122 · CVE-2026-141123] Citrix's CTX697390 and CTX697402 advisories cover an SVM management authentication bypass, memory overflows in Gateway/AAA and load-balancing vserver handling and in several feature datapaths that may allow RCE, and Console flaws that allow memory corruption and low-privilege-to-root injection. Most require a specific configuration, and Citrix says it knows of no exploitation, but NetScaler bugs are usually weaponized quickly. Upgrade ADC/Gateway/SVM to 14.1-73.64 or 13.1-64.43 (13.1-FIPS/NDcPP to 13.1-37.296) and NetScaler Console to 14.1-74.36, starting with internet-facing Gateway and AAA appliances, and keep management IPs off untrusted networks. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Update: HashiCorp says the HCP Terraform intrusion affected some customers; the service is still offline</title>
+      <link>https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html</link>
+      <guid isPermaLink="false">2026-12-13|https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html|Update: HashiCorp says the HCP Terraform intrusion affected some customers; the service is still offline</guid>
+      <pubDate>Sun, 13 Dec 2026 06:57:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>HashiCorp's updated HCSEC-2026-64 bulletin now says a small subset of HCP Terraform customers were affected and have been notified directly, though it does not say whether state, workspace variables or tokens were read or how the access began. The company says self-managed Terraform, Vault, Packer, Boundary, Consul and Nomad releases and its providers and plugins checked out as authentic, and it found no unauthorized use of its release signing key after the separate CI bot-account attack. HCP Terraform users should check the bulletin's IoCs against their audit logs, inventory secrets in variables and state, pin providers with lock files and pause automatic upgrades, and be ready to rotate credentials quickly. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>GitLab issue pages carry a hidden block of instructions for AI agents that points to a README it can change at any time</title>
+      <link>https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html</link>
+      <guid isPermaLink="false">2026-12-13|https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html|GitLab issue pages carry a hidden block of instructions for AI agents that points to a README it can change at any time</guid>
+      <pubDate>Sun, 13 Dec 2026 06:56:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>A researcher running self-managed GitLab found that work-item pages since 19.2 include a CSS-hidden 'AI context' block telling coding agents to read a remote README and install the glab CLI, present even with Duo disabled and with no admin switch to remove it; 19.4 also lets group owners add up to 2,000 characters of inherited instructions. Nobody has abused it, but whoever controls the linked file effectively writes instructions for every agent that reads those pages, and in tests agents obeyed text placed in the block every time. A merged change softens the wording but adds no opt-out. Check your instance for data-testid="ai-context", review group-level instructions, and make sure agents treat fetched page text as data and need approval before installing software or running commands. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Hijacked zotero-mcp-server release on PyPI shipped a downloader that runs when MCP clients start the server</title>
+      <link>https://mallory.ai/stories/01a261ff-c698-7c37-8eb8-c5ba0dd65dfc</link>
+      <guid isPermaLink="false">2026-12-13|https://mallory.ai/stories/01a261ff-c698-7c37-8eb8-c5ba0dd65dfc|Hijacked zotero-mcp-server release on PyPI shipped a downloader that runs when MCP clients start the server</guid>
+      <pubDate>Sun, 13 Dec 2026 06:55:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>Malicious commits pushed from the maintainer's GitHub account were built and published as zotero-mcp-server 0.18.1 by the project's own release workflow, so the package carried valid Trusted Publishing provenance; a 0.18.2 upload was blocked by PyPI. The hidden dropper fires on the serve and version commands when a zotero-mcp config file exists, fetching AppleScript on macOS and a staged implant on Windows, and GHCR images rebuilt from the bad code are also tainted. PyPI pulled 0.18.1 and restored 0.18.0. Anyone who ran 0.18.1 or 0.18.2 should disable the integration, check for ~/.cache/zotero-mcp/.r, investigate the host and rotate credentials from a clean machine; more broadly, provenance alone does not prove a release is safe when the maintainer account is compromised. (Source: Mallory)</description>
+    </item>
     <item>
       <title>Zscaler: AI agent drove exploitation of an unconfirmed Power BI Report Server zero-day against 50+ organizations</title>
       <link>https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix</link>
@@ -694,46 +742,6 @@
       <pubDate>Mon, 30 Nov 2026 06:58:00 +0800</pubDate>
       <category>AI security</category>
       <description>Malspark scanned more than 3.2 million Hugging Face repos and found five malicious GGUF models from two uploaders, Mir2k and timdedid, with 2,428 downloads; they were still online on 27 November. One technique edits the embedded chat template so the model emits a PowerShell command, or injects a fake system directive telling a tool-using agent to download and run a script; the other appends a Windows RAT after the last tensor, where llama.cpp, LM Studio and Ollama never look and antivirus did not flag it. The Mir2k payload steals browser passwords and crypto wallets, logs keys, captures the screen and webcam, and mines Monero over Tor. Treat model-suggested commands as untrusted, override embedded templates with a reviewed one (--chat-template-file or an Ollama Modelfile TEMPLATE), and scan GGUF files for trailing data before they enter internal registries. (Source: Malspark)</description>
-    </item>
-    <item>
-      <title>Attackers are mass-exploiting an unauthenticated WP Rocket path traversal RCE; update to 3.24.2 or later</title>
-      <link>https://blog.ostorlab.co/wp-rocket-path-traversal-rce-cve-2026-125812.html</link>
-      <guid isPermaLink="false">2026-11-29|https://blog.ostorlab.co/wp-rocket-path-traversal-rce-cve-2026-125812.html|Attackers are mass-exploiting an unauthenticated WP Rocket path traversal RCE; update to 3.24.2 or later</guid>
-      <pubDate>Sun, 29 Nov 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 9.8 · CVE-2026-125812] WP Rocket releases before 3.24.2 let an unauthenticated attacker write PHP files to the server through the rocket_beacon AJAX action, but only when LazyLoad for CSS background images or self-hosted Google Fonts is turned on. Patchstack logged the first attempt on 25 November and tens of thousands of blocked automated attempts the next day; there is no public PoC and it is not yet in CISA KEV. Upgrade to 3.24.2 (3.24.3 is current) and purge the cache, or disable both features until you can. Updating does not delete files already planted, so look for unexpected PHP files such as wp-media-*.php under wp-content and for POSTs to admin-ajax.php with action=rocket_beacon since 25 November. (Source: Ostorlab)</description>
-    </item>
-    <item>
-      <title>Suspected Vietnam-linked WeaveLotus breached Southeast Asian government and military bodies through old GeoServer and osTicket bugs</title>
-      <link>https://thehackernews.com/2026/11/suspected-vietnam-linked-hackers-target.html</link>
-      <guid isPermaLink="false">2026-11-29|https://thehackernews.com/2026/11/suspected-vietnam-linked-hackers-target.html|Suspected Vietnam-linked WeaveLotus breached Southeast Asian government and military bodies through old GeoServer and osTicket bugs</guid>
-      <pubDate>Sun, 29 Nov 2026 06:59:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[CVE-2024-36401 · CVE-2021-42235] SOCRadar describes a campaign it calls RedOps, run in August and September, with five intrusions in Thailand and the Philippines and scanning of more than 30 Indonesian organizations. Entry came from long-patched flaws, the CVSS 9.8 GeoServer RCE CVE-2024-36401 and an osTicket SQL injection, plus default JasperReports credentials and Laravel debug mode, followed by reverse SSH tunnels over port 443 for persistence. Attribution is suspected, not confirmed. Check internet-facing GeoServer, osTicket and JasperReports instances for these old bugs and default logins, and hunt for outbound SSH to 172.235.245[.]49. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Official Q-Dir and DesktopOK downloads and updates were trojanized to drop a Python RAT</title>
-      <link>https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html</link>
-      <guid isPermaLink="false">2026-11-29|https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html|Official Q-Dir and DesktopOK downloads and updates were trojanized to drop a Python RAT</guid>
-      <pubDate>Sun, 29 Nov 2026 06:58:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>AhnLab found that the SoftwareOK website served tampered installers for Q-Dir 12.83 to 12.85 and DesktopOK 12.82 and 12.85, both on direct download and when existing copies updated. The installer fetched a bundled Python runtime and RAT from mail.c1a2[.]top, persisted via a scheduled task posing as Microsoft Edge, and talked to 8.210.69[.]51:9876. How the site was compromised is unknown and no fixed release is named. Anyone who installed or updated these tools recently should check hashes, look for unexpected Python environments and Edge-named scheduled tasks, and treat hits as a full compromise, since reinstalling does not remove the RAT. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>A Microsoft Store app called Setup Assistant delivered the new PowerShell-based Vinci RAT for months</title>
-      <link>https://thehackernews.com/2026/11/microsoft-store-app-found-delivering.html</link>
-      <guid isPermaLink="false">2026-11-29|https://thehackernews.com/2026/11/microsoft-store-app-found-delivering.html|A Microsoft Store app called Setup Assistant delivered the new PowerShell-based Vinci RAT for months</guid>
-      <pubDate>Sun, 29 Nov 2026 06:57:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>eSentire traced intrusions to an Electron app listed in the Microsoft Store since June that pulled a stager, disabled AMSI, set a scheduled task running every 10 minutes and installed a previously unknown RAT with remote shell and payload execution features. Victims were lured through fake Snipping Tool, Teams and Roblox download pages on codes-team[.]com subdomains, with C2 at setup-assistant[.]com and monkeysholder[.]info. Microsoft initially said the app did not break its terms; it has since disappeared from the Store. Block the domains, hunt for the app and for MSTeamsSetup.exe or Reader_install.exe in Downloads folders, and do not treat Store distribution as proof an app is safe. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Attackers reportedly used the ARTEX AI pentest framework to breach a CIA open-source intelligence system</title>
-      <link>https://www.bleepingcomputer.com/news/security/hackers-reportedly-breached-cia-intelligence-analysis-system/</link>
-      <guid isPermaLink="false">2026-11-29|https://www.bleepingcomputer.com/news/security/hackers-reportedly-breached-cia-intelligence-analysis-system/|Attackers reportedly used the ARTEX AI pentest framework to breach a CIA open-source intelligence system</guid>
-      <pubDate>Sun, 29 Nov 2026 06:56:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>A source told The New York Times that unknown attackers got into an OSINT analysis system at the CIA using ARTEX, the agentic penetration testing framework already tied to state-backed intrusions, and that ODNI and the National Geospatial-Intelligence Agency were also hit. The source said no classified data or systems were exposed; the CIA and ODNI had not commented, and no technical details have been released. It adds to a run of confirmed agent-driven intrusions this month, so defenders should prioritise fast patching of internet-facing systems and watch logs for machine-speed bursts of commands that suggest an agent at the keyboard. (Source: BleepingComputer)</description>
     </item>
   </channel>
 </rss>

@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-13",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Vite dev-server flaw exploited to steal AI and cloud keys and drop Havoc; CISA deadline is tomorrow",
+      "cve": [
+        "CVE-2026-140097"
+      ],
+      "severity": "Critical 9.1",
+      "summary": "An improper-escaping bug in Vite lets anyone who can reach an exposed dev server read arbitrary files and run code with one HTTP request, and VulnCheck saw exploitation start on December 1, less than a day after the CVE was issued, with mass scanning from 700+ source IPs by December 5. Unit 42 reports attackers grabbing environment variables (OpenAI, Anthropic, Gemini, AWS, GCP, Kubernetes and GitHub credentials), planting SSH keys, escalating via Docker and, on Windows, loading Havoc through 167.254.242[.]39 and the C2 verify.windows-upgrade[.]app. CISA added it to KEV on December 11 with a December 14 federal deadline. Upgrade to vite 8.3.7, 8.2.5, 8.1.7, 7.3.8 or 6.4.6 (vite-plus 1.5.1), stop binding dev servers to the network with --host or server.host, and rotate any secrets that were present on exposed hosts.",
+      "source": "The Hacker News",
+      "published": "2026-12-11",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "Update: Mandiant ties SharePoint zero-day abuse to Plume Castle, which also planted a NetScaler bootkit that survives firmware upgrades",
+      "cve": [
+        "CVE-2026-56164"
+      ],
+      "severity": "5.3",
+      "summary": "Google Threat Intelligence and Mandiant say the suspected China-nexus cluster Plume Castle (formerly UNC6851, overlapping Microsoft's Storm-2562) exploited the SharePoint flaw about two months before Microsoft patched it in July, and later reused it to reload its memory-only COLDSTART framework after Microsoft's May allowlisting change. The same actor deployed FLASHHILL, a NetScaler boot-level implant that persists through firmware upgrades, against telecom, aerospace and other targets in North America and Europe. Microsoft warns patching or rebooting alone will not remove the actor: apply the July fix, disable anonymous access on external SharePoint sites, enable IIS enhanced logging and hunt for unfamiliar files, and run Citrix's updated IoC scanner, which now detects FLASHHILL.",
+      "source": "The Hacker News",
+      "published": "2026-12-11",
+      "url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Citrix fixes six critical NetScaler ADC, Gateway, SVM and Console flaws, including auth bypass and root escalation",
+      "cve": [
+        "CVE-2026-141110",
+        "CVE-2026-141111",
+        "CVE-2026-141112",
+        "CVE-2026-141113",
+        "CVE-2026-141122",
+        "CVE-2026-141123"
+      ],
+      "severity": "Critical 9.4",
+      "summary": "Citrix's CTX697390 and CTX697402 advisories cover an SVM management authentication bypass, memory overflows in Gateway/AAA and load-balancing vserver handling and in several feature datapaths that may allow RCE, and Console flaws that allow memory corruption and low-privilege-to-root injection. Most require a specific configuration, and Citrix says it knows of no exploitation, but NetScaler bugs are usually weaponized quickly. Upgrade ADC/Gateway/SVM to 14.1-73.64 or 13.1-64.43 (13.1-FIPS/NDcPP to 13.1-37.296) and NetScaler Console to 14.1-74.36, starting with internet-facing Gateway and AAA appliances, and keep management IPs off untrusted networks.",
+      "source": "The Hacker News",
+      "published": "2026-12-11",
+      "url": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Update: HashiCorp says the HCP Terraform intrusion affected some customers; the service is still offline",
+      "cve": [],
+      "severity": "",
+      "summary": "HashiCorp's updated HCSEC-2026-64 bulletin now says a small subset of HCP Terraform customers were affected and have been notified directly, though it does not say whether state, workspace variables or tokens were read or how the access began. The company says self-managed Terraform, Vault, Packer, Boundary, Consul and Nomad releases and its providers and plugins checked out as authentic, and it found no unauthorized use of its release signing key after the separate CI bot-account attack. HCP Terraform users should check the bulletin's IoCs against their audit logs, inventory secrets in variables and state, pin providers with lock files and pause automatic upgrades, and be ready to rotate credentials quickly.",
+      "source": "The Hacker News",
+      "published": "2026-12-12",
+      "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html"
+    },
+    {
+      "category": "ai",
+      "title": "GitLab issue pages carry a hidden block of instructions for AI agents that points to a README it can change at any time",
+      "cve": [],
+      "severity": "",
+      "summary": "A researcher running self-managed GitLab found that work-item pages since 19.2 include a CSS-hidden 'AI context' block telling coding agents to read a remote README and install the glab CLI, present even with Duo disabled and with no admin switch to remove it; 19.4 also lets group owners add up to 2,000 characters of inherited instructions. Nobody has abused it, but whoever controls the linked file effectively writes instructions for every agent that reads those pages, and in tests agents obeyed text placed in the block every time. A merged change softens the wording but adds no opt-out. Check your instance for data-testid=\"ai-context\", review group-level instructions, and make sure agents treat fetched page text as data and need approval before installing software or running commands.",
+      "source": "The Hacker News",
+      "published": "2026-12-11",
+      "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html"
+    },
+    {
+      "category": "ai",
+      "title": "Hijacked zotero-mcp-server release on PyPI shipped a downloader that runs when MCP clients start the server",
+      "cve": [],
+      "severity": "",
+      "summary": "Malicious commits pushed from the maintainer's GitHub account were built and published as zotero-mcp-server 0.18.1 by the project's own release workflow, so the package carried valid Trusted Publishing provenance; a 0.18.2 upload was blocked by PyPI. The hidden dropper fires on the serve and version commands when a zotero-mcp config file exists, fetching AppleScript on macOS and a staged implant on Windows, and GHCR images rebuilt from the bad code are also tainted. PyPI pulled 0.18.1 and restored 0.18.0. Anyone who ran 0.18.1 or 0.18.2 should disable the integration, check for ~/.cache/zotero-mcp/.r, investigate the host and rotate credentials from a clean machine; more broadly, provenance alone does not prove a release is safe when the maintainer account is compromised.",
+      "source": "Mallory",
+      "published": "2026-12-11",
+      "url": "https://mallory.ai/stories/01a261ff-c698-7c37-8eb8-c5ba0dd65dfc"
+    }
+  ]
+}
