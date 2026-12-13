@@ -6,7 +6,55 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 13 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>Incus 7.7.0 fixes two 9.9-rated cluster flaws; a public PoC exists for the header-spoofing one</title>
+      <link>https://cvebrief.com/cve/cve-2026-150683/</link>
+      <guid isPermaLink="false">2026-12-14|https://cvebrief.com/cve/cve-2026-150683/|Incus 7.7.0 fixes two 9.9-rated cluster flaws; a public PoC exists for the header-spoofing one</guid>
+      <pubDate>Mon, 14 Dec 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.9 · CVE-2026-150683 · CVE-2026-150684] Incus releases before 7.7.0 let a client holding a restricted TLS certificate pose as an administrator by sending forged X-Incus-forwarded headers on cluster requests, which can hand over the whole cluster (CVE-2026-150683); a public proof-of-concept is reported on GitHub. A companion bug (CVE-2026-150684) lets restricted clients issued by a trusted CA escape their restrictions when core.trust_ca_certificates is enabled. Both were published December 12 and are fixed in 7.7.0, which also patches several lower-rated Incus issues. Upgrade clustered and CA-trust deployments first, and review which restricted certificates can reach the API. (Source: CVE Brief)</description>
+    </item>
+    <item>
+      <title>Mops Stealer campaign copies ~/.claude, .codex and .gemini folders from developer machines</title>
+      <link>https://www.stepsecurity.io/blog/mops-stealer-detection-claude-developer-machines</link>
+      <guid isPermaLink="false">2026-12-14|https://www.stepsecurity.io/blog/mops-stealer-detection-claude-developer-machines|Mops Stealer campaign copies ~/.claude, .codex and .gemini folders from developer machines</guid>
+      <pubDate>Mon, 14 Dec 2026 06:59:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>Socket mapped more than 3,500 malicious GitHub repositories across 350+ long-dormant accounts that pushed game-cheat, cracked-software and 'local AI tool' lures to a Rust loader for Mops Stealer. StepSecurity found the stealer plugin grabs entire AI coding-assistant config folders (including stored Claude Code credentials) and that the same family spread through trojanized agent skills. GitHub removed many accounts, but copies and forks lingered. Defenders should block outbound TCP 406, 408 and 1488, watch DNS for (lav|ini){6}.duckdns[.]org names and traffic to 192.162.199[.]167, audit installed agent skills, and on any hit reimage and rotate AI provider keys, GitHub tokens and sessions. (Source: StepSecurity)</description>
+    </item>
+    <item>
+      <title>Docker socket-proxy bypass let restricted clients mount host directories via unversioned API paths</title>
+      <link>https://cvebrief.com/cve/cve-2026-150514/</link>
+      <guid isPermaLink="false">2026-12-14|https://cvebrief.com/cve/cve-2026-150514/|Docker socket-proxy bypass let restricted clients mount host directories via unversioned API paths</guid>
+      <pubDate>Mon, 14 Dec 2026 06:58:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[Critical 9.6 · CVE-2026-150514] wollomatic socket-proxy, used to put a filtered Docker API in front of containers like Traefik or Watchtower, did not apply its bind-mount restrictions to Docker API requests sent without a version prefix. A client that should have been limited by -allowbindmountfrom could mount and modify arbitrary host directories. Versions 1.8.0 up to 1.13.0 are affected; update to 1.13.0 and treat any container with socket-proxy access as able to reach the host until you do. (Source: CVE Brief)</description>
+    </item>
+    <item>
+      <title>GitHub bug bounty payouts near $1M as AI-assisted reports double submissions</title>
+      <link>https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/</link>
+      <guid isPermaLink="false">2026-12-14|https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/|GitHub bug bounty payouts near $1M as AI-assisted reports double submissions</guid>
+      <pubDate>Mon, 14 Dec 2026 06:57:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[CVE-2026-3854] GitHub paid $967,280 in bounties from January through November 2026, up from about $756,000 for all of 2025, on 4,100 submissions, more than twice last year's volume, a rise partly credited to researchers using AI. The largest single award was $100,000 to Wiz for CVE-2026-3854, a critical RCE in the pipeline that handles git pushes on github.com and Enterprise Cloud and Server. To manage the flood, GitHub now requires a working proof of concept, has moved to fixed public payouts, and made its invite-only VIP tier permanent. AppSec teams running their own programs should expect similar AI-driven volume and set validation rules early. (Source: SecurityWeek)</description>
+    </item>
+    <item>
+      <title>Letta's default compose file exposes a Postgres superuser with default credentials; no fixed release yet</title>
+      <link>https://cvebrief.com/cve/cve-2026-150649/</link>
+      <guid isPermaLink="false">2026-12-14|https://cvebrief.com/cve/cve-2026-150649/|Letta's default compose file exposes a Postgres superuser with default credentials; no fixed release yet</guid>
+      <pubDate>Mon, 14 Dec 2026 06:56:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[Critical 9.8 · CVE-2026-150649] A new CVE published December 12 says the stock Letta agent-server deployment (through 0.16.8) runs its bundled PostgreSQL as a superuser with default credentials reachable from the host network, alongside an API that is unauthenticated unless security is turned on, giving attackers code execution and access to all agent data. It builds on the earlier CVE-2026-77936 for the unauthenticated REST API, and a public PoC repository is reported. No patched version is listed, so set LETTA_SERVER_SECURE=true, change the database credentials, and firewall ports 8283 and 5432 on any self-hosted Letta instance. (Source: CVE Brief)</description>
+    </item>
+    <item>
+      <title>Tracebit slows offensive AI agents by baiting them with video games guarding canary keys</title>
+      <link>https://www.helpnetsecurity.com/2026/12/11/ai-agents-video-games-distractions/</link>
+      <guid isPermaLink="false">2026-12-14|https://www.helpnetsecurity.com/2026/12/11/ai-agents-video-games-distractions/|Tracebit slows offensive AI agents by baiting them with video games guarding canary keys</guid>
+      <pubDate>Mon, 14 Dec 2026 06:55:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>Tracebit ran seven frontier-model attack agents against a deliberately weak AWS account seeded with games such as Tetris and NetHack that promised a higher-privilege key, which was really a canary credential. Compared with game-free runs, agents completed 21% fewer objectives, ran 2.7 times longer and roughly doubled their reported spend; several tampered with the game code and tripped the canary, though most still hit at least one objective. The takeaway for defenders is to use such lures as detection tripwires and response time, not as a barrier, and to expect agents to script or bypass them. (Source: Help Net Security)</description>
+    </item>
     <item>
       <title>Vite dev-server flaw exploited to steal AI and cloud keys and drop Havoc; CISA deadline is tomorrow</title>
       <link>https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html</link>
@@ -718,30 +766,6 @@
       <pubDate>Tue, 01 Dec 2026 06:57:00 +0800</pubDate>
       <category>AI security</category>
       <description>CloudSEK found the development files of a commercial Android RAT sold on Telegram, built on the leaked Flying Eagle kit and impersonating 182 banks in 56 countries plus 38 crypto and payment apps. Alongside overlays, screen streaming, OTP interception and liveness-video tricks to beat face checks, it ships the victim's text messages to a large language model to estimate their finances and prioritise the richest targets. Mobile and fraud teams should assume AI-driven triage of stolen data is now routine in commodity malware, block sideloaded apps on managed devices, and watch for accessibility-service abuse. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Update: CISA puts the two GeoServer bugs watchTowr saw being probed into KEV, with federal fixes reportedly due today</title>
-      <link>https://shattered.io/cisa-kev-geoserver-cve-2026-120705-cve-2026-129243-patched-versions-nov-28/</link>
-      <guid isPermaLink="false">2026-11-30|https://shattered.io/cisa-kev-geoserver-cve-2026-120705-cve-2026-129243-patched-versions-nov-28/|Update: CISA puts the two GeoServer bugs watchTowr saw being probed into KEV, with federal fixes reportedly due today</guid>
-      <pubDate>Mon, 30 Nov 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[KEV · CVE-2026-120705 · CVE-2026-129243] CISA added the GeoServer XML injection flaw (CVE-2026-120705, unauthenticated file read and SSRF) and the incorrect authorization flaw (CVE-2026-129243, bypass of service-level role checks) to its Known Exploited Vulnerabilities catalog on 27 November, alongside the Drupal installer bug covered earlier. Researchers have shown both can be chained with CVE-2026-129242, -129244 and -129245 to reach unauthenticated code execution, and the federal remediation deadline is reported as 30 November. Upgrade to GeoServer 3.0.2, 2.28.6 or 2.27.7 (released 19 October), including staging and container images, disable unused extensions, and hunt for odd XML requests and unexpected outbound HTTP from GeoServer hosts; rotate secrets stored in files the service can read. (Source: Shattered (citing CISA))</description>
-    </item>
-    <item>
-      <title>Telegram alerts users on older iOS that iPhones are being hacked at scale through malicious websites</title>
-      <link>https://9to5mac.com/2026/11/28/telegram-issues-security-warning-to-iphone-users-running-older-ios-versions/</link>
-      <guid isPermaLink="false">2026-11-30|https://9to5mac.com/2026/11/28/telegram-issues-security-warning-to-iphone-users-running-older-ios-versions/|Telegram alerts users on older iOS that iPhones are being hacked at scale through malicious websites</guid>
-      <pubDate>Mon, 30 Nov 2026 06:59:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>Telegram CEO Pavel Durov said on 27 November that iPhone users are being compromised on a massive scale, that simply opening a website can be enough, and that Telegram is pushing an in-app warning to everyone on older iOS versions. He gave no technical details, named no vulnerabilities, and Apple has not flagged any recent WebKit fix as exploited, so the claim is unconfirmed. The practical step is the same either way: move managed and personal iPhones to the newest build for their line (iOS 27.2.1, 26.7.3 or 18.7.12) and use MDM to find stragglers. (Source: 9to5Mac)</description>
-    </item>
-    <item>
-      <title>Five poisoned GGUF models on Hugging Face hid a RAT in file tails and used chat templates to make agents run PowerShell</title>
-      <link>https://malspark.com/blog/malicious-gguf-models-hugging-face/</link>
-      <guid isPermaLink="false">2026-11-30|https://malspark.com/blog/malicious-gguf-models-hugging-face/|Five poisoned GGUF models on Hugging Face hid a RAT in file tails and used chat templates to make agents run PowerShell</guid>
-      <pubDate>Mon, 30 Nov 2026 06:58:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>Malspark scanned more than 3.2 million Hugging Face repos and found five malicious GGUF models from two uploaders, Mir2k and timdedid, with 2,428 downloads; they were still online on 27 November. One technique edits the embedded chat template so the model emits a PowerShell command, or injects a fake system directive telling a tool-using agent to download and run a script; the other appends a Windows RAT after the last tensor, where llama.cpp, LM Studio and Ollama never look and antivirus did not flag it. The Mir2k payload steals browser passwords and crypto wallets, logs keys, captures the screen and webcam, and mines Monero over Tor. Treat model-suggested commands as untrusted, override embedded templates with a reviewed one (--chat-template-file or an Ollama Modelfile TEMPLATE), and scan GGUF files for trailing data before they enter internal registries. (Source: Malspark)</description>
     </item>
   </channel>
 </rss>

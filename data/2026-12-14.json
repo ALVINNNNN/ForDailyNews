@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-14",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Incus 7.7.0 fixes two 9.9-rated cluster flaws; a public PoC exists for the header-spoofing one",
+      "cve": ["CVE-2026-150683", "CVE-2026-150684"],
+      "severity": "Critical 9.9",
+      "summary": "Incus releases before 7.7.0 let a client holding a restricted TLS certificate pose as an administrator by sending forged X-Incus-forwarded headers on cluster requests, which can hand over the whole cluster (CVE-2026-150683); a public proof-of-concept is reported on GitHub. A companion bug (CVE-2026-150684) lets restricted clients issued by a trusted CA escape their restrictions when core.trust_ca_certificates is enabled. Both were published December 12 and are fixed in 7.7.0, which also patches several lower-rated Incus issues. Upgrade clustered and CA-trust deployments first, and review which restricted certificates can reach the API.",
+      "source": "CVE Brief",
+      "published": "2026-12-12",
+      "url": "https://cvebrief.com/cve/cve-2026-150683/"
+    },
+    {
+      "category": "appsec",
+      "title": "Mops Stealer campaign copies ~/.claude, .codex and .gemini folders from developer machines",
+      "cve": [],
+      "severity": "",
+      "summary": "Socket mapped more than 3,500 malicious GitHub repositories across 350+ long-dormant accounts that pushed game-cheat, cracked-software and 'local AI tool' lures to a Rust loader for Mops Stealer. StepSecurity found the stealer plugin grabs entire AI coding-assistant config folders (including stored Claude Code credentials) and that the same family spread through trojanized agent skills. GitHub removed many accounts, but copies and forks lingered. Defenders should block outbound TCP 406, 408 and 1488, watch DNS for (lav|ini){6}.duckdns[.]org names and traffic to 192.162.199[.]167, audit installed agent skills, and on any hit reimage and rotate AI provider keys, GitHub tokens and sessions.",
+      "source": "StepSecurity",
+      "published": "2026-12-08",
+      "url": "https://www.stepsecurity.io/blog/mops-stealer-detection-claude-developer-machines"
+    },
+    {
+      "category": "appsec",
+      "title": "Docker socket-proxy bypass let restricted clients mount host directories via unversioned API paths",
+      "cve": ["CVE-2026-150514"],
+      "severity": "Critical 9.6",
+      "summary": "wollomatic socket-proxy, used to put a filtered Docker API in front of containers like Traefik or Watchtower, did not apply its bind-mount restrictions to Docker API requests sent without a version prefix. A client that should have been limited by -allowbindmountfrom could mount and modify arbitrary host directories. Versions 1.8.0 up to 1.13.0 are affected; update to 1.13.0 and treat any container with socket-proxy access as able to reach the host until you do.",
+      "source": "CVE Brief",
+      "published": "2026-12-12",
+      "url": "https://cvebrief.com/cve/cve-2026-150514/"
+    },
+    {
+      "category": "appsec",
+      "title": "GitHub bug bounty payouts near $1M as AI-assisted reports double submissions",
+      "cve": ["CVE-2026-3854"],
+      "severity": "",
+      "summary": "GitHub paid $967,280 in bounties from January through November 2026, up from about $756,000 for all of 2025, on 4,100 submissions, more than twice last year's volume, a rise partly credited to researchers using AI. The largest single award was $100,000 to Wiz for CVE-2026-3854, a critical RCE in the pipeline that handles git pushes on github.com and Enterprise Cloud and Server. To manage the flood, GitHub now requires a working proof of concept, has moved to fixed public payouts, and made its invite-only VIP tier permanent. AppSec teams running their own programs should expect similar AI-driven volume and set validation rules early.",
+      "source": "SecurityWeek",
+      "published": "2026-12-12",
+      "url": "https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/"
+    },
+    {
+      "category": "ai",
+      "title": "Letta's default compose file exposes a Postgres superuser with default credentials; no fixed release yet",
+      "cve": ["CVE-2026-150649"],
+      "severity": "Critical 9.8",
+      "summary": "A new CVE published December 12 says the stock Letta agent-server deployment (through 0.16.8) runs its bundled PostgreSQL as a superuser with default credentials reachable from the host network, alongside an API that is unauthenticated unless security is turned on, giving attackers code execution and access to all agent data. It builds on the earlier CVE-2026-77936 for the unauthenticated REST API, and a public PoC repository is reported. No patched version is listed, so set LETTA_SERVER_SECURE=true, change the database credentials, and firewall ports 8283 and 5432 on any self-hosted Letta instance.",
+      "source": "CVE Brief",
+      "published": "2026-12-12",
+      "url": "https://cvebrief.com/cve/cve-2026-150649/"
+    },
+    {
+      "category": "ai",
+      "title": "Tracebit slows offensive AI agents by baiting them with video games guarding canary keys",
+      "cve": [],
+      "severity": "",
+      "summary": "Tracebit ran seven frontier-model attack agents against a deliberately weak AWS account seeded with games such as Tetris and NetHack that promised a higher-privilege key, which was really a canary credential. Compared with game-free runs, agents completed 21% fewer objectives, ran 2.7 times longer and roughly doubled their reported spend; several tampered with the game code and tripped the canary, though most still hit at least one objective. The takeaway for defenders is to use such lures as detection tripwires and response time, not as a barrier, and to expect agents to script or bypass them.",
+      "source": "Help Net Security",
+      "published": "2026-12-11",
+      "url": "https://www.helpnetsecurity.com/2026/12/11/ai-agents-video-games-distractions/"
+    }
+  ]
+}
