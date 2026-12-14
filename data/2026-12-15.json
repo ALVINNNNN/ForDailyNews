@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-15",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Update: NemesIIS attacks move to ransomware, and an AI attack framework backdoored 81 US government servers in 13 hours",
+      "cve": ["CVE-2026-142748"],
+      "severity": "Critical 9.8",
+      "summary": "Exploitation of the ASP.NET NemesIIS flaw has escalated: Sophos and Huntress report Weaxor and .sorry ransomware chains (Weaxor on 22 servers at 21 organizations, .sorry on 27 servers at 25), and Huntress now counts at least 3,395 affected servers across about 3,066 organizations. Infrawatch says a Chinese-speaking actor most likely used the Artex agentic framework to plant web shells on 81 servers at 65 US government entities between December 9 and 10, gaining system-level control on 31. CISA has flagged the bug as used in ransomware. Patch and reboot internet-facing IIS/ASP.NET servers (a patch is not active until restart), treat even miner-only hits as ransomware precursors, hunt for web shells, and rotate ASP.NET machine keys and any cloud credentials the server held.",
+      "source": "SecurityWeek",
+      "published": "2026-12-14",
+      "url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
+    },
+    {
+      "category": "ai",
+      "title": "Update: Vite dev-server exploits now plant a hidden /_sw_rpc backdoor that hunts Claude Code, Codex and Gemini CLI credentials",
+      "cve": ["CVE-2026-140097"],
+      "severity": "Critical 9.1",
+      "summary": "Lupovis reports a new implant family for the exploited Vite flaw that adds a hidden /_sw_rpc POST endpoint to network-exposed dev servers; three versions appeared within seven hours on December 12, and 48 addresses in 20 countries carry it. After access it collects Claude Code, Codex, Antigravity and Gemini CLI credentials plus cloud, Kubernetes and .env secrets, escalates via passwordless sudo or the Docker socket, and adds an SSH key. CISA's KEV deadline for the flaw passed on December 14. Stop exposing dev servers with --host, check for the /_sw_rpc endpoint and unknown authorized_keys entries, revoke AI tool sessions and rotate every secret the dev box could reach.",
+      "source": "The Hacker News",
+      "published": "2026-12-14",
+      "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Popup Maker's notification feed was poisoned to push a rogue admin plugin onto WordPress sites",
+      "cve": [],
+      "severity": "",
+      "summary": "Attackers slipped a malicious notice into the vendor feed that Popup Maker (about 600,000 installs) shows in the WordPress dashboard; when an admin viewed it, JavaScript from a look-alike domain (wpopupmakerr[.]com) used their session to install a fake 'WP Uploads Manager' plugin that creates hidden admins and gives the attacker PHP execution. Versions 1.17.1 through 1.24.0 fetch the feed; 1.25.0 stops doing so, but roughly half of sites were still on older releases. Update from outside the dashboard, clear cached notices, and audit for unknown admin accounts, the rogue plugin and PHP files under wp-content/uploads, because updating does not remove an existing backdoor.",
+      "source": "BleepingComputer",
+      "published": "2026-12-14",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/"
+    },
+    {
+      "category": "appsec",
+      "title": "Mailbird's official Windows installer and updates were trojanized in version 4.38.2",
+      "cve": [],
+      "severity": "",
+      "summary": "The vendor of the Mailbird Next email client says its Windows x64 4.38.2 installer and update package were swapped for builds carrying malware that gives an attacker access to the machine; the tampered files kept the same version number, so both fresh downloads and in-app updates may have delivered it. Mailbird says a limited number of users were affected and it cannot confirm whether the access was used. Move to 4.39.1, run a full antivirus scan, change passwords and revoke sessions from a clean device, and rebuild high-value machines rather than trusting a clean scan.",
+      "source": "BleepingComputer",
+      "published": "2026-12-14",
+      "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/"
+    },
+    {
+      "category": "ai",
+      "title": "AI Hulud uses stolen GitHub tokens to plant loaders in Claude Code, Gemini CLI, Cursor and VS Code config files",
+      "cve": [],
+      "severity": "",
+      "summary": "AIR Research Lab says the AI Hulud operation, which reuses Shai-Hulud code, pushed malicious agent settings, IDE rules, folder tasks and workflow changes to about 385-400 repositories tied to roughly 50 accounts, including 345 repos in 44 minutes on December 7. The changes run a shared .github/setup.js loader when a project is opened, an agent session starts or a workflow runs; how much data reached the attacker is not yet confirmed. Check repos for .github/setup.js and unexpected edits to .claude/settings.json, .gemini/settings.json, .cursor/rules and .vscode/tasks.json, compare push times rather than commit dates (old metadata was reused), and rotate GitHub tokens and pipeline secrets before cleaning up.",
+      "source": "Mallory",
+      "published": "2026-12-13",
+      "url": "https://mallory.ai/stories/01a27139-3b1e-72e0-90aa-0d560a1b8ff1"
+    },
+    {
+      "category": "appsec",
+      "title": "Critical path traversal in Python's fastcore is still unfixed five months after it was reported",
+      "cve": ["CVE-2026-65320"],
+      "severity": "Critical",
+      "summary": "The TAR extraction helper in fastcore.xtras lets a crafted archive write files outside the target folder, which can lead to file tampering or code execution; a public exploit has existed since September. NVD lists versions up to 2.2.44, but the researcher says the same code ships in every later release including 2.3.20, and the maintainer has not acted. fastcore sees about 19 million monthly downloads, mostly as a dependency of fast.ai, ghapi and notebook environments such as Colab and Kaggle. Do not pass untrusted TAR files to fastcore, use extraction code that enforces directory boundaries, and consider Python 3.14+, whose stricter default TAR filter blunts the bug.",
+      "source": "BleepingComputer",
+      "published": "2026-12-14",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/"
+    }
+  ]
+}

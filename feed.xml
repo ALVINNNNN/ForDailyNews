@@ -6,7 +6,55 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 14 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>Update: NemesIIS attacks move to ransomware, and an AI attack framework backdoored 81 US government servers in 13 hours</title>
+      <link>https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/</link>
+      <guid isPermaLink="false">2026-12-15|https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/|Update: NemesIIS attacks move to ransomware, and an AI attack framework backdoored 81 US government servers in 13 hours</guid>
+      <pubDate>Tue, 15 Dec 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.8 · CVE-2026-142748] Exploitation of the ASP.NET NemesIIS flaw has escalated: Sophos and Huntress report Weaxor and .sorry ransomware chains (Weaxor on 22 servers at 21 organizations, .sorry on 27 servers at 25), and Huntress now counts at least 3,395 affected servers across about 3,066 organizations. Infrawatch says a Chinese-speaking actor most likely used the Artex agentic framework to plant web shells on 81 servers at 65 US government entities between December 9 and 10, gaining system-level control on 31. CISA has flagged the bug as used in ransomware. Patch and reboot internet-facing IIS/ASP.NET servers (a patch is not active until restart), treat even miner-only hits as ransomware precursors, hunt for web shells, and rotate ASP.NET machine keys and any cloud credentials the server held. (Source: SecurityWeek)</description>
+    </item>
+    <item>
+      <title>Update: Vite dev-server exploits now plant a hidden /_sw_rpc backdoor that hunts Claude Code, Codex and Gemini CLI credentials</title>
+      <link>https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html</link>
+      <guid isPermaLink="false">2026-12-15|https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html|Update: Vite dev-server exploits now plant a hidden /_sw_rpc backdoor that hunts Claude Code, Codex and Gemini CLI credentials</guid>
+      <pubDate>Tue, 15 Dec 2026 06:59:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[Critical 9.1 · CVE-2026-140097] Lupovis reports a new implant family for the exploited Vite flaw that adds a hidden /_sw_rpc POST endpoint to network-exposed dev servers; three versions appeared within seven hours on December 12, and 48 addresses in 20 countries carry it. After access it collects Claude Code, Codex, Antigravity and Gemini CLI credentials plus cloud, Kubernetes and .env secrets, escalates via passwordless sudo or the Docker socket, and adds an SSH key. CISA's KEV deadline for the flaw passed on December 14. Stop exposing dev servers with --host, check for the /_sw_rpc endpoint and unknown authorized_keys entries, revoke AI tool sessions and rotate every secret the dev box could reach. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Popup Maker's notification feed was poisoned to push a rogue admin plugin onto WordPress sites</title>
+      <link>https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/</link>
+      <guid isPermaLink="false">2026-12-15|https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/|Popup Maker's notification feed was poisoned to push a rogue admin plugin onto WordPress sites</guid>
+      <pubDate>Tue, 15 Dec 2026 06:58:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>Attackers slipped a malicious notice into the vendor feed that Popup Maker (about 600,000 installs) shows in the WordPress dashboard; when an admin viewed it, JavaScript from a look-alike domain (wpopupmakerr[.]com) used their session to install a fake 'WP Uploads Manager' plugin that creates hidden admins and gives the attacker PHP execution. Versions 1.17.1 through 1.24.0 fetch the feed; 1.25.0 stops doing so, but roughly half of sites were still on older releases. Update from outside the dashboard, clear cached notices, and audit for unknown admin accounts, the rogue plugin and PHP files under wp-content/uploads, because updating does not remove an existing backdoor. (Source: BleepingComputer)</description>
+    </item>
+    <item>
+      <title>Mailbird's official Windows installer and updates were trojanized in version 4.38.2</title>
+      <link>https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/</link>
+      <guid isPermaLink="false">2026-12-15|https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/|Mailbird's official Windows installer and updates were trojanized in version 4.38.2</guid>
+      <pubDate>Tue, 15 Dec 2026 06:57:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>The vendor of the Mailbird Next email client says its Windows x64 4.38.2 installer and update package were swapped for builds carrying malware that gives an attacker access to the machine; the tampered files kept the same version number, so both fresh downloads and in-app updates may have delivered it. Mailbird says a limited number of users were affected and it cannot confirm whether the access was used. Move to 4.39.1, run a full antivirus scan, change passwords and revoke sessions from a clean device, and rebuild high-value machines rather than trusting a clean scan. (Source: BleepingComputer)</description>
+    </item>
+    <item>
+      <title>AI Hulud uses stolen GitHub tokens to plant loaders in Claude Code, Gemini CLI, Cursor and VS Code config files</title>
+      <link>https://mallory.ai/stories/01a27139-3b1e-72e0-90aa-0d560a1b8ff1</link>
+      <guid isPermaLink="false">2026-12-15|https://mallory.ai/stories/01a27139-3b1e-72e0-90aa-0d560a1b8ff1|AI Hulud uses stolen GitHub tokens to plant loaders in Claude Code, Gemini CLI, Cursor and VS Code config files</guid>
+      <pubDate>Tue, 15 Dec 2026 06:56:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>AIR Research Lab says the AI Hulud operation, which reuses Shai-Hulud code, pushed malicious agent settings, IDE rules, folder tasks and workflow changes to about 385-400 repositories tied to roughly 50 accounts, including 345 repos in 44 minutes on December 7. The changes run a shared .github/setup.js loader when a project is opened, an agent session starts or a workflow runs; how much data reached the attacker is not yet confirmed. Check repos for .github/setup.js and unexpected edits to .claude/settings.json, .gemini/settings.json, .cursor/rules and .vscode/tasks.json, compare push times rather than commit dates (old metadata was reused), and rotate GitHub tokens and pipeline secrets before cleaning up. (Source: Mallory)</description>
+    </item>
+    <item>
+      <title>Critical path traversal in Python's fastcore is still unfixed five months after it was reported</title>
+      <link>https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/</link>
+      <guid isPermaLink="false">2026-12-15|https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/|Critical path traversal in Python's fastcore is still unfixed five months after it was reported</guid>
+      <pubDate>Tue, 15 Dec 2026 06:55:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[Critical · CVE-2026-65320] The TAR extraction helper in fastcore.xtras lets a crafted archive write files outside the target folder, which can lead to file tampering or code execution; a public exploit has existed since September. NVD lists versions up to 2.2.44, but the researcher says the same code ships in every later release including 2.3.20, and the maintainer has not acted. fastcore sees about 19 million monthly downloads, mostly as a dependency of fast.ai, ghapi and notebook environments such as Colab and Kaggle. Do not pass untrusted TAR files to fastcore, use extraction code that enforces directory boundaries, and consider Python 3.14+, whose stricter default TAR filter blunts the bug. (Source: BleepingComputer)</description>
+    </item>
     <item>
       <title>Incus 7.7.0 fixes two 9.9-rated cluster flaws; a public PoC exists for the header-spoofing one</title>
       <link>https://cvebrief.com/cve/cve-2026-150683/</link>
@@ -734,38 +782,6 @@
       <pubDate>Wed, 02 Dec 2026 06:52:00 +0800</pubDate>
       <category>AI security</category>
       <description>Anthropic released results from unreleased Claude models describing a quasi-polynomial-time quantum algorithm against some Ring-LWE and Module-LWE problems, with machine-checked Lean proofs. An independent cryptography review group called the attack impractically large and found no real threat to ML-KEM (FIPS 203) or ML-DSA (FIPS 204) as standardized. Nothing needs patching; keep migrating to post-quantum crypto, prefer hybrid schemes and higher security levels, and build crypto agility so an algorithm can be swapped quickly. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Update: Cacti '4HTTP2SHELL' chain is now exploited in the wild, and fixes are out ahead of 1.2.32</title>
-      <link>https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/</link>
-      <guid isPermaLink="false">2026-12-01|https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/|Update: Cacti '4HTTP2SHELL' chain is now exploited in the wild, and fixes are out ahead of 1.2.32</guid>
-      <pubDate>Tue, 01 Dec 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[High 8.8] The Cacti 1.2.31 SQL injection chain covered on 28 November (no CVE yet, advisory GHSA-5x85-g4vc-gq53) moved from public PoC to live attacks: Previdian and watchTowr saw first attempts on 27 November, a day after the PoC appeared, and Previdian has logged close to 1,800 tries. The chain abuses the guest account and a default Normal User to take over admin and swap a poller setting for a shell command. Patches are now available for the 1.2.31, 1.2.x and develop branches and will ship in 1.2.32; apply them, disable the guest account, keep Cacti off untrusted networks, and review user and poller settings for unexpected changes. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>pCloud says attackers reached encrypted pCloud Pass vaults and user emails before the intrusion was contained</title>
-      <link>https://www.securityweek.com/pcloud-says-hackers-accessed-encrypted-password-manager-data/</link>
-      <guid isPermaLink="false">2026-12-01|https://www.securityweek.com/pcloud-says-hackers-accessed-encrypted-password-manager-data/|pCloud says attackers reached encrypted pCloud Pass vaults and user emails before the intrusion was contained</guid>
-      <pubDate>Tue, 01 Dec 2026 06:59:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>pCloud disclosed an attack on its pCloud Pass password manager in which intruders could see user email addresses and encrypted copies of vault data; the company says master passwords were not exposed and its cloud storage service was not affected. Users reported sign-in alerts for an unfamiliar device named 'pd' coming from pCloud's own IP space, some despite having two-factor authentication on. If you use pCloud Pass, treat the vault as exposed to offline attack: make sure the master password is long and unique, rotate the most sensitive stored credentials, and expect phishing that impersonates pCloud. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>College Board says an account breach that halted CSS Profile involved 'sophisticated AI tools'</title>
-      <link>https://www.securityweek.com/sat-administrator-college-board-breached-in-ai-assisted-attack/</link>
-      <guid isPermaLink="false">2026-12-01|https://www.securityweek.com/sat-administrator-college-board-breached-in-ai-assisted-attack/|College Board says an account breach that halted CSS Profile involved 'sophisticated AI tools'</guid>
-      <pubDate>Tue, 01 Dec 2026 06:58:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>The SAT and AP administrator said attackers got into some products and user accounts, including the account-creation and financial-aid submission systems, and its preliminary assessment is that the intrusion used recently abused AI tooling; it gave no technical detail on how. New account sign-ups are suspended, CSS Profile is offline, affected accounts were disabled and passwords reset, and two-factor authentication has been switched on; it says there is no sign that test scores or content were accessed. For defenders it is another data point that agent-driven attacks are hitting consumer-facing account systems, so rate limiting, credential-stuffing detection and MFA on self-service flows matter more than ever. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>'Godfather Tech' Android banking RAT feeds victims' SMS to an LLM to rank who has the most money</title>
-      <link>https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html</link>
-      <guid isPermaLink="false">2026-12-01|https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html|'Godfather Tech' Android banking RAT feeds victims' SMS to an LLM to rank who has the most money</guid>
-      <pubDate>Tue, 01 Dec 2026 06:57:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>CloudSEK found the development files of a commercial Android RAT sold on Telegram, built on the leaked Flying Eagle kit and impersonating 182 banks in 56 countries plus 38 crypto and payment apps. Alongside overlays, screen streaming, OTP interception and liveness-video tricks to beat face checks, it ships the victim's text messages to a large language model to estimate their finances and prioritise the richest targets. Mobile and fraud teams should assume AI-driven triage of stolen data is now routine in commodity malware, block sideloaded apps on managed devices, and watch for accessibility-service abuse. (Source: The Hacker News)</description>
     </item>
   </channel>
 </rss>
