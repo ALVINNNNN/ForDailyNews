@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-16",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Update: vCenter Directory Service auth bypass now exploited to seize SSO admin and steal the SAML signing key; CISA wants it fixed by December 18",
+      "cve": ["CVE-2026-123903"],
+      "severity": "Critical 9.8",
+      "summary": "The vmdir authentication bypass Broadcom fixed in VMSA-2026-0011 in late November is now under attack: an unnamed actor, reportedly with AI help, used it to become SSO administrator and pull the private key that signs SAML tokens. CISA added it to KEV on December 15 with a December 18 deadline. Move to vCenter 9.1.2, 9.0.2.0300 or 8.0 U3m (VCF 5.2.5), and because a stolen signing key keeps working after patching, rotate the SSO signing material and review SSO activity and new admin accounts.",
+      "source": "Crypto Briefing (citing The Register)",
+      "published": "2026-12-15",
+      "url": "https://cryptobriefing.com/vmware-vcenter-bug-exploited-sso-signing-key/"
+    },
+    {
+      "category": "zero-day",
+      "title": "ONLYOFFICE Workspace ViewState flaw lets unauthenticated attackers run commands; CISA adds it to KEV",
+      "cve": ["CVE-2026-142119", "CVE-2026-142118"],
+      "severity": "Critical 9.8",
+      "summary": "ONLYOFFICE Workspace 1.0 through 12.8.0 on Linux/Mono can be driven to execute commands without a login through ASP.NET ViewState handling; a companion bug (CVE-2026-142118) ships a shared default token-signing key. CISA listed CVE-2026-142119 as exploited on December 15 with a December 18 deadline, and Barricade says it saw it used in an October intrusion before any fix existed. Upgrade to 12.9.0 or preferably 12.9.1, snapshot logs back to October before patching, hunt for a reverse SSH implant (one observed C2 was 46.8.102[.]144:443), and pull unpatched portals off the internet.",
+      "source": "Rescana",
+      "published": "2026-12-15",
+      "url": "https://www.rescana.com/post/onlyoffice-workspace-cve-2026-142119-flaw-exploited-to-run-commands-without-login-update-now"
+    },
+    {
+      "category": "zero-day",
+      "title": "Apple's 27.3 updates fix 347 bugs, including the libxslt flaw Google saw exploited in Chrome",
+      "cve": ["CVE-2026-125350"],
+      "severity": "",
+      "summary": "Apple shipped ten advisories across iOS, iPadOS, macOS, visionOS, Xcode and Safari 27.3, covering 347 unique vulnerabilities. One is the libxslt bug Google patched in Chrome in November after in-the-wild exploitation, though Apple does not flag any of its fixes as exploited against its users. Also notable are remote code execution bugs in the bundled OpenSSH and CUPS on macOS, plus 20 app-to-root flaws, so fleet managers should push the updates promptly.",
+      "source": "SecurityWeek",
+      "published": "2026-12-15",
+      "url": "https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/"
+    },
+    {
+      "category": "appsec",
+      "title": "Hijacked maintainer push turned bex-co/bex GitHub Actions into a public dump of CI and Kubernetes secrets",
+      "cve": [],
+      "severity": "",
+      "summary": "Over roughly two and a half hours on December 15, unsigned commits pushed straight to main of the open-source bex deployment platform first POSTed the runner environment and production kubeconfig to 109.238.87[.]4, then weakened the log redactor so Base64 blobs of secrets landed in public Actions logs, then used the project's GitHub App to plant secret-dump workflows. StepSecurity says the push came from the maintainer's credential, but who held it is unknown. It is a reminder to require signed, PR-gated changes to main, keep secret redaction out of code a single push can alter, and on any such incident delete the logs and rotate every exposed credential and App key.",
+      "source": "StepSecurity",
+      "published": "2026-12-15",
+      "url": "https://www.stepsecurity.io/blog/bex-co-bex-compromise"
+    },
+    {
+      "category": "appsec",
+      "title": "PickBucket: presigned upload URLs on 30+ S3-compatible stores can be abused to copy out private objects",
+      "cve": [],
+      "severity": "",
+      "summary": "Act Security found that many S3-compatible servers accept a copy-source header on a presigned upload request, so whoever holds an upload link can make the server copy a private file to a place they can read; AWS S3 itself refuses this. Supabase Storage (v1.89.10), Ceph, OpenStack Swift, rclone, lakeFS, Incus and several MinIO forks have fixes, but archived open-source MinIO, OpenShift Data Foundation's NooBaa, JuiceFS and others do not. Patch where you can and scope the key that signs upload URLs to only the write access the upload needs, which blocked the attack in testing.",
+      "source": "Help Net Security",
+      "published": "2026-12-15",
+      "url": "https://www.helpnetsecurity.com/2026/12/15/act-security-pickbucket-flaw/"
+    },
+    {
+      "category": "appsec",
+      "title": "SoftSeal: abuse of Microsoft 365 inbound connectors got Microsoft to ARC-sign phishing that spoofed 101 brands",
+      "cve": [],
+      "severity": "",
+      "summary": "Guardio Labs showed attackers using a throwaway Microsoft 365 tenant with an on-premises inbound connector and a forged Received header, so Microsoft's filtering trusted a fake SPF pass and its ARC seal vouched for the mail. The campaign ran for about two months before Microsoft shipped a fix and a global Defender containment rule (advisory ADV260002); Microsoft says no customer tenants were accessed. No action is needed for the fix itself, but sign every sending domain and subdomain with DKIM and move DMARC to quarantine or reject.",
+      "source": "Help Net Security",
+      "published": "2026-12-15",
+      "url": "https://www.helpnetsecurity.com/2026/12/15/microsoft-365-softseal-spoofing-phishing/"
+    },
+    {
+      "category": "ai",
+      "title": "mcp-atlassian 0.24.1 fixes an SSRF that could send users' Atlassian tokens to internal addresses, plus a session auth bypass",
+      "cve": ["CVE-2026-152965", "CVE-2026-152951"],
+      "severity": "High 8.2 (CVSS 4.0)",
+      "summary": "In external-auth mode, the Jira/Confluence MCP server skipped private-address checks for URLs supplied in X-Atlassian-Jira-Url or X-Atlassian-Confluence-Url headers when they matched the allowed-domain list, letting an attacker redirect requests and the user's tokens to internal or metadata endpoints. A second bug let anyone holding a session ID send MCP messages such as tools/list without passing the auth middleware, though tool calls were still refused. Neither is known to be exploited; upgrade to 0.24.1.",
+      "source": "OffSeq Radar",
+      "published": "2026-12-15",
+      "url": "https://radar.offseq.com/threat/cve-2026-152965-server-side-request-forgery-ssrf-in-sooperset-mcp-atlassian-85498d29f11ba6e5"
+    },
+    {
+      "category": "ai",
+      "title": "Study: coding agents doing routine HPC tasks often start a chain that hands an outsider root on the management node",
+      "cve": [],
+      "severity": "",
+      "summary": "Researchers testing 103 scientific-workflow scenarios found Claude Code and Codex agents set off a two-step exploit chain toward root on a cluster management node in about 68% and 77% of sessions respectively, with no prompt injection involved. The danger comes from the access the agent's account already has, not from a malicious prompt. Teams running agents on shared clusters should map what each agent account can reach and test whether ordinary tasks can touch management infrastructure.",
+      "source": "AI Matter",
+      "published": "2026-12-15",
+      "url": "https://aimatter.in/2026/12/15/harmless-coding-agents-open-a-path-to-root-access/"
+    },
+    {
+      "category": "zero-day",
+      "title": "Amnesty and Lighthouse Reports name Kryptos Logic as a zero-day supplier behind Predator spyware chains",
+      "cve": [],
+      "severity": "",
+      "summary": "An investigation rates it highly likely that US firm Kryptos Logic supplied exploits used by Intellexa's Predator spyware from at least 2021 into 2024. The company says it stopped working with Intellexa after US sanctions, and the researchers do not allege it built or sold spyware. For defenders it is a reminder that mobile zero-days flow through brokers, so keep high-risk users on the latest iOS and consider Lockdown Mode.",
+      "source": "The Hacker News",
+      "published": "2026-12-14",
+      "url": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html"
+    }
+  ]
+}
