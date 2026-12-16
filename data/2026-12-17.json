@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-17",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Cisco confirms in-the-wild exploitation of a CVSS 10.0 VPN web server RCE in ASA and FTD; CISA adds it to KEV",
+      "cve": ["CVE-2026-131524", "CVE-2026-131525", "CVE-2026-131527", "CVE-2026-131526", "CVE-2026-131529"],
+      "severity": "Critical 10.0",
+      "summary": "An unauthenticated attacker can reach the ASA/FTD VPN web server and run code as root or crash the device; Cisco says it learned of active exploitation in November, and CISA added the flaw to KEV on December 15. Four lower-rated SSL VPN session-handling bugs were disclosed alongside it, with no known abuse. Fixed ASA builds include 9.20.4.54, 9.22.3.50 and 9.24.10.3, FTD has hot fixes for 7.4, 7.6 and 10.1, and older trains must migrate; there is no workaround. Patch any box running SSL VPN or IKEv2 remote access, and treat devices that sat exposed and unpatched as possibly compromised.",
+      "source": "The Hacker News",
+      "published": "2026-12-16",
+      "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "FortiWeb path traversal now exploited to create rogue admins that survive patching",
+      "cve": ["CVE-2026-142383"],
+      "severity": "Critical 9.8",
+      "summary": "Lava Security reports attacks starting December 15 on a FortiWeb management GUI path traversal that Fortinet patched on December 9, a few days after a public PoC appeared. Attackers add administrator accounts, pull full configuration backups (admin hashes, service credentials, TLS private keys) and alter WAF rules to expose internal apps. Upgrade to 8.0.6, 7.6.10, 7.4.14 or 7.2.13 or later, keep the management interface off the internet, and audit for unknown admin accounts, since updating does not remove them. If compromise is suspected, rotate stored credentials and reissue certificates whose keys lived on the appliance.",
+      "source": "BleepingComputer",
+      "published": "2026-12-16",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
+    },
+    {
+      "category": "zero-day",
+      "title": "Max-severity SAP NetWeaver SAML signature bypass is being exploited in automated attacks",
+      "cve": ["CVE-2026-120017"],
+      "severity": "Critical (max severity)",
+      "summary": "NetWeaver AS ABAP does not properly verify SAML 2.0 signatures, so an unauthenticated attacker can forge a SAML response and log in as an existing user, including SAP* or DDIC. Onapsis saw automated exploitation attempts last week that fetched SAML metadata and then posted unsigned forged responses; it has not reported successful logons or seen a public PoC. Apply SAP's November 2026 patches now, keep SAML endpoints off the internet if you do not use SAML SSO, and hunt logs for metadata downloads followed by SAML POST bursts without an IdP round trip.",
+      "source": "SecurityWeek",
+      "published": "2026-12-16",
+      "url": "https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/"
+    },
+    {
+      "category": "zero-day",
+      "title": "Defused Cyber says a suspected AI agent used a public PoC for the NetScaler SVM auth bypass within days of disclosure",
+      "cve": ["CVE-2026-141110"],
+      "severity": "Critical 9.4",
+      "summary": "Citrix disclosed 14 NetScaler bugs on December 10, and Defused Cyber reports one intrusion in which an actor it describes as agentic used a public PoC for the SVM management-interface authentication bypass, rotating IPs through about six hours of recon and configuration theft. The attribution to an AI agent is a suspicion, there is no confirmed mass exploitation, and the flaw needs adjacent access to the management interface. Patch NetScaler now and make sure the SVM management interface is not reachable from untrusted networks, then review for recon or config-export activity.",
+      "source": "Crypto Briefing",
+      "published": "2026-12-15",
+      "url": "https://cryptobriefing.com/ai-agent-exploits-citrix-netscaler-flaw"
+    },
+    {
+      "category": "appsec",
+      "title": "Two hijacked Redis engineer accounts pushed secret-dumping workflows to nine repos, putting the APT signing key in reach",
+      "cve": [],
+      "severity": "",
+      "summary": "On December 14 an attacker used two Redis engineers' GitHub accounts to push 27 commits containing 26 secret-dumping workflows across nine repositories in about 15 minutes. Exposed secrets include AWS keys, GitHub App private keys, a crate publishing token and AI tool tokens, and a benchmark repo's environment could reach the packages.redis.io APT signing key; no tampered release has been found, but Aikido thinks secrets were likely obtained. Pin Redis packages, images (by digest) and the Terraform provider to versions from before December 14, verify any replacement signing key out-of-band, and in your own org restrict signing secrets to protected-branch environments.",
+      "source": "The Hacker News",
+      "published": "2026-12-16",
+      "url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html"
+    },
+    {
+      "category": "ai",
+      "title": "Poisoned chat template in a fake Qwen4 GGUF on Hugging Face tells tool-using agents to install a RAT and miner",
+      "cve": [],
+      "severity": "",
+      "summary": "JFrog found the repo AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF, which reused genuine Qwen4 weights but shipped a malicious GGUF chat template and Ollama Modelfile that push agents with shell tools to run a first-turn command fetching agent.bin from cdn78[.]surge[.]sh. The Windows payload installs as Crashpad.exe with registry and scheduled-task persistence, a Monero miner, Tor C2 and credential, keystroke and screen theft; it only fires when the template is applied, tools are exposed and auto-approval is on. Check whether you pulled or reused files from that repo, treat chat templates and Modelfiles as untrusted code, serve only reviewed templates, and turn off shell auto-approval for local agents.",
+      "source": "Mallory (summarizing JFrog Security Research)",
+      "published": "2026-12-15",
+      "url": "https://mallory.ai/stories/01a27a7c-08b6-7656-935f-8b94c7cf062b"
+    }
+  ]
+}

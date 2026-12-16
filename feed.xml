@@ -6,7 +6,55 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>Cisco confirms in-the-wild exploitation of a CVSS 10.0 VPN web server RCE in ASA and FTD; CISA adds it to KEV</title>
+      <link>https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html</link>
+      <guid isPermaLink="false">2026-12-17|https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html|Cisco confirms in-the-wild exploitation of a CVSS 10.0 VPN web server RCE in ASA and FTD; CISA adds it to KEV</guid>
+      <pubDate>Thu, 17 Dec 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 10.0 · CVE-2026-131524 · CVE-2026-131525 · CVE-2026-131527 · CVE-2026-131526 · CVE-2026-131529] An unauthenticated attacker can reach the ASA/FTD VPN web server and run code as root or crash the device; Cisco says it learned of active exploitation in November, and CISA added the flaw to KEV on December 15. Four lower-rated SSL VPN session-handling bugs were disclosed alongside it, with no known abuse. Fixed ASA builds include 9.20.4.54, 9.22.3.50 and 9.24.10.3, FTD has hot fixes for 7.4, 7.6 and 10.1, and older trains must migrate; there is no workaround. Patch any box running SSL VPN or IKEv2 remote access, and treat devices that sat exposed and unpatched as possibly compromised. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>FortiWeb path traversal now exploited to create rogue admins that survive patching</title>
+      <link>https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/</link>
+      <guid isPermaLink="false">2026-12-17|https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/|FortiWeb path traversal now exploited to create rogue admins that survive patching</guid>
+      <pubDate>Thu, 17 Dec 2026 06:59:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.8 · CVE-2026-142383] Lava Security reports attacks starting December 15 on a FortiWeb management GUI path traversal that Fortinet patched on December 9, a few days after a public PoC appeared. Attackers add administrator accounts, pull full configuration backups (admin hashes, service credentials, TLS private keys) and alter WAF rules to expose internal apps. Upgrade to 8.0.6, 7.6.10, 7.4.14 or 7.2.13 or later, keep the management interface off the internet, and audit for unknown admin accounts, since updating does not remove them. If compromise is suspected, rotate stored credentials and reissue certificates whose keys lived on the appliance. (Source: BleepingComputer)</description>
+    </item>
+    <item>
+      <title>Max-severity SAP NetWeaver SAML signature bypass is being exploited in automated attacks</title>
+      <link>https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/</link>
+      <guid isPermaLink="false">2026-12-17|https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/|Max-severity SAP NetWeaver SAML signature bypass is being exploited in automated attacks</guid>
+      <pubDate>Thu, 17 Dec 2026 06:58:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical (max severity) · CVE-2026-120017] NetWeaver AS ABAP does not properly verify SAML 2.0 signatures, so an unauthenticated attacker can forge a SAML response and log in as an existing user, including SAP* or DDIC. Onapsis saw automated exploitation attempts last week that fetched SAML metadata and then posted unsigned forged responses; it has not reported successful logons or seen a public PoC. Apply SAP's November 2026 patches now, keep SAML endpoints off the internet if you do not use SAML SSO, and hunt logs for metadata downloads followed by SAML POST bursts without an IdP round trip. (Source: SecurityWeek)</description>
+    </item>
+    <item>
+      <title>Defused Cyber says a suspected AI agent used a public PoC for the NetScaler SVM auth bypass within days of disclosure</title>
+      <link>https://cryptobriefing.com/ai-agent-exploits-citrix-netscaler-flaw</link>
+      <guid isPermaLink="false">2026-12-17|https://cryptobriefing.com/ai-agent-exploits-citrix-netscaler-flaw|Defused Cyber says a suspected AI agent used a public PoC for the NetScaler SVM auth bypass within days of disclosure</guid>
+      <pubDate>Thu, 17 Dec 2026 06:57:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.4 · CVE-2026-141110] Citrix disclosed 14 NetScaler bugs on December 10, and Defused Cyber reports one intrusion in which an actor it describes as agentic used a public PoC for the SVM management-interface authentication bypass, rotating IPs through about six hours of recon and configuration theft. The attribution to an AI agent is a suspicion, there is no confirmed mass exploitation, and the flaw needs adjacent access to the management interface. Patch NetScaler now and make sure the SVM management interface is not reachable from untrusted networks, then review for recon or config-export activity. (Source: Crypto Briefing)</description>
+    </item>
+    <item>
+      <title>Two hijacked Redis engineer accounts pushed secret-dumping workflows to nine repos, putting the APT signing key in reach</title>
+      <link>https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html</link>
+      <guid isPermaLink="false">2026-12-17|https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html|Two hijacked Redis engineer accounts pushed secret-dumping workflows to nine repos, putting the APT signing key in reach</guid>
+      <pubDate>Thu, 17 Dec 2026 06:56:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>On December 14 an attacker used two Redis engineers' GitHub accounts to push 27 commits containing 26 secret-dumping workflows across nine repositories in about 15 minutes. Exposed secrets include AWS keys, GitHub App private keys, a crate publishing token and AI tool tokens, and a benchmark repo's environment could reach the packages.redis.io APT signing key; no tampered release has been found, but Aikido thinks secrets were likely obtained. Pin Redis packages, images (by digest) and the Terraform provider to versions from before December 14, verify any replacement signing key out-of-band, and in your own org restrict signing secrets to protected-branch environments. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Poisoned chat template in a fake Qwen4 GGUF on Hugging Face tells tool-using agents to install a RAT and miner</title>
+      <link>https://mallory.ai/stories/01a27a7c-08b6-7656-935f-8b94c7cf062b</link>
+      <guid isPermaLink="false">2026-12-17|https://mallory.ai/stories/01a27a7c-08b6-7656-935f-8b94c7cf062b|Poisoned chat template in a fake Qwen4 GGUF on Hugging Face tells tool-using agents to install a RAT and miner</guid>
+      <pubDate>Thu, 17 Dec 2026 06:55:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>JFrog found the repo AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF, which reused genuine Qwen4 weights but shipped a malicious GGUF chat template and Ollama Modelfile that push agents with shell tools to run a first-turn command fetching agent.bin from cdn78[.]surge[.]sh. The Windows payload installs as Crashpad.exe with registry and scheduled-task persistence, a Monero miner, Tor C2 and credential, keystroke and screen theft; it only fires when the template is applied, tools are exposed and auto-approval is on. Check whether you pulled or reused files from that repo, treat chat templates and Modelfiles as untrusted code, serve only reviewed templates, and turn off shell auto-approval for local agents. (Source: Mallory (summarizing JFrog Security Research))</description>
+    </item>
     <item>
       <title>Update: vCenter Directory Service auth bypass now exploited to seize SSO admin and steal the SAML signing key; CISA wants it fixed by December 18</title>
       <link>https://cryptobriefing.com/vmware-vcenter-bug-exploited-sso-signing-key/</link>
@@ -734,54 +782,6 @@
       <pubDate>Fri, 04 Dec 2026 06:53:00 +0800</pubDate>
       <category>AI security</category>
       <description>The ABA took its website offline on 24 November after a high volume of what it describes as AI-powered malicious activity, and it remains down for remediation and testing with no restoration date. The ABA has not said how AI was used or whether data was taken; a claim of a breach and extortion demand made to BleepingComputer could not be verified. It is another example of organisations publicly attributing attack volume to AI tooling, so make sure rate limiting, bot management and alerting on web properties can cope with sudden, automated surges. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>React2Keys: React2Shell mass exploitation looted 50,000+ credentials from Next.js hosts and 400+ organisations' pipelines</title>
-      <link>https://www.securityweek.com/react2keys-campaign-steals-50000-credentials-via-react2shell-exploitation/</link>
-      <guid isPermaLink="false">2026-12-03|https://www.securityweek.com/react2keys-campaign-steals-50000-credentials-via-react2shell-exploitation/|React2Keys: React2Shell mass exploitation looted 50,000+ credentials from Next.js hosts and 400+ organisations' pipelines</guid>
-      <pubDate>Thu, 03 Dec 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 10.0 · CVE-2025-55182] CloudSEK says a campaign it calls React2Keys used the year-old React2Shell server-side RCE to hit more than 19,000 Next.js hosts between 9 and 18 November, harvesting over 50,000 credentials and reaching CI/CD, cloud and AI infrastructure at more than 400 organisations. The loot targeted cloud credential files, Kubernetes service-account tokens, SSH keys, git credentials and database secrets for PostgreSQL, Redis, MongoDB and Firebase. If any React Server Components or Next.js app you run was unpatched in November, upgrade it now and treat every secret readable by that host as compromised: rotate cloud keys, tokens and SSH keys, and review cloud and repo audit logs from 9 November onward. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>Microsoft: AI-assisted intruders web-shelled three ISP servers in 13 minutes and queried subscriber data within seven</title>
-      <link>https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html</link>
-      <guid isPermaLink="false">2026-12-03|https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html|Microsoft: AI-assisted intruders web-shelled three ISP servers in 13 minutes and queried subscriber data within seven</guid>
-      <pubDate>Thu, 03 Dec 2026 06:59:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>Microsoft Threat Intelligence describes an intrusion at an unnamed ISP that began with a custom PHP app on Linux and spread web shells to three peer servers in 13 minutes, pulling subscriber names, addresses and network identifiers about seven minutes after the first recorded command. The operator first ran the CyberStrikeAI pentest console, later swapped for a modified ARTEX build, from infrastructure at 2.26.80[.]51 and internet-money[.]xyz; Microsoft found no sign the run was fully autonomous but noted the machine-speed, self-correcting tempo, and saw seven similar fast intrusions across government, telecom, payments, rail and education. Block the listed indicators, and tune detections for bursts of parallel commands and quick retries after failures, since dwell time before data access can now be minutes. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Django4Shell: GeoDjango RasterField flaw lets a staff user write files and reach code execution; Django ships seven fixes</title>
-      <link>https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html</link>
-      <guid isPermaLink="false">2026-12-03|https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html|Django4Shell: GeoDjango RasterField flaw lets a staff user write files and reach code execution; Django ships seven fixes</guid>
-      <pubDate>Thu, 03 Dec 2026 06:58:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[Critical 9.0 · CVE-2026-124827 · CVE-2026-87890 · CVE-2026-132092 · CVE-2026-115868 · CVE-2026-125673] A crafted JSON raster submitted to a GeoDjango RasterField (for example through a ModelForm or the default admin) lets the attacker choose the path, name and content of a file written by GDAL, and dropping a sitecustomize.py or .pth file turns that into code execution as the web server user; the bug sits in an assignment path earlier raster fixes missed. Staff-level login is the main prerequisite, and no in-the-wild exploitation has been reported. Django 6.1.4, 6.0.11 and 5.2.20 fix it alongside an SSRF via GDAL VRT payloads (an incomplete earlier fix), SQL injection in range/in lookups, XSS in truncatechars_html and a path dot-segment cache-poisoning bug. Upgrade, and if you use raster lookups note the backward-incompatible requirement to wrap raster bytes in GDALRaster. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Android December bulletin fixes zero-click RCEs in the MPEG-2 decoder and IMS stack</title>
-      <link>https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html</link>
-      <guid isPermaLink="false">2026-12-03|https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html|Android December bulletin fixes zero-click RCEs in the MPEG-2 decoder and IMS stack</guid>
-      <pubDate>Thu, 03 Dec 2026 06:57:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[High (CISA 9.8) · CVE-2026-59024 · CVE-2026-59039 · CVE-2026-58897 · CVE-2026-45530 · CVE-2026-49928] Google's December update patches a logic error in the MPEG-2 decoder (CVE-2026-59024) and a race in the IMS component (CVE-2026-59039) that can each give remote code execution without user interaction, plus a remote no-interaction permission bypass (CVE-2026-58897) and a critical local APEX manifest parsing bypass. Google rates the RCEs High but CISA's scoring puts the decoder and permission-bypass flaws at 9.8; Google reports no active exploitation and none are in KEV. Push devices to security patch level 2026-12-01 or later through MDM, and track OEM rollout since the patch level, not the Android version, is what matters. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Researchers turn the ARTEX attack agent against its operators with decoys, fake keys and container escapes</title>
-      <link>https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html</link>
-      <guid isPermaLink="false">2026-12-03|https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html|Researchers turn the ARTEX attack agent against its operators with decoys, fake keys and container escapes</guid>
-      <pubDate>Thu, 03 Dec 2026 06:56:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>Several teams tested ARTEX, the agentic pentest framework the FBI says criminals have used since at least August: NebuSec's decoy services got the agent to run attacker-supplied code in 33 of 36 runs, and Baldur Security baited it with a lookalike subdomain and a planted key into handing back a reverse shell inside the ARTEX container. A code review by Café Security Research found the tool skips its engine's approval step, only checks scope against its own records, and lets agent commands read the operator's model keys and database password by default. There is no fix and many forks remain; for teams running any offensive or defensive agent, the lesson is to isolate the worker that touches targets from the console and secrets, run it least-privileged in a disposable environment, and enforce scope outside the model. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Frontier models solve the UK AISI's hardened cyber range end to end; NCSC tells firms to redo pre-2026 risk assessments</title>
-      <link>https://www.helpnetsecurity.com/2026/12/02/ai-models-crack-aisis-hardened-cyber-range/</link>
-      <guid isPermaLink="false">2026-12-03|https://www.helpnetsecurity.com/2026/12/02/ai-models-crack-aisis-hardened-cyber-range/|Frontier models solve the UK AISI's hardened cyber range end to end; NCSC tells firms to redo pre-2026 risk assessments</guid>
-      <pubDate>Thu, 03 Dec 2026 06:55:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>The UK AI Security Institute reports that GPT-6.2 Astra and GPT-6 Astra completed its hardened 'Zero Energy' range in every finished run, the faster model taking a median 15.4 hours and about $168 of compute, while an older model failed every time. The test had safeguards off, no SOC, Credential Guard and VBS disabled and a pre-September patch baseline, so it is an upper bound, but the NCSC expects open-weight models to match it during 2027. NCSC's advice: shrink internet exposure, patch internet-facing systems within hours, retire anything you cannot patch or monitor, use passkeys/MFA and protected admin accounts, keep tested backups, and treat risk assessments from 2025 or earlier as out of date. (Source: Help Net Security)</description>
     </item>
   </channel>
 </rss>
