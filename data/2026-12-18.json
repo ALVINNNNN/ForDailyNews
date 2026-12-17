@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-18",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Barracuda ESG hit by a new unauthenticated command injection used to take over gateways and wipe logs",
+      "cve": [
+        "CVE-2026-151754"
+      ],
+      "severity": "Critical 9.2 (CVSS 4.0)",
+      "summary": "Mandiant disclosed a command injection in the Email Security Gateway web component that handles mail logs; it needs only network access to the web interface and affects all firmware before 9.4.0.033. It is separate from the two ESG flaws disclosed in early November. Barracuda has seen exploitation on a limited number of appliances. Apply patch BNSF-40690 on 9.2-9.4 (9.1 and older must upgrade to 9.4.0.033), restrict the web interface to trusted networks, and check for unexpected files, scheduled tasks and gaps in logs, because patching does not remove an existing compromise.",
+      "source": "The Hacker News",
+      "published": "2026-12-17",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "Drupal core JSON:API access-check flaw is being exploited to read restricted content",
+      "cve": [
+        "CVE-2026-154269"
+      ],
+      "severity": "Drupal 17/25",
+      "summary": "Missing access checks in Drupal core's JSON:API module let unauthenticated users read data they should not see; the advisory notes no code execution or data modification, and says the bug is exploited in the wild. Fixed releases are 12.0.1, 11.5.1, 11.4.15 and a one-off 10.6.24; 11.3.x and earlier, 8 and 9 are end-of-life. Update now, or uninstall JSON:API if you cannot (check decoupled front ends first), and keep jsonapi.debug off in production.",
+      "source": "The Hacker News",
+      "published": "2026-12-17",
+      "url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "Update: Microsoft confirms IIS2Bleed HTTP.sys leak is exploited, with ASP.NET machineKeys stolen from IIS servers",
+      "cve": [
+        "CVE-2026-145705"
+      ],
+      "severity": "High",
+      "summary": "Microsoft now has reliable evidence of exploitation of the HTTP.sys out-of-bounds read patched on December 8, and CISA has added it to KEV with a December 19 federal deadline. Lupovis saw a group start testing the exploit a day after the patch and later breach financial-sector targets, and attackers are pulling ASP.NET machineKeys and connection strings. Patch, or disable HTTP/2 and HTTP/3 in http.sys as a stopgap, then rotate any secrets the server held, because patching does not invalidate stolen keys (Exchange admins can use Reset-ExchangeAspNetKeys.ps1).",
+      "source": "BleepingComputer",
+      "published": "2026-12-17",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited"
+    },
+    {
+      "category": "zero-day",
+      "title": "CISA's record 22-flaw KEV batch pulls in Next.js middleware bypass, ADOdb SQL injection and Argo CD, mostly due December 19",
+      "cve": [
+        "CVE-2025-29927",
+        "CVE-2025-46337",
+        "CVE-2024-37152",
+        "CVE-2023-45648",
+        "CVE-2024-38474",
+        "CVE-2025-4123"
+      ],
+      "severity": "",
+      "summary": "On December 16 CISA added 22 exploited bugs to KEV in one go; beyond the Cisco, SAP, FortiWeb and HTTP.sys flaws already in the news, it includes several web-stack issues that AppSec teams own, such as the Next.js middleware authorization bypass, an ADOdb PostgreSQL SQL injection, Argo CD, Apache HTTP Server, Tomcat, Grafana, Liferay and Adobe Experience Manager. Eighteen entries are due December 19 and four on December 30, and CISA has not named any exploiting actor. Check self-hosted Next.js against 15.2.3, 14.2.25, 13.5.9 or 12.3.5 (or block external x-middleware-subrequest headers), and feed the batch into your SCA and asset inventory to find old dependencies.",
+      "source": "Sulat",
+      "published": "2026-12-17",
+      "url": "https://news.sulat.com/2026/12/17/cisa-kev-additions/"
+    },
+    {
+      "category": "zero-day",
+      "title": "'Dirty Wrap' kTLS bug gives local users root on major Linux distros, with a public PoC",
+      "cve": [
+        "CVE-2026-145930"
+      ],
+      "severity": "Important 7.8 (Red Hat)",
+      "summary": "A kernel TLS flaw lets a local user with read access overwrite the page cache of an executable such as /bin/su and become root, and the researcher reports a Docker container escape under some conditions; kernels from 4.20 onward are affected. No in-the-wild use has been reported, but a working PoC is public. Fixed stable kernels are 6.1.195, 6.6.165, 6.12.122, 6.18.68 and 7.3.9, with distro packages still rolling out. Until you can update, block the tls module via modprobe.d (a blacklist alone is not enough because bonding loads it), accepting that this disables kernel TLS.",
+      "source": "The Hacker News",
+      "published": "2026-12-16",
+      "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html"
+    },
+    {
+      "category": "appsec",
+      "title": "PHP fixes five critical bugs including mod_php code execution, a gb18030 SQL injection and a shell-escaping bypass",
+      "cve": [
+        "CVE-2026-151113",
+        "CVE-2026-150630",
+        "CVE-2026-151070",
+        "CVE-2026-128988",
+        "CVE-2026-150691"
+      ],
+      "severity": "Critical 9.2-9.3",
+      "summary": "New PHP releases 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 fix 15 bugs, five of them critical: two memory-safety flaws in the Apache mod_php handler with demonstrated command execution, a mysqlnd escaping bypass under gb18030 enabling unauthenticated SQL injection, a legacy-charset bypass of shell escaping affecting mail()'s fifth argument and escapeshellcmd(), and an OPcache JIT memory corruption. No exploitation is reported yet, but watchTowr expects patch diffing to be quick. Upgrade internet-facing PHP first, review code that passes request data to mail() or escapeshellcmd(), and plan off 8.2, which loses security support on December 31.",
+      "source": "SecurityWeek",
+      "published": "2026-12-17",
+      "url": "https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/"
+    },
+    {
+      "category": "appsec",
+      "title": "Unit 42: 16 fake Solidity extensions on Open VSX dropped cross-platform implants with an Ethereum-hosted C2 pointer",
+      "cve": [],
+      "severity": "",
+      "summary": "Unit 42 tied 16 typosquatted Solidity extensions on Open VSX (for example hardhat.solidity, juanblancows.solidity and web3.solidity) to one campaign; they worked as real linters while installing persistence on Windows, macOS and Linux, and the Windows chain read its next-stage server from a smart contract before loading a .NET trojan hidden in an image file. The extensions are already removed, the 200,000+ install count may be inflated by bots, and data theft was not confirmed. Compare installed extension IDs and publishers against Unit 42's list, and on any match isolate the machine, remove leftovers and rotate developer tokens from a clean device.",
+      "source": "Cyber Security News",
+      "published": "2026-12-17",
+      "url": "https://cybersecuritynews.com/16-coding-extensions/"
+    },
+    {
+      "category": "ai",
+      "title": "'Skill rotsquatting': researcher-registered names referenced by dead agent skills drew 200,000 downloads from enterprise AI agents",
+      "cve": [],
+      "severity": "",
+      "summary": "Bloom Security found 3,749 dangling package, repo and domain references across 3,526 AI agent skills on five marketplaces, with 2,692 names free for anyone to register. After it registered some and published harmless placeholders, agents at several companies, including Fortune 500 firms, pulled them more than 200,000 times in 48 hours. Skill registries lack lockfiles, hashes or namespace protection, so pin exact package versions or commits in skills, keep internal skills in internal repos, avoid naming unpublished internal packages, and re-scan skills after any repo rename or move.",
+      "source": "The Hacker News",
+      "published": "2026-12-17",
+      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html"
+    }
+  ]
+}

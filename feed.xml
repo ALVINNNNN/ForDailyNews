@@ -6,7 +6,71 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>Barracuda ESG hit by a new unauthenticated command injection used to take over gateways and wipe logs</title>
+      <link>https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html</link>
+      <guid isPermaLink="false">2026-12-18|https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html|Barracuda ESG hit by a new unauthenticated command injection used to take over gateways and wipe logs</guid>
+      <pubDate>Fri, 18 Dec 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.2 (CVSS 4.0) · CVE-2026-151754] Mandiant disclosed a command injection in the Email Security Gateway web component that handles mail logs; it needs only network access to the web interface and affects all firmware before 9.4.0.033. It is separate from the two ESG flaws disclosed in early November. Barracuda has seen exploitation on a limited number of appliances. Apply patch BNSF-40690 on 9.2-9.4 (9.1 and older must upgrade to 9.4.0.033), restrict the web interface to trusted networks, and check for unexpected files, scheduled tasks and gaps in logs, because patching does not remove an existing compromise. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Drupal core JSON:API access-check flaw is being exploited to read restricted content</title>
+      <link>https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html</link>
+      <guid isPermaLink="false">2026-12-18|https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html|Drupal core JSON:API access-check flaw is being exploited to read restricted content</guid>
+      <pubDate>Fri, 18 Dec 2026 06:59:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Drupal 17/25 · CVE-2026-154269] Missing access checks in Drupal core's JSON:API module let unauthenticated users read data they should not see; the advisory notes no code execution or data modification, and says the bug is exploited in the wild. Fixed releases are 12.0.1, 11.5.1, 11.4.15 and a one-off 10.6.24; 11.3.x and earlier, 8 and 9 are end-of-life. Update now, or uninstall JSON:API if you cannot (check decoupled front ends first), and keep jsonapi.debug off in production. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Update: Microsoft confirms IIS2Bleed HTTP.sys leak is exploited, with ASP.NET machineKeys stolen from IIS servers</title>
+      <link>https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited</link>
+      <guid isPermaLink="false">2026-12-18|https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited|Update: Microsoft confirms IIS2Bleed HTTP.sys leak is exploited, with ASP.NET machineKeys stolen from IIS servers</guid>
+      <pubDate>Fri, 18 Dec 2026 06:58:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[High · CVE-2026-145705] Microsoft now has reliable evidence of exploitation of the HTTP.sys out-of-bounds read patched on December 8, and CISA has added it to KEV with a December 19 federal deadline. Lupovis saw a group start testing the exploit a day after the patch and later breach financial-sector targets, and attackers are pulling ASP.NET machineKeys and connection strings. Patch, or disable HTTP/2 and HTTP/3 in http.sys as a stopgap, then rotate any secrets the server held, because patching does not invalidate stolen keys (Exchange admins can use Reset-ExchangeAspNetKeys.ps1). (Source: BleepingComputer)</description>
+    </item>
+    <item>
+      <title>CISA's record 22-flaw KEV batch pulls in Next.js middleware bypass, ADOdb SQL injection and Argo CD, mostly due December 19</title>
+      <link>https://news.sulat.com/2026/12/17/cisa-kev-additions/</link>
+      <guid isPermaLink="false">2026-12-18|https://news.sulat.com/2026/12/17/cisa-kev-additions/|CISA's record 22-flaw KEV batch pulls in Next.js middleware bypass, ADOdb SQL injection and Argo CD, mostly due December 19</guid>
+      <pubDate>Fri, 18 Dec 2026 06:57:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[CVE-2025-29927 · CVE-2025-46337 · CVE-2024-37152 · CVE-2023-45648 · CVE-2024-38474 · CVE-2025-4123] On December 16 CISA added 22 exploited bugs to KEV in one go; beyond the Cisco, SAP, FortiWeb and HTTP.sys flaws already in the news, it includes several web-stack issues that AppSec teams own, such as the Next.js middleware authorization bypass, an ADOdb PostgreSQL SQL injection, Argo CD, Apache HTTP Server, Tomcat, Grafana, Liferay and Adobe Experience Manager. Eighteen entries are due December 19 and four on December 30, and CISA has not named any exploiting actor. Check self-hosted Next.js against 15.2.3, 14.2.25, 13.5.9 or 12.3.5 (or block external x-middleware-subrequest headers), and feed the batch into your SCA and asset inventory to find old dependencies. (Source: Sulat)</description>
+    </item>
+    <item>
+      <title>'Dirty Wrap' kTLS bug gives local users root on major Linux distros, with a public PoC</title>
+      <link>https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html</link>
+      <guid isPermaLink="false">2026-12-18|https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html|'Dirty Wrap' kTLS bug gives local users root on major Linux distros, with a public PoC</guid>
+      <pubDate>Fri, 18 Dec 2026 06:56:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Important 7.8 (Red Hat) · CVE-2026-145930] A kernel TLS flaw lets a local user with read access overwrite the page cache of an executable such as /bin/su and become root, and the researcher reports a Docker container escape under some conditions; kernels from 4.20 onward are affected. No in-the-wild use has been reported, but a working PoC is public. Fixed stable kernels are 6.1.195, 6.6.165, 6.12.122, 6.18.68 and 7.3.9, with distro packages still rolling out. Until you can update, block the tls module via modprobe.d (a blacklist alone is not enough because bonding loads it), accepting that this disables kernel TLS. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>PHP fixes five critical bugs including mod_php code execution, a gb18030 SQL injection and a shell-escaping bypass</title>
+      <link>https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/</link>
+      <guid isPermaLink="false">2026-12-18|https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/|PHP fixes five critical bugs including mod_php code execution, a gb18030 SQL injection and a shell-escaping bypass</guid>
+      <pubDate>Fri, 18 Dec 2026 06:55:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[Critical 9.2-9.3 · CVE-2026-151113 · CVE-2026-150630 · CVE-2026-151070 · CVE-2026-128988 · CVE-2026-150691] New PHP releases 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 fix 15 bugs, five of them critical: two memory-safety flaws in the Apache mod_php handler with demonstrated command execution, a mysqlnd escaping bypass under gb18030 enabling unauthenticated SQL injection, a legacy-charset bypass of shell escaping affecting mail()'s fifth argument and escapeshellcmd(), and an OPcache JIT memory corruption. No exploitation is reported yet, but watchTowr expects patch diffing to be quick. Upgrade internet-facing PHP first, review code that passes request data to mail() or escapeshellcmd(), and plan off 8.2, which loses security support on December 31. (Source: SecurityWeek)</description>
+    </item>
+    <item>
+      <title>Unit 42: 16 fake Solidity extensions on Open VSX dropped cross-platform implants with an Ethereum-hosted C2 pointer</title>
+      <link>https://cybersecuritynews.com/16-coding-extensions/</link>
+      <guid isPermaLink="false">2026-12-18|https://cybersecuritynews.com/16-coding-extensions/|Unit 42: 16 fake Solidity extensions on Open VSX dropped cross-platform implants with an Ethereum-hosted C2 pointer</guid>
+      <pubDate>Fri, 18 Dec 2026 06:54:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>Unit 42 tied 16 typosquatted Solidity extensions on Open VSX (for example hardhat.solidity, juanblancows.solidity and web3.solidity) to one campaign; they worked as real linters while installing persistence on Windows, macOS and Linux, and the Windows chain read its next-stage server from a smart contract before loading a .NET trojan hidden in an image file. The extensions are already removed, the 200,000+ install count may be inflated by bots, and data theft was not confirmed. Compare installed extension IDs and publishers against Unit 42's list, and on any match isolate the machine, remove leftovers and rotate developer tokens from a clean device. (Source: Cyber Security News)</description>
+    </item>
+    <item>
+      <title>'Skill rotsquatting': researcher-registered names referenced by dead agent skills drew 200,000 downloads from enterprise AI agents</title>
+      <link>https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html</link>
+      <guid isPermaLink="false">2026-12-18|https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html|'Skill rotsquatting': researcher-registered names referenced by dead agent skills drew 200,000 downloads from enterprise AI agents</guid>
+      <pubDate>Fri, 18 Dec 2026 06:53:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>Bloom Security found 3,749 dangling package, repo and domain references across 3,526 AI agent skills on five marketplaces, with 2,692 names free for anyone to register. After it registered some and published harmless placeholders, agents at several companies, including Fortune 500 firms, pulled them more than 200,000 times in 48 hours. Skill registries lack lockfiles, hashes or namespace protection, so pin exact package versions or commits in skills, keep internal skills in internal repos, avoid naming unpublished internal packages, and re-scan skills after any repo rename or move. (Source: The Hacker News)</description>
+    </item>
     <item>
       <title>Cisco confirms in-the-wild exploitation of a CVSS 10.0 VPN web server RCE in ASA and FTD; CISA adds it to KEV</title>
       <link>https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html</link>
@@ -718,70 +782,6 @@
       <pubDate>Sat, 05 Dec 2026 06:52:00 +0800</pubDate>
       <category>AI security</category>
       <description>[Medium 6.9 (CVSS 4.0) · CVE-2026-144769] VulDB published an information disclosure flaw in vLLM's MoRIIO connector (validate_transfer_block_ids) affecting releases up to 0.31.0, reachable remotely without authentication, with proof-of-concept code public. There is no fixed release yet; a fix is pending in vllm-project/vllm pull request 66712, and no exploitation has been reported. If you run vLLM with the MoRIIO KV-transfer connector, keep that interface off untrusted networks and track the PR for a patched release. (Source: OffSeq Threat Radar)</description>
-    </item>
-    <item>
-      <title>WP Rocket unauthenticated RCE is under active attack; patch to 3.24.2 and hunt for planted files</title>
-      <link>https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html</link>
-      <guid isPermaLink="false">2026-12-04|https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html|WP Rocket unauthenticated RCE is under active attack; patch to 3.24.2 and hunt for planted files</guid>
-      <pubDate>Fri, 04 Dec 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 9.8 · CVE-2026-125812] Attackers began probing a critical remote code execution bug in the premium WP Rocket caching plugin on 25 November, with Wordfence blocking tens of thousands of attempts the following day. Every release before 3.24.2 is affected, but only on sites that have LazyLoad for CSS background images or Host Fonts Locally switched on (both off by default). Update to 3.24.2 now, then check wp-content, wp-content/uploads and wp-content/wp-rocket-config for unexpected wp-media-*.php files, because the patch does not remove anything already dropped. Also review logs for suspicious rocket_beacon requests and outbound connections to nip.io or trycloudflare.com tunnels. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Mitel confirms new MiCollab and MiVB SVI flaws are exploited, with no patch yet</title>
-      <link>https://securityonline.info/mitel-micollab-mivb-svi-zero-day-exploited/</link>
-      <guid isPermaLink="false">2026-12-04|https://securityonline.info/mitel-micollab-mivb-svi-zero-day-exploited/|Mitel confirms new MiCollab and MiVB SVI flaws are exploited, with no patch yet</guid>
-      <pubDate>Fri, 04 Dec 2026 06:59:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical (vendor rating)] Mitel's advisory MISA-2026-0015 says previously undisclosed vulnerabilities in MiCollab 10.3 (10.3.0.18) and earlier and MiVoice Business Solution Virtual Instance R2.1.0.9-2 and earlier are being actively exploited against systems reachable from untrusted networks. The flaws have no CVE IDs, no public PoC and are not yet in CISA KEV; fixes are still in development. This follows the separate MISA-2026-0012 flaws that CISA added to KEV on 25 November. Take these appliances off untrusted networks where possible, apply Mitel's hardening scripts (KB000129466) while accepting they disrupt some features, and look for new files under /pictures/ and unexpected outbound HTTPS. (Source: Daily CyberSecurity (SecurityOnline))</description>
-    </item>
-    <item>
-      <title>PLC2SHELL: critical pre-auth CODESYS runtime flaw puts PLCs from many vendors at risk</title>
-      <link>https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html</link>
-      <guid isPermaLink="false">2026-12-04|https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html|PLC2SHELL: critical pre-auth CODESYS runtime flaw puts PLCs from many vendors at risk</guid>
-      <pubDate>Fri, 04 Dec 2026 06:58:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 9.8 · CVE-2026-127148] Limes Security's PLC2SHELL research found 11 CVEs in the CODESYS Control runtime embedded in PLCs from many manufacturers, led by CVE-2026-127148, which lets an attacker take over a controller without credentials. Windows-based and toolkit products are fixed in 3.5.22.50, while Linux-based runtimes (including Raspberry Pi, PFC100/200, PLCnext and Virtual Control SL) must wait for 4.24.0.0, planned for December 2026. No exploitation was known when CISA assessed it, and researchers are withholding exploit details. Patch where you can (often via the device maker's firmware), and never expose CODESYS runtimes to untrusted networks: firewall, segment and put remote access behind an authenticated VPN. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>21-year-old Linux Netfilter IPv6 fragment bug can let crafted packets slip past host firewalls</title>
-      <link>https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html</link>
-      <guid isPermaLink="false">2026-12-04|https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html|21-year-old Linux Netfilter IPv6 fragment bug can let crafted packets slip past host firewalls</guid>
-      <pubDate>Fri, 04 Dec 2026 06:57:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 9.1 (Red Hat) · CVE-2026-139281] A flaw in Netfilter connection tracking's IPv6 fragment reassembly, present since kernel 2.6.15 in 2006, can let crafted IPv6 packets bypass firewall rules; Red Hat rates it 9.1 while Ubuntu calls it medium priority. Fixed stable kernels include 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65 and 7.3.6, and RHEL 8 shipped RHSA-2026:107608, but Debian stable releases were still listed as vulnerable. No attacks have been confirmed, though patch details have been public since August. Prioritise hosts whose own nftables/iptables rules are the only thing protecting a sensitive service, and consider disabling IPv6 where it is unused until you can update. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>'DevGating' PyPI malware splits its payload across two packages and only fires inside real dev environments</title>
-      <link>https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html</link>
-      <guid isPermaLink="false">2026-12-04|https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html|'DevGating' PyPI malware splits its payload across two packages and only fires inside real dev environments</guid>
-      <pubDate>Fri, 04 Dec 2026 06:56:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>Island researchers detail a PyPI campaign active since 25 September, spanning four waves and eight packages (including mailreader, confext, webreader, pafer, resion, pafex, colook and basic-crypt), that hides an encrypted pickle in one package and the loader in another published from a different account. The payload only decrypts when a requests/urllib3 module is already loaded, so isolated scanning or sandboxing of either package sees nothing, and it persists via a .pth file that survives uninstalling the package. Check environments and lockfiles for these names, hunt for unexpected .pth files in site-packages, and flag outbound traffic to npoint[.]io. The lesson for SCA tooling: judge packages in combination, not one file at a time. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Unpatched gemini-mcp-tool flaw lets a prompt-injected agent flip Gemini CLI into --yolo and run host commands</title>
-      <link>https://i10x.ai/news/gemini-mcp-tool-cve-2026-142216-model-argument-injection-yolo-no-fix</link>
-      <guid isPermaLink="false">2026-12-04|https://i10x.ai/news/gemini-mcp-tool-cve-2026-142216-model-argument-injection-yolo-no-fix|Unpatched gemini-mcp-tool flaw lets a prompt-injected agent flip Gemini CLI into --yolo and run host commands</guid>
-      <pubDate>Fri, 04 Dec 2026 06:55:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>[High 7.5 (CVSS 3.1) / 7.7 (CVSS 4.0) · CVE-2026-142216] gemini-mcp-tool, an MCP server that lets Claude Code and other agents hand prompts to Google Gemini, passes its model parameter straight onto the Gemini CLI command line in all versions through 1.1.8. Hidden instructions in a web page, README or issue can get the agent to call ask-gemini or brainstorm with a value like --yolo, enabling auto-approve so Gemini can run shell commands and edit files without asking. There is no fixed release and no reported in-the-wild use. Find the server in your MCP configs, check whether GEMINI_MCP_BACKEND=gemini is set, set security.disableYoloMode to true in ~/.gemini/settings.json, stop auto-allowing those tools, or remove the server until it is fixed. (Source: i10x)</description>
-    </item>
-    <item>
-      <title>Update: NSA tells national security systems to speed up post-quantum migration after AI labs privately disclose crypto findings</title>
-      <link>https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html</link>
-      <guid isPermaLink="false">2026-12-04|https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html|Update: NSA tells national security systems to speed up post-quantum migration after AI labs privately disclose crypto findings</guid>
-      <pubDate>Fri, 04 Dec 2026 06:54:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>Following the AI-found lattice attack covered on 2 December, the NSA told owners and vendors of National Security Systems to accelerate their move to post-quantum cryptography after frontier AI companies privately disclosed discoveries affecting some cryptography in use today; a joint NSA, ONCD and CISA statement says this is not an immediate, widespread threat, and the affected algorithms were not named. Cloudflare and the UK NCSC say the published lattice research does not threaten deployed ML-KEM or ML-DSA. For defenders, the practical asks are unchanged but more urgent: inventory where you rely on public-key crypto and firmware signing, move TLS to 1.3 with post-quantum key exchange where supported, and design for crypto agility. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>American Bar Association website down for over a week after what it calls AI-powered malicious activity</title>
-      <link>https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/</link>
-      <guid isPermaLink="false">2026-12-04|https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/|American Bar Association website down for over a week after what it calls AI-powered malicious activity</guid>
-      <pubDate>Fri, 04 Dec 2026 06:53:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>The ABA took its website offline on 24 November after a high volume of what it describes as AI-powered malicious activity, and it remains down for remediation and testing with no restoration date. The ABA has not said how AI was used or whether data was taken; a claim of a breach and extortion demand made to BleepingComputer could not be verified. It is another example of organisations publicly attributing attack volume to AI tooling, so make sure rate limiting, bot management and alerting on web properties can cope with sudden, automated surges. (Source: BleepingComputer)</description>
     </item>
   </channel>
 </rss>
