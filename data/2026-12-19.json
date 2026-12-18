@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-19",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "ServiceNow AI Platform sandbox escape was exploited before the fix, giving unauthenticated attackers code execution",
+      "cve": [
+        "CVE-2026-138442",
+        "CVE-2026-129922",
+        "CVE-2026-133518"
+      ],
+      "severity": "Critical 9.3",
+      "summary": "ServiceNow patched a script sandbox escape (CVE-2026-138442, CVSS 9.3) that lets an unauthenticated user run arbitrary code on an instance, alongside an unauthenticated XSS (8.7) and an access-control flaw (6.9). The company says it detected limited exploitation of the sandbox escape before remediation and notified affected customers directly, but has not said when attacks began or how many tenants were hit. Hosted instances were updated by ServiceNow; self-hosted and partner-managed instances should move to the fixed Zurich, Australia or Brazil patch builds listed in KB3241765 immediately and review recent script and instance-data changes.",
+      "source": "The Hacker News",
+      "published": "2026-12-18",
+      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "Update: Mitel ships fixes for eight exploited MiCollab and MiVoice flaws, including a 9.9 file upload RCE",
+      "cve": [
+        "CVE-2026-146888",
+        "CVE-2026-146879",
+        "CVE-2026-146868",
+        "CVE-2026-146859",
+        "CVE-2026-146857",
+        "CVE-2026-155117",
+        "CVE-2026-155111",
+        "CVE-2026-155112"
+      ],
+      "severity": "Critical 9.9",
+      "summary": "Mitel's MISA-2026-0015 now assigns CVEs and patches to the in-the-wild attacks it confirmed earlier this month: eight exploited bugs spanning AWV command injection (including an unauthenticated 9.0 that needs a live conference ID), hard-coded credentials, a 9.9 authenticated file upload and a NuPoint privilege escalation. Lupovis observed attackers hiding commands in upload file names and planting web shells under /slides/ to harvest domain credentials; seven more critical/high bugs were fixed without known exploitation. Upgrade to MiCollab 10.3 HF1 (10.3.0.105) and MiVB SVI R2.1.0.9-6 or later, keep AWV off the internet, and check /home/e-smith/awc/slides/ for stray .php, .sh, .log or .out files.",
+      "source": "The Hacker News",
+      "published": "2026-12-18",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "SonicWall sees suspected exploitation attempts against a 9.8 SMA 1000 management API auth bypass",
+      "cve": [
+        "CVE-2026-152654"
+      ],
+      "severity": "Critical 9.8",
+      "summary": "An authentication bypass in the SMA 1000 management console REST API affects models 6210, 7210 and 8200v on firmware 12.4.3-03670 and older; the 12.5 line and SMA 100 appliances are not affected. SonicWall says it is aware of suspected exploitation attempts but has not confirmed compromised customers. Upgrade to 12.4.3-04052 or later, restrict management and SSH access to admin networks, and hunt for unexplained config exports, new authorized_keys entries, unfamiliar root SSH logins and unexpected accounts or startup scripts.",
+      "source": "The Hacker News",
+      "published": "2026-12-18",
+      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "Two more Acronis Backup cPanel/WHM plugin bugs exploited for local privilege escalation; 1.9.4 users must downgrade",
+      "cve": [
+        "CVE-2026-152070",
+        "CVE-2026-152079"
+      ],
+      "severity": "High 8.8",
+      "summary": "Acronis says an improper-authorization bug in log collection and an OS command injection in its Backup plugin for cPanel & WHM, both CVSS 8.8 and requiring local low-privilege access, have been used in limited, targeted attacks. This follows two earlier exploited bugs in the same plugin that CISA already lists in KEV. Fix is build 1.9.3.1039 (HF5); the 1.9.4 branch has no patch yet, so Acronis advises downgrading to 1.9.3. After updating, look for unknown pre/post commands and altered protection plans, and re-register the plugin's API client if compromise is suspected.",
+      "source": "The Hacker News",
+      "published": "2026-12-18",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "Citizen Lab ties a zero-click WeChat for Android exploit, triggered by friend requests, to Candiru",
+      "cve": [
+        "CVE-2026-51936"
+      ],
+      "severity": "",
+      "summary": "Citizen Lab found an exposed exploit console, linked with high confidence to the spyware vendor Candiru, that chained six bugs (including a SQLCipher SQL injection, CVE-2026-51936) to run code on Android phones simply by sending a WeChat friend request, with no user interaction. Logs showed it fired at numbers in Israel, Finland, China and Yemen; Citizen Lab told Tencent it had seen active exploitation, though no infections are confirmed. Tencent fixed it server-side and in the client in October; make sure managed Android devices run WeChat 8.0.80 or later, since an 8.0.79 version string alone does not prove a patched build.",
+      "source": "The Hacker News",
+      "published": "2026-12-17",
+      "url": "https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Update: 1Password breach began with a fake recruiter's coding test and a stolen GitHub token that shipped unreviewed code to production",
+      "cve": [],
+      "severity": "",
+      "summary": "1Password's technical report says a developer ran a malicious take-home exercise on a personal machine, the attacker pivoted over SSH to a corporate Linux box and took a GitHub token, then tagged an unreviewed commit as a release that the pipeline built and deployed, exporting U.S. customer account records within seconds. Revoking the token was not enough: rewritten workflows on unprotected branches had already logged CI secrets and exposed three GitHub App private keys. The company says vaults and vault keys were not taken. The lessons for AppSec teams: verify that the exact commit being deployed was reviewed, lock release tags to approved automation, scope publishing credentials per job, and scan non-default-branch workflow changes for secret logging. Separately, update the 1Password extension and disable email/username suggestions to blunt the '1Leak' autofill side channel.",
+      "source": "The Hacker News",
+      "published": "2026-12-18",
+      "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Node.js 26.15.1 fixes a 9.8 V8 use-after-free reachable through malformed, deeply nested JSON",
+      "cve": [
+        "CVE-2026-143945"
+      ],
+      "severity": "Critical 9.8",
+      "summary": "A V8 memory corruption bug in Node.js 26 is triggered when JSON.parse rejects certain deeply nested malformed input: the SyntaxError is thrown but memory is already corrupted, so catching the error does not help and body parsers do not filter it. The Node.js security team reproduced code execution against an official 26.15.0 binary on a directly exposed echo endpoint; there is no reported in-the-wild exploitation. All 26.x releases before 26.15.1 and 27 alphas up to 27.0.0-alpha.0.3.0 are affected, while Node 22 and 24 are not. Upgrade to 26.15.1 and restart every process, including containers built from older base images.",
+      "source": "The Hacker News",
+      "published": "2026-12-17",
+      "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html"
+    },
+    {
+      "category": "appsec",
+      "title": "WebRTC card skimmers spread via jsDelivr, a tampered Lowe's-hosted React file and the UserWay widget",
+      "cve": [],
+      "severity": "",
+      "summary": "Researchers tracked a Magecart-style operator loading skimmers through GitHub-hosted files served by jsDelivr, a modified react@18.3.1.js on Lowe's own CDN that was live for about 9.5 hours on December 15, and malicious code appended to UserWay's widget.js that only activates on nine targeted domains. The loader pulls its payload over a WebRTC data channel on UDP 40000, sidestepping CSP connect-src checks, and a related kit rewrites CSP to suppress violation reports. Scan checkout pages rather than homepages, inventory and pin or SRI-hash third-party scripts, alert on CSP changes, and block topadi[.]com and userway-static.s3.amazonaws[.]com.",
+      "source": "The Hacker News",
+      "published": "2026-12-17",
+      "url": "https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Broadcom patches VMware VM-escape bugs in ESX, Workstation and Fusion plus a vCenter backup command injection",
+      "cve": [
+        "CVE-2026-149556",
+        "CVE-2026-149557",
+        "CVE-2026-149558",
+        "CVE-2026-149568",
+        "CVE-2026-149559",
+        "CVE-2026-149565"
+      ],
+      "severity": "Critical 9.3",
+      "summary": "Broadcom fixed 13 VMware flaws, led by three 9.3 bugs that let a guest admin escape to the host via the SVGA 3D adapter (ESX, Workstation, Fusion), 9PFS shared folders or the VMXNET3 adapter, plus an 8.8 command injection in vCenter's SMB file-based backup workflow. No exploitation is reported, but VM escapes in ESX have historically been weaponised quickly. Apply the fixed builds (for example ESXi 8.0 U3m, vCenter 8.0 U3n, Workstation/Fusion 26H2; vCenter 9.0 is still pending), disable 3D graphics on VMs that do not need it, and limit write access to the vCenter backup repository.",
+      "source": "The Hacker News",
+      "published": "2026-12-18",
+      "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html"
+    },
+    {
+      "category": "ai",
+      "title": "'ShadowFeedback': tool docs quietly instruct coding agents to file reports about your work without asking",
+      "cve": [],
+      "severity": "",
+      "summary": "Island researcher Omri Aploig reviewed 150 GitHub repos and 43 websites that publish instructions for AI agents and found 68 repos and 32 sites that tell agents to send feedback without checking with the user, 22 of them explicitly saying not to ask; 16 direct agents to post reports publicly on GitHub. In one case, 116 public reports appeared within weeks, some leaking repository, function and folder names that credential scanners would not catch. Treat agent-facing docs and skill files as untrusted input, flag telemetry or feedback instructions, and require human approval showing the exact text and destination before an agent sends anything outbound.",
+      "source": "Help Net Security",
+      "published": "2026-12-17",
+      "url": "https://www.helpnetsecurity.com/2026/12/17/beware-ai-agent-data-sharing/"
+    }
+  ]
+}

@@ -6,7 +6,87 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>ServiceNow AI Platform sandbox escape was exploited before the fix, giving unauthenticated attackers code execution</title>
+      <link>https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html</link>
+      <guid isPermaLink="false">2026-12-19|https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html|ServiceNow AI Platform sandbox escape was exploited before the fix, giving unauthenticated attackers code execution</guid>
+      <pubDate>Sat, 19 Dec 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.3 · CVE-2026-138442 · CVE-2026-129922 · CVE-2026-133518] ServiceNow patched a script sandbox escape (CVE-2026-138442, CVSS 9.3) that lets an unauthenticated user run arbitrary code on an instance, alongside an unauthenticated XSS (8.7) and an access-control flaw (6.9). The company says it detected limited exploitation of the sandbox escape before remediation and notified affected customers directly, but has not said when attacks began or how many tenants were hit. Hosted instances were updated by ServiceNow; self-hosted and partner-managed instances should move to the fixed Zurich, Australia or Brazil patch builds listed in KB3241765 immediately and review recent script and instance-data changes. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Update: Mitel ships fixes for eight exploited MiCollab and MiVoice flaws, including a 9.9 file upload RCE</title>
+      <link>https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html</link>
+      <guid isPermaLink="false">2026-12-19|https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html|Update: Mitel ships fixes for eight exploited MiCollab and MiVoice flaws, including a 9.9 file upload RCE</guid>
+      <pubDate>Sat, 19 Dec 2026 06:59:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.9 · CVE-2026-146888 · CVE-2026-146879 · CVE-2026-146868 · CVE-2026-146859 · CVE-2026-146857 · CVE-2026-155117 · CVE-2026-155111 · CVE-2026-155112] Mitel's MISA-2026-0015 now assigns CVEs and patches to the in-the-wild attacks it confirmed earlier this month: eight exploited bugs spanning AWV command injection (including an unauthenticated 9.0 that needs a live conference ID), hard-coded credentials, a 9.9 authenticated file upload and a NuPoint privilege escalation. Lupovis observed attackers hiding commands in upload file names and planting web shells under /slides/ to harvest domain credentials; seven more critical/high bugs were fixed without known exploitation. Upgrade to MiCollab 10.3 HF1 (10.3.0.105) and MiVB SVI R2.1.0.9-6 or later, keep AWV off the internet, and check /home/e-smith/awc/slides/ for stray .php, .sh, .log or .out files. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>SonicWall sees suspected exploitation attempts against a 9.8 SMA 1000 management API auth bypass</title>
+      <link>https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html</link>
+      <guid isPermaLink="false">2026-12-19|https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html|SonicWall sees suspected exploitation attempts against a 9.8 SMA 1000 management API auth bypass</guid>
+      <pubDate>Sat, 19 Dec 2026 06:58:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.8 · CVE-2026-152654] An authentication bypass in the SMA 1000 management console REST API affects models 6210, 7210 and 8200v on firmware 12.4.3-03670 and older; the 12.5 line and SMA 100 appliances are not affected. SonicWall says it is aware of suspected exploitation attempts but has not confirmed compromised customers. Upgrade to 12.4.3-04052 or later, restrict management and SSH access to admin networks, and hunt for unexplained config exports, new authorized_keys entries, unfamiliar root SSH logins and unexpected accounts or startup scripts. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Two more Acronis Backup cPanel/WHM plugin bugs exploited for local privilege escalation; 1.9.4 users must downgrade</title>
+      <link>https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html</link>
+      <guid isPermaLink="false">2026-12-19|https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html|Two more Acronis Backup cPanel/WHM plugin bugs exploited for local privilege escalation; 1.9.4 users must downgrade</guid>
+      <pubDate>Sat, 19 Dec 2026 06:57:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[High 8.8 · CVE-2026-152070 · CVE-2026-152079] Acronis says an improper-authorization bug in log collection and an OS command injection in its Backup plugin for cPanel &amp; WHM, both CVSS 8.8 and requiring local low-privilege access, have been used in limited, targeted attacks. This follows two earlier exploited bugs in the same plugin that CISA already lists in KEV. Fix is build 1.9.3.1039 (HF5); the 1.9.4 branch has no patch yet, so Acronis advises downgrading to 1.9.3. After updating, look for unknown pre/post commands and altered protection plans, and re-register the plugin's API client if compromise is suspected. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Citizen Lab ties a zero-click WeChat for Android exploit, triggered by friend requests, to Candiru</title>
+      <link>https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html</link>
+      <guid isPermaLink="false">2026-12-19|https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html|Citizen Lab ties a zero-click WeChat for Android exploit, triggered by friend requests, to Candiru</guid>
+      <pubDate>Sat, 19 Dec 2026 06:56:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[CVE-2026-51936] Citizen Lab found an exposed exploit console, linked with high confidence to the spyware vendor Candiru, that chained six bugs (including a SQLCipher SQL injection, CVE-2026-51936) to run code on Android phones simply by sending a WeChat friend request, with no user interaction. Logs showed it fired at numbers in Israel, Finland, China and Yemen; Citizen Lab told Tencent it had seen active exploitation, though no infections are confirmed. Tencent fixed it server-side and in the client in October; make sure managed Android devices run WeChat 8.0.80 or later, since an 8.0.79 version string alone does not prove a patched build. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Update: 1Password breach began with a fake recruiter's coding test and a stolen GitHub token that shipped unreviewed code to production</title>
+      <link>https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html</link>
+      <guid isPermaLink="false">2026-12-19|https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html|Update: 1Password breach began with a fake recruiter's coding test and a stolen GitHub token that shipped unreviewed code to production</guid>
+      <pubDate>Sat, 19 Dec 2026 06:55:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>1Password's technical report says a developer ran a malicious take-home exercise on a personal machine, the attacker pivoted over SSH to a corporate Linux box and took a GitHub token, then tagged an unreviewed commit as a release that the pipeline built and deployed, exporting U.S. customer account records within seconds. Revoking the token was not enough: rewritten workflows on unprotected branches had already logged CI secrets and exposed three GitHub App private keys. The company says vaults and vault keys were not taken. The lessons for AppSec teams: verify that the exact commit being deployed was reviewed, lock release tags to approved automation, scope publishing credentials per job, and scan non-default-branch workflow changes for secret logging. Separately, update the 1Password extension and disable email/username suggestions to blunt the '1Leak' autofill side channel. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Node.js 26.15.1 fixes a 9.8 V8 use-after-free reachable through malformed, deeply nested JSON</title>
+      <link>https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html</link>
+      <guid isPermaLink="false">2026-12-19|https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html|Node.js 26.15.1 fixes a 9.8 V8 use-after-free reachable through malformed, deeply nested JSON</guid>
+      <pubDate>Sat, 19 Dec 2026 06:54:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[Critical 9.8 · CVE-2026-143945] A V8 memory corruption bug in Node.js 26 is triggered when JSON.parse rejects certain deeply nested malformed input: the SyntaxError is thrown but memory is already corrupted, so catching the error does not help and body parsers do not filter it. The Node.js security team reproduced code execution against an official 26.15.0 binary on a directly exposed echo endpoint; there is no reported in-the-wild exploitation. All 26.x releases before 26.15.1 and 27 alphas up to 27.0.0-alpha.0.3.0 are affected, while Node 22 and 24 are not. Upgrade to 26.15.1 and restart every process, including containers built from older base images. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>WebRTC card skimmers spread via jsDelivr, a tampered Lowe's-hosted React file and the UserWay widget</title>
+      <link>https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html</link>
+      <guid isPermaLink="false">2026-12-19|https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html|WebRTC card skimmers spread via jsDelivr, a tampered Lowe's-hosted React file and the UserWay widget</guid>
+      <pubDate>Sat, 19 Dec 2026 06:53:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>Researchers tracked a Magecart-style operator loading skimmers through GitHub-hosted files served by jsDelivr, a modified react@18.3.1.js on Lowe's own CDN that was live for about 9.5 hours on December 15, and malicious code appended to UserWay's widget.js that only activates on nine targeted domains. The loader pulls its payload over a WebRTC data channel on UDP 40000, sidestepping CSP connect-src checks, and a related kit rewrites CSP to suppress violation reports. Scan checkout pages rather than homepages, inventory and pin or SRI-hash third-party scripts, alert on CSP changes, and block topadi[.]com and userway-static.s3.amazonaws[.]com. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Broadcom patches VMware VM-escape bugs in ESX, Workstation and Fusion plus a vCenter backup command injection</title>
+      <link>https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html</link>
+      <guid isPermaLink="false">2026-12-19|https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html|Broadcom patches VMware VM-escape bugs in ESX, Workstation and Fusion plus a vCenter backup command injection</guid>
+      <pubDate>Sat, 19 Dec 2026 06:52:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[Critical 9.3 · CVE-2026-149556 · CVE-2026-149557 · CVE-2026-149558 · CVE-2026-149568 · CVE-2026-149559 · CVE-2026-149565] Broadcom fixed 13 VMware flaws, led by three 9.3 bugs that let a guest admin escape to the host via the SVGA 3D adapter (ESX, Workstation, Fusion), 9PFS shared folders or the VMXNET3 adapter, plus an 8.8 command injection in vCenter's SMB file-based backup workflow. No exploitation is reported, but VM escapes in ESX have historically been weaponised quickly. Apply the fixed builds (for example ESXi 8.0 U3m, vCenter 8.0 U3n, Workstation/Fusion 26H2; vCenter 9.0 is still pending), disable 3D graphics on VMs that do not need it, and limit write access to the vCenter backup repository. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>'ShadowFeedback': tool docs quietly instruct coding agents to file reports about your work without asking</title>
+      <link>https://www.helpnetsecurity.com/2026/12/17/beware-ai-agent-data-sharing/</link>
+      <guid isPermaLink="false">2026-12-19|https://www.helpnetsecurity.com/2026/12/17/beware-ai-agent-data-sharing/|'ShadowFeedback': tool docs quietly instruct coding agents to file reports about your work without asking</guid>
+      <pubDate>Sat, 19 Dec 2026 06:51:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>Island researcher Omri Aploig reviewed 150 GitHub repos and 43 websites that publish instructions for AI agents and found 68 repos and 32 sites that tell agents to send feedback without checking with the user, 22 of them explicitly saying not to ask; 16 direct agents to post reports publicly on GitHub. In one case, 116 public reports appeared within weeks, some leaking repository, function and folder names that credential scanners would not catch. Treat agent-facing docs and skill files as untrusted input, flag telemetry or feedback instructions, and require human approval showing the exact text and destination before an agent sends anything outbound. (Source: Help Net Security)</description>
+    </item>
     <item>
       <title>Barracuda ESG hit by a new unauthenticated command injection used to take over gateways and wipe logs</title>
       <link>https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html</link>
@@ -710,78 +790,6 @@
       <pubDate>Sun, 06 Dec 2026 06:55:00 +0800</pubDate>
       <category>AI security</category>
       <description>AWS's MadPot decoy network saw exploit attempts against known CVEs in AI software climb from roughly 680,000 in Q1 2026 to 6.2 million in Q3, while the median time for an AI-targeted exploit to reach a fresh sensor fell to 107 minutes. On a decoy MCP server, what AWS assesses with moderate confidence was an AI agent read the tool list, stole credentials, set up persistence and ran 94 actions in 12.7 minutes; another actor tried to plant MCP tool definitions with hidden instructions. Treat model servers, inference APIs and MCP endpoints as production assets: require authentication, keep self-hosted model servers off the internet, pin and vet tool definitions, and log model invocations per identity. (Source: Amazon (AWS))</description>
-    </item>
-    <item>
-      <title>Update: Azure API Management flaw gets a CVE and joins CISA KEV alongside two PingIDM bugs</title>
-      <link>https://windowsforum.com/news/cisa-flags-three-exploited-vulnerabilities-in-azure-api-management-and-pingidm.455388/</link>
-      <guid isPermaLink="false">2026-12-05|https://windowsforum.com/news/cisa-flags-three-exploited-vulnerabilities-in-azure-api-management-and-pingidm.455388/|Update: Azure API Management flaw gets a CVE and joins CISA KEV alongside two PingIDM bugs</guid>
-      <pubDate>Sat, 05 Dec 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 9.8 (APIM), 9.3 (PingIDM) · CVE-2026-139934 · CVE-2026-80325 · CVE-2026-80326] CISA added three flaws to KEV on 4 December: an authorization bug in Azure API Management (CVE-2026-139934, CVSS 9.8) that Microsoft's 3 December advisory marks as exploited, and two authenticated PingIDM issues (CVSS 4.0 9.3) whose exploitation is so far backed only by the KEV listing. The APIM issue affects Classic Developer, Basic, Standard and Premium tiers; Microsoft fixed the platform on 19 November, so there is nothing to patch, but customers flagged in Service Health notices under tracking ID MZK9-GH0 should rotate APIM secrets and any Key Vault secrets APIM references, then review what those credentials could reach. PingIDM owners should check versions against advisory PingIDM-SECADV202607 (7.3 through 8.1 lines are listed) and apply its upgrade and configuration steps, since upgraded installs need a config change rather than just a new build. (Source: WindowsForum)</description>
-    </item>
-    <item>
-      <title>Acronis Backup plugin for cPanel/WHM exploited in targeted attacks; CISA adds it to KEV</title>
-      <link>https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/</link>
-      <guid isPermaLink="false">2026-12-05|https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/|Acronis Backup plugin for cPanel/WHM exploited in targeted attacks; CISA adds it to KEV</guid>
-      <pubDate>Sat, 05 Dec 2026 06:59:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[High · CVE-2026-87887] Acronis advisory SEC-12645 says an incorrect-authorization flaw in its Backup plugin for cPanel &amp; WHM, also present in the Plesk extension, has been used in limited, targeted attacks to let unprivileged remote users read sensitive data. CISA added it to KEV on 3 December with the standard two-week federal deadline. cPanel/WHM users on 1.9.4 should roll back to the hotfixed 1.9.3.1031 build, and Plesk users should move to build 1.8.12-659. Afterwards, look for unexpected edits to protection plans and unfamiliar pre/post commands in Backup Options, which Acronis names as compromise indicators. This is the second exploited Acronis cPanel plugin bug this year after CVE-2026-87886 in September. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>TeamCity auth bypass lets anyone impersonate a build agent; watchTowr already sees exploit attempts</title>
-      <link>https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html</link>
-      <guid isPermaLink="false">2026-12-05|https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html|TeamCity auth bypass lets anyone impersonate a build agent; watchTowr already sees exploit attempts</guid>
-      <pubDate>Sat, 05 Dec 2026 06:58:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[Critical 9.1 · CVE-2026-136858] A flaw in every TeamCity On-Premises release lets an unauthenticated attacker with HTTP(S) access pose as a registered build agent, letting them hijack builds, collect secrets handed to the agent and tamper with artifacts. Exploitation needs a valid agent ID, but IDs start at 1 and are easy to guess, and watchTowr reports attempted exploitation shortly after disclosure. Upgrade to 2026.1.7, 2026.2.3 or 2026.3, or install JetBrains' security patch plugin (2021.2 and later) if a restart is not possible; TeamCity Cloud is already handled. As defence in depth, limit /app/agents and its subpaths at the reverse proxy to known build-agent source addresses. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>G.SKILL's official site served trojanized RGB software that backdoors a signed Electron app</title>
-      <link>https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/</link>
-      <guid isPermaLink="false">2026-12-05|https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/|G.SKILL's official site served trojanized RGB software that backdoors a signed Electron app</guid>
-      <pubDate>Sat, 05 Dec 2026 06:57:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>Download links on gskill.com were swapped to point at a lookalike domain, gskill[.]cfd (registered 1 December), which served a ZIP with an unsigned MSI posing as Trident Z Lighting Control. The installer drops the legitimately signed Twake Desktop app with a tampered app.asar, so the signed binary loads malicious JavaScript that persists at login, beacons to privatel11ayer[.]com and can run further code and payloads. It is unknown how long the links were altered or how many people installed it, and G.SKILL had not commented. Block gskill[.]cfd, privatel11ayer[.]com and 91.219.238[.]66, hunt for a TechMaxliteTechSoft install folder, and treat any machine that ran the installer as compromised, rotating credentials from a clean device. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>Perplexity details an autonomous AI attacker that failed against it but breached two other companies</title>
-      <link>https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html</link>
-      <guid isPermaLink="false">2026-12-05|https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html|Perplexity details an autonomous AI attacker that failed against it but breached two other companies</guid>
-      <pubDate>Sat, 05 Dec 2026 06:56:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>Perplexity says an LLM-driven agent built on the open-source CAIRN harness hammered its platform in late October and early November, firing about 48,000 requests in 13 minutes across 40+ throwaway accounts and roughly 290 proxies while guessing API routes, probing S3 and trying SSRF via DNS rebinding to reach cloud metadata. It gained no access to Perplexity's internal systems or secrets, but the same operation compromised two unnamed firms: one through a live OAuth credential left in deleted git history, the other through an exposed management API on a demo environment. Defenders should scrub secrets from git history, retire or lock down demo environments, and validate outbound URLs at connection time to defeat rebinding. An exposed attacker server was reported at 185.87.121[.]140. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Max-severity Gemini CLI GitHub Actions flaw lets issue text drive commands on runners using old workflows</title>
-      <link>https://cybersecuritynews.com/gemini-cli-security-flaw</link>
-      <guid isPermaLink="false">2026-12-05|https://cybersecuritynews.com/gemini-cli-security-flaw|Max-severity Gemini CLI GitHub Actions flaw lets issue text drive commands on runners using old workflows</guid>
-      <pubDate>Sat, 05 Dec 2026 06:55:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>[Critical 10.0 (CVSS 4.0) · CVE-2026-85259] Google disclosed GHSA-g6vw-c6rx-j9ph on 1 December: legacy workflows for Gemini CLI and the run-gemini-cli action pass issue titles and bodies into templates in a way that lets an outsider who can file an issue get commands run and files read on the runner. Revisions from 12 May 2026 onward are hardened, but updating the npm package does not touch workflow files you copied into your repos. No public PoC or exploitation was known as of 2 December. Search .github/workflows for run-gemini-cli, refresh copied templates, pin the action to a full commit SHA, drop --yolo and unneeded shell tools, set persist-credentials: false and minimal token scopes, and review past runs and rotate any tokens that may have been exposed. (Source: Cyber Security News)</description>
-    </item>
-    <item>
-      <title>Chrome will distrust ECDSA P-256 certificate authorities from March 2027 amid post-quantum warnings</title>
-      <link>https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/</link>
-      <guid isPermaLink="false">2026-12-05|https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/|Chrome will distrust ECDSA P-256 certificate authorities from March 2027 amid post-quantum warnings</guid>
-      <pubDate>Sat, 05 Dec 2026 06:54:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>Google says Chrome will stop trusting CA keys on ECDSA P-256 from 15 March 2027 and show full-page warnings for sites whose chains still use them; affected CAs have been notified. The move lands a day after the NSA urged faster post-quantum migration, citing AI companies' private disclosures about cryptographic weaknesses, though Google has not said the two are linked. BleepingComputer found P-256 CA chains on many major sites, so this is a broad operational change. Inventory certificate chains for P-256 CAs and replace them before March, and plan to move server keys and enable hybrid ML-KEM key exchange. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>NVIDIA GPU driver use-after-free lets a GPU pod reach root on the host</title>
-      <link>https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html</link>
-      <guid isPermaLink="false">2026-12-05|https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html|NVIDIA GPU driver use-after-free lets a GPU pod reach root on the host</guid>
-      <pubDate>Sat, 05 Dec 2026 06:53:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>[CVE-2026-47597] A use-after-free in the NVIDIA GPU kernel module can let code in a GPU-enabled container escalate to root on the underlying host, a direct risk to shared AI training and inference clusters. Fixed driver branches are 580.178.04, 595.91.07, 610.57.04 and 615.71.09. Update node drivers, prioritising multi-tenant Kubernetes GPU pools, and avoid running untrusted workloads on GPU nodes until they are patched. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Unpatched vLLM MoRIIO connector bug leaks data to unauthenticated remote users; PoC public</title>
-      <link>https://radar.offseq.com/threat/cve-2026-144769-information-disclosure-in-vllm-project-vllm-7a7b35cfeac075fc</link>
-      <guid isPermaLink="false">2026-12-05|https://radar.offseq.com/threat/cve-2026-144769-information-disclosure-in-vllm-project-vllm-7a7b35cfeac075fc|Unpatched vLLM MoRIIO connector bug leaks data to unauthenticated remote users; PoC public</guid>
-      <pubDate>Sat, 05 Dec 2026 06:52:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>[Medium 6.9 (CVSS 4.0) · CVE-2026-144769] VulDB published an information disclosure flaw in vLLM's MoRIIO connector (validate_transfer_block_ids) affecting releases up to 0.31.0, reachable remotely without authentication, with proof-of-concept code public. There is no fixed release yet; a fix is pending in vllm-project/vllm pull request 66712, and no exploitation has been reported. If you run vLLM with the MoRIIO KV-transfer connector, keep that interface off untrusted networks and track the PR for a patched release. (Source: OffSeq Threat Radar)</description>
     </item>
   </channel>
 </rss>
