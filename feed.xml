@@ -6,7 +6,47 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>PingAM reserved-username flaw joins KEV with a federal patch deadline of today</title>
+      <link>https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html</link>
+      <guid isPermaLink="false">2026-12-20|https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html|PingAM reserved-username flaw joins KEV with a federal patch deadline of today</guid>
+      <pubDate>Sun, 20 Dec 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.5 · CVE-2026-133146] CISA has listed a Ping Identity PingAM input-validation gap as exploited: in default, unhardened self-hosted setups that expose self-service registration in the top-level realm, a user can sign up with a name that matches a reserved identity and gain temporary elevated access. Some PingIDM and ForgeOps deployments are also in scope, and US federal agencies were told to fix it by December 20. Follow Ping's advisory for your version, turn off or restrict top-level self-service registration if you don't need it, and review recently created accounts for names that collide with reserved or admin identities. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Project Zero reaches the 9.8 Linux TCP use-after-free without MPTCP, so disabling MPTCP is not a fix</title>
+      <link>https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html</link>
+      <guid isPermaLink="false">2026-12-20|https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html|Project Zero reaches the 9.8 Linux TCP use-after-free without MPTCP, so disabling MPTCP is not a fix</guid>
+      <pubDate>Sun, 20 Dec 2026 06:59:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.8 · CVE-2026-98432] Jann Horn showed that the IPv4 TCP connection-setup race behind CVE-2026-98432, in kernels since 4.4, can be triggered through plain inbound TCP rather than only through a Multipath TCP listener. His demo used a modified kernel with a widened race window, and no attacks have been reported. Fixed stable kernels include 5.10.272, 5.15.223, 6.1.190, 6.6.159, 6.12.113, 6.18.56 and 7.2.10, plus Ubuntu, Debian and Red Hat builds. Re-check any host you marked safe because MPTCP was off, install the fixed kernel and actually reboot into it. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Fake 'fixes' posted on Codex and Claude Code GitHub issues trick users into running a PowerShell loader</title>
+      <link>https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware</link>
+      <guid isPermaLink="false">2026-12-20|https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware|Fake 'fixes' posted on Codex and Claude Code GitHub issues trick users into running a PowerShell loader</guid>
+      <pubDate>Sun, 20 Dec 2026 06:58:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>Attackers are replying to real bug reports on repos such as openai/codex and anthropics/claude-code with plausible, issue-specific root causes and a one-line PowerShell 'fix' that pieces together the domain syslog[.]sbs and runs a loader in memory, which then pulls a disguised executable. A researcher counted 50 such comments from 36 accounts across 45 repositories, including non-AI projects like Bambu Studio and v2rayN; the final payload is still unknown. Never paste commands from issue comments, report these replies, and treat any machine that ran one as compromised: rebuild it and rotate its tokens from a clean device. (Source: BleepingComputer)</description>
+    </item>
+    <item>
+      <title>LiteLLM proxy fixes five advisories, led by a 9.9 bug that lets any virtual key steal provider API keys</title>
+      <link>https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html</link>
+      <guid isPermaLink="false">2026-12-20|https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html|LiteLLM proxy fixes five advisories, led by a 9.9 bug that lets any virtual key steal provider API keys</guid>
+      <pubDate>Sun, 20 Dec 2026 06:57:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[Critical 9.9] Five GitHub advisories (no CVEs) cover the LiteLLM gateway: a Content-Type parsing mismatch that lets any virtual key bypass body checks and pull provider keys and environment secrets (GHSA-6g5v-v6mm-qqfv), a spend-log query injection that can mint a proxy_admin and run commands via a custom_code guardrail, cost-record forgery, and SSRF through MCP OAuth discovery. Fixed releases are 1.108.33, 1.112.9, 1.113.7 and 1.114.1; 1.114.0 is still affected. A researcher PoC exists but no in-the-wild use is reported. Upgrade, look for unexpected proxy_admin users, and rotate the master key and provider keys if the proxy was reachable by untrusted key holders. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Apache Traffic Server patches 39 bugs, including two 10.0 request-smuggling and ACL-bypass flaws</title>
+      <link>https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html</link>
+      <guid isPermaLink="false">2026-12-20|https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html|Apache Traffic Server patches 39 bugs, including two 10.0 request-smuggling and ACL-bypass flaws</guid>
+      <pubDate>Sun, 20 Dec 2026 06:56:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[Critical 10.0 · CVE-2026-150577 · CVE-2026-150543 · CVE-2026-150536 · CVE-2026-150582] Apache Traffic Server 9.2.17 and 10.2.2 fix 39 issues, including request smuggling through duplicated chunked Transfer-Encoding headers (CVE-2026-150577, a regression from an April change), smuggling via header-name hash collisions (CVE-2026-150536, 9.3), and IP remap ACLs that fail open in 10.2.x under certain plugin settings (CVE-2026-150543). No exploitation or public exploit has been reported. Upgrade caching and edge proxies now; until then, have a front-end proxy or WAF reject requests with more than one Transfer-Encoding header. (Source: The Hacker News)</description>
+    </item>
     <item>
       <title>ServiceNow AI Platform sandbox escape was exploited before the fix, giving unauthenticated attackers code execution</title>
       <link>https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html</link>
@@ -742,54 +782,6 @@
       <pubDate>Mon, 07 Dec 2026 06:54:00 +0800</pubDate>
       <category>AppSec</category>
       <description>[CVE-2026-42980] Follow-up research on the GitDoor and GraphDoor backdoors shows a Chinese-speaking operator tasking victims in 23 countries through commits to 104 GitHub repositories since November 2024, and the activity continued after public disclosure; one upload was a Windows kernel exploit for the June-patched CVE-2026-42980, though successful use is unconfirmed. Because the traffic goes to GitHub, it blends in with normal developer activity. Watch for unusual GitHub API or raw-content access from servers that have no reason to talk to GitHub, especially mail and government systems, and make sure the June Windows patches are applied. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Eight OpenEMR flaws exploited within a day of disclosure for credential theft, web shells and an SSH backdoor</title>
-      <link>https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/</link>
-      <guid isPermaLink="false">2026-12-06|https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/|Eight OpenEMR flaws exploited within a day of disclosure for credential theft, web shells and an SSH backdoor</guid>
-      <pubDate>Sun, 06 Dec 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Exploited · CVE-2026-124469 · CVE-2026-32238] VulnCheck's honeypots logged 1,053 attacks on OpenEMR between November 9 and 27 from 14 IPs in seven countries, starting one day after a large batch of new CVEs was published; eight vulnerabilities were targeted, and attackers grabbed database credentials and dropped PHP shells within minutes. One operator chained CVE-2026-124469 and CVE-2026-32238 to install a multi-architecture implant that adds an SSH backdoor. The flaws were not in CISA KEV at the time of reporting. Upgrade to OpenEMR 8.5.0, keep instances off the open internet if you cannot patch yet, and hunt exposed servers for web shells and unknown SSH keys. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>Veeam Service Provider Console flaws patched in August are now reported exploited</title>
-      <link>https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/</link>
-      <guid isPermaLink="false">2026-12-06|https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/|Veeam Service Provider Console flaws patched in August are now reported exploited</guid>
-      <pubDate>Sun, 06 Dec 2026 06:59:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Exploited · CVE-2026-58072 · CVE-2026-58073] Canada's Cyber Centre updated its Veeam advisory on December 2 to warn of open-source reports that two Veeam Service Provider Console flaws are being actively exploited, and the EU vulnerability database added both to its known-exploited list on November 23. Veeam fixed them in August in VSPC 9.3.0.35057. MSPs and anyone running VSPC should confirm they are on that build or later and review console servers for signs of compromise, since backup consoles are a favourite ransomware pivot. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>OpenMage LTS (Magento 1 fork) media-update flaw abused to plant a web shell on a live store</title>
-      <link>https://gbhackers.com/openmage-magento-zero-day-vulnerability/</link>
-      <guid isPermaLink="false">2026-12-06|https://gbhackers.com/openmage-magento-zero-day-vulnerability/|OpenMage LTS (Magento 1 fork) media-update flaw abused to plant a web shell on a live store</guid>
-      <pubDate>Sun, 06 Dec 2026 06:58:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[CVSS 6.6 (7.2 in some setups)] OpenMage's product-media API trusted stored gallery filenames and only checked declared file types, so a privileged API user could write files outside the media directory and reach code execution if the server runs them. Maintainers confirmed one store on 20.19.1 was backdoored, with SQL injection used to tamper with gallery data first; no CVE has been assigned (advisory GHSA-qjwx-wccq-qmj5). Update to 20.18.6, 20.19.4 or 21.0.0-beta7, strip media-update rights from API roles that don't need them, make sure PHP cannot execute in the media directory (Nginx needs its own rule), and look for stray PHP files before assuming you are clean. (Source: GBHackers)</description>
-    </item>
-    <item>
-      <title>Device-code phishing registered 468 rogue Windows devices across 305 Entra ID tenants in November</title>
-      <link>https://bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants</link>
-      <guid isPermaLink="false">2026-12-06|https://bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants|Device-code phishing registered 468 rogue Windows devices across 305 Entra ID tenants in November</guid>
-      <pubDate>Sun, 06 Dec 2026 06:57:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>Huntress tracked an ongoing campaign that tricks users into typing an attacker's device code on Microsoft's genuine sign-in page, then uses the tokens to join a fake Windows device to Entra ID and mint a Primary Refresh Token, keeping access even after a password reset. Rogue devices typically follow an 'MH-' plus 16 hex character naming pattern and report Windows build 10.0.19041.928, consistent with the public ROADtools kit; the apparent goal is data from OneDrive, SharePoint and Exchange. Delete the rogue device before revoking sessions and resetting credentials, block device-code flow with Conditional Access where it isn't needed, and restrict who can register devices. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>Unpatched Bito AI code-review extension lets any website read files and run commands on a developer's machine</title>
-      <link>https://www.akamai.com/blog/security-research/akamai-bito-flaw-950k-installs-command-execution</link>
-      <guid isPermaLink="false">2026-12-06|https://www.akamai.com/blog/security-research/akamai-bito-flaw-950k-installs-command-execution|Unpatched Bito AI code-review extension lets any website read files and run commands on a developer's machine</guid>
-      <pubDate>Sun, 06 Dec 2026 06:56:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>[Critical (no fix)] Akamai found that Bito's 'AI Code Reviews' extension for VS Code and Cursor (versions 1.6.8 and 1.7.0, 950,000+ installs) runs an unauthenticated local HTTP server with a permissive CORS policy, exposing path-traversal file read/write and command injection to web pages that find its port. That puts source code, SSH keys, API keys and the Bito session token at risk, and the stolen token survived sign-out in testing. Bito has not responded or shipped a fix after 177 days, so uninstall the extension, ask Bito to revoke tokens, rotate secrets in workspaces it touched, and check Git hooks and shell start-up files for tampering. (Source: Akamai)</description>
-    </item>
-    <item>
-      <title>AWS honeypots: exploit attempts on AI software up about 800% this year, with new sensors hit in 107 minutes</title>
-      <link>https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence</link>
-      <guid isPermaLink="false">2026-12-06|https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence|AWS honeypots: exploit attempts on AI software up about 800% this year, with new sensors hit in 107 minutes</guid>
-      <pubDate>Sun, 06 Dec 2026 06:55:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>AWS's MadPot decoy network saw exploit attempts against known CVEs in AI software climb from roughly 680,000 in Q1 2026 to 6.2 million in Q3, while the median time for an AI-targeted exploit to reach a fresh sensor fell to 107 minutes. On a decoy MCP server, what AWS assesses with moderate confidence was an AI agent read the tool list, stole credentials, set up persistence and ran 94 actions in 12.7 minutes; another actor tried to plant MCP tool definitions with hidden instructions. Treat model servers, inference APIs and MCP endpoints as production assets: require authentication, keep self-hosted model servers off the internet, pin and vet tool definitions, and log model invocations per identity. (Source: Amazon (AWS))</description>
     </item>
   </channel>
 </rss>

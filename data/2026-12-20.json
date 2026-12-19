@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-20",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "PingAM reserved-username flaw joins KEV with a federal patch deadline of today",
+      "cve": ["CVE-2026-133146"],
+      "severity": "Critical 9.5",
+      "summary": "CISA has listed a Ping Identity PingAM input-validation gap as exploited: in default, unhardened self-hosted setups that expose self-service registration in the top-level realm, a user can sign up with a name that matches a reserved identity and gain temporary elevated access. Some PingIDM and ForgeOps deployments are also in scope, and US federal agencies were told to fix it by December 20. Follow Ping's advisory for your version, turn off or restrict top-level self-service registration if you don't need it, and review recently created accounts for names that collide with reserved or admin identities.",
+      "source": "The Hacker News",
+      "published": "2026-12-18",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "Project Zero reaches the 9.8 Linux TCP use-after-free without MPTCP, so disabling MPTCP is not a fix",
+      "cve": ["CVE-2026-98432"],
+      "severity": "Critical 9.8",
+      "summary": "Jann Horn showed that the IPv4 TCP connection-setup race behind CVE-2026-98432, in kernels since 4.4, can be triggered through plain inbound TCP rather than only through a Multipath TCP listener. His demo used a modified kernel with a widened race window, and no attacks have been reported. Fixed stable kernels include 5.10.272, 5.15.223, 6.1.190, 6.6.159, 6.12.113, 6.18.56 and 7.2.10, plus Ubuntu, Debian and Red Hat builds. Re-check any host you marked safe because MPTCP was off, install the fixed kernel and actually reboot into it.",
+      "source": "The Hacker News",
+      "published": "2026-12-19",
+      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"
+    },
+    {
+      "category": "ai",
+      "title": "Fake 'fixes' posted on Codex and Claude Code GitHub issues trick users into running a PowerShell loader",
+      "cve": [],
+      "severity": "",
+      "summary": "Attackers are replying to real bug reports on repos such as openai/codex and anthropics/claude-code with plausible, issue-specific root causes and a one-line PowerShell 'fix' that pieces together the domain syslog[.]sbs and runs a loader in memory, which then pulls a disguised executable. A researcher counted 50 such comments from 36 accounts across 45 repositories, including non-AI projects like Bambu Studio and v2rayN; the final payload is still unknown. Never paste commands from issue comments, report these replies, and treat any machine that ran one as compromised: rebuild it and rotate its tokens from a clean device.",
+      "source": "BleepingComputer",
+      "published": "2026-12-19",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware"
+    },
+    {
+      "category": "ai",
+      "title": "LiteLLM proxy fixes five advisories, led by a 9.9 bug that lets any virtual key steal provider API keys",
+      "cve": [],
+      "severity": "Critical 9.9",
+      "summary": "Five GitHub advisories (no CVEs) cover the LiteLLM gateway: a Content-Type parsing mismatch that lets any virtual key bypass body checks and pull provider keys and environment secrets (GHSA-6g5v-v6mm-qqfv), a spend-log query injection that can mint a proxy_admin and run commands via a custom_code guardrail, cost-record forgery, and SSRF through MCP OAuth discovery. Fixed releases are 1.108.33, 1.112.9, 1.113.7 and 1.114.1; 1.114.0 is still affected. A researcher PoC exists but no in-the-wild use is reported. Upgrade, look for unexpected proxy_admin users, and rotate the master key and provider keys if the proxy was reachable by untrusted key holders.",
+      "source": "The Hacker News",
+      "published": "2026-12-18",
+      "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Apache Traffic Server patches 39 bugs, including two 10.0 request-smuggling and ACL-bypass flaws",
+      "cve": ["CVE-2026-150577", "CVE-2026-150543", "CVE-2026-150536", "CVE-2026-150582"],
+      "severity": "Critical 10.0",
+      "summary": "Apache Traffic Server 9.2.17 and 10.2.2 fix 39 issues, including request smuggling through duplicated chunked Transfer-Encoding headers (CVE-2026-150577, a regression from an April change), smuggling via header-name hash collisions (CVE-2026-150536, 9.3), and IP remap ACLs that fail open in 10.2.x under certain plugin settings (CVE-2026-150543). No exploitation or public exploit has been reported. Upgrade caching and edge proxies now; until then, have a front-end proxy or WAF reject requests with more than one Transfer-Encoding header.",
+      "source": "The Hacker News",
+      "published": "2026-12-18",
+      "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html"
+    }
+  ]
+}
