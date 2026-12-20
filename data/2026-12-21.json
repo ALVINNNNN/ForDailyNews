@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-21",
+  "items": [
+    {
+      "category": "appsec",
+      "title": "Two critical Cluster API Provider Azure bugs let a tenant pull another namespace's Azure credentials or the controller's own token",
+      "cve": ["CVE-2026-153060", "CVE-2026-153059"],
+      "severity": "Critical 9.9 / 9.6",
+      "summary": "Kubernetes disclosed two flaws in CAPZ, the Azure provider for Cluster API, that matter on multi-tenant management clusters where non-admins can create AzureClusterIdentity objects. One (9.9) lets a tenant point the identity's clientSecret at a Secret in a namespace they cannot read, after which the controller authenticates with it and copies the credentials into the tenant's namespace; the other (9.6) abuses spec.certPath to make the controller copy any file from its pod, including its cluster-wide ServiceAccount token. Both are fixed in 1.26.3, 1.27.2, 1.28.2 and 1.29.0, and core Kubernetes is not affected. Upgrade CAPZ, restrict who can write AzureClusterIdentity objects, and review existing identities and the generated aso-secret/azure.json Secrets for references to foreign namespaces or unusual file paths; exploitation status was not stated.",
+      "source": "Kubernetes (GitHub security announcement)",
+      "published": "2026-12-19",
+      "url": "https://github.com/kubernetes/kubernetes/issues/145136"
+    },
+    {
+      "category": "ai",
+      "title": "Unpatched LlamaFactory flaw runs code from a poisoned model checkpoint after the maintainer missed the disclosure deadline",
+      "cve": ["CVE-2026-155266"],
+      "severity": "High 7.8 (CVSS 4.0: 8.5)",
+      "summary": "OX Security published details of an unsafe torch.load call in LlamaFactory's v1 FSDP2 training plugin: when a model ships only pytorch_model.bin rather than safetensors, loading it deserializes the pickle without weights_only, so a crafted checkpoint executes code on the training host. Versions up to 0.9.6.dev0 using the USE_V1=1 path are affected, and there is no fix after CISA's coordinated 90-day window lapsed without a maintainer response; only a benign PoC is public. Until a patch lands, avoid the v1 path with non-safetensors models, train only on vetted weights, and if you maintain a fork set weights_only=True and move to torch 2.6 or later.",
+      "source": "OX Security",
+      "published": "2026-12-18",
+      "url": "https://www.ox.security/blog/llamafactory-fsdp2-rce-unsafe-deserialization-in-the-v1-training-plugin/"
+    },
+    {
+      "category": "ai",
+      "title": "Hunt.io guide shows how to find exposed ARTEX, CyberStrikeAI and other AI attack frameworks, now seen on 14,500 IPs",
+      "cve": [],
+      "severity": "",
+      "summary": "Hunt.io published a hunting guide for agentic offensive frameworks, fingerprinting tools by certificates, dashboard titles, default ports and exposed files; its ARTEX tag has grown to about 14.5k distinct IPs, and it counts roughly 1,200 CyberStrikeAI hosts plus smaller PentAGI, BugTraceAI and HexStrike AI footprints. The authors stress that finding a framework on a host does not prove an attack, but ARTEX has already been tied to real intrusions. Defenders can add these fingerprints to threat-intel lookups, keep their own agent dashboards and MCP servers off the internet, and check for agents running with human approval switched off.",
+      "source": "Security Affairs",
+      "published": "2026-12-19",
+      "url": "https://securityaffairs.com/205921/ai/artex-cyberstrikeai-and-more-tracking-the-rise-of-offensive-ai-frameworks.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Govee cloud API flaw let one forged token open any of 14.7 million smart-home accounts and reveal home locations",
+      "cve": [],
+      "severity": "",
+      "summary": "A researcher found that a token issued by the Govee Home Android app (tested on 7.6.21), together with an easily guessed symmetric key, could be used to access any account, control about 37 million devices across 629 product types and read stored home coordinates. Govee fixed the token forgery on November 5 and the remaining issues by early December, and says it saw no exploitation before the fix. For API teams it is a reminder never to rely on secrets embedded in a mobile client for authentication; users should update the app and remove unknown shared accounts, automations and linked voice assistants that an attacker could have added earlier.",
+      "source": "Security Affairs",
+      "published": "2026-12-18",
+      "url": "https://securityaffairs.com/205905/hacking/christmas-smart-lights-could-have-exposed-14-7-million-govee-users-to-hackers.html"
+    }
+  ]
+}
