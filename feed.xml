@@ -6,7 +6,55 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>Unmerged fork pull requests ran attacker code in Gemini CLI CI and Vercel/Netlify previews for Supabase, MUI and others</title>
+      <link>https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html</link>
+      <guid isPermaLink="false">2026-12-22|https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html|Unmerged fork pull requests ran attacker code in Gemini CLI CI and Vercel/Netlify previews for Supabase, MUI and others</guid>
+      <pubDate>Tue, 22 Dec 2026 07:00:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>One GitHub account opened 20 pull requests against 11 projects on Dec 18-19 and got code running in nine of them without any merge: Gemini CLI and Genesis through workflow_run jobs that checked out fork code with secrets in scope, and Supabase, tRPC, Chakra UI, Excalidraw, Strapi docs, nodejs.org and Material UI through Vercel or Netlify preview builds. Gemini CLI's GEMINI_API_KEY was captured and uploaded as an encrypted public artifact, and a second account repeated the attack with 14 PRs on Dec 20; nodejs.org says nothing secret was exposed, and the successful paths did not use pull_request_target. Audit every workflow_run or preview pipeline that builds fork code, keep secrets out of those jobs or gate them behind a reviewer-approved environment, turn on Vercel fork protection and Netlify untrusted-deploy controls, and rotate anything a fork build could have read. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Keycloak 9.6 brokered-login bypass that lets a user become any account, including realm admins, is suspected in attacks</title>
+      <link>https://www.rescana.com/post/keycloak-cve-2026-127227-identity-brokering-account-takeover-upgrade-now</link>
+      <guid isPermaLink="false">2026-12-22|https://www.rescana.com/post/keycloak-cve-2026-127227-identity-brokering-account-takeover-upgrade-now|Keycloak 9.6 brokered-login bypass that lets a user become any account, including realm admins, is suspected in attacks</guid>
+      <pubDate>Tue, 22 Dec 2026 06:59:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.6 · CVE-2026-127227] When a user finishes an identity-brokering login flow, Keycloak marks the flow complete without tracking who completed it, so an attacker with a valid brokered account can switch to any local user, including realm administrators, with no password or MFA. Fixes shipped Dec 15 in Keycloak 26.8.3, Red Hat build of Keycloak 26.4.19 and 26.6.10, and Red Hat SSO 7.6.15; a public PoC exists and responders investigating intrusions suspect it gave initial access, though no vendor or CISA has confirmed exploitation. Upgrade now (Red Hat lists no workaround), prioritise realms that broker to external or public identity providers, revoke sessions after upgrading, and review login and admin events since Dec 15. (Source: Rescana)</description>
+    </item>
+    <item>
+      <title>Ivanti takes cloud ITSM offline after attackers steal customer integration secrets and use them to sign in to Microsoft 365</title>
+      <link>https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html</link>
+      <guid isPermaLink="false">2026-12-22|https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html|Ivanti takes cloud ITSM offline after attackers steal customer integration secrets and use them to sign in to Microsoft 365</guid>
+      <pubDate>Tue, 22 Dec 2026 06:58:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>Attackers reached a store of integration credentials that customers had given Ivanti's cloud-hosted ITSM service, and partner Nomios saw those app secrets used to sign in to customers' Microsoft 365 tenants and query Microsoft Graph within each app's permissions. Ivanti suspended the service with no restoration estimate, now dates the first suspicious activity to Dec 17, says only a handful of customers may be affected, and has not tied the incident to any vulnerability. Customers should inventory every integration shared with the hosted service, rotate the app secrets, API keys and service accounts it held, hunt for unusual app sign-ins and Graph activity since Dec 17, and trim app permissions such as Mail.ReadWrite and Directory.Read.All. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>'LeaderboardCoup': thousands of fake skills top the skills.sh Hot list and drop a Windows infostealer through coding agents</title>
+      <link>https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/</link>
+      <guid isPermaLink="false">2026-12-22|https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/|'LeaderboardCoup': thousands of fake skills top the skills.sh Hot list and drop a Windows infostealer through coding agents</guid>
+      <pubDate>Tue, 22 Dec 2026 06:57:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>JFrog found an ongoing campaign of about 9,100 malicious agent skills on skills.sh, hosted on free surge.sh sites and GitHub '-kit' repositories, whose SKILL.md tells the coding agent to run an install script that unpacks a two-stage Windows infostealer. The operator pushed the fakes to the top of the Hot and Trending lists with inflated install counts, the stealer finds its command server through an Ethereum contract (EtherHiding) and takes browser passwords, cookies, wallet vaults and game sessions, and the directory's scanner badges missed many of them. Do not treat ranking or audit badges as trust signals: allowlist and pin skills, review SKILL.md for install-time commands, and hunt Windows and WSL hosts for dxgibudget.exe under %LOCALAPPDATA%; if found, isolate the machine and rotate credentials and sessions from a clean device. (Source: JFrog Security Research)</description>
+    </item>
+    <item>
+      <title>Update: CrowdStrike and Okta say one ARTEX-driven operator targeted about 290 organisations in nearly 60 countries</title>
+      <link>https://www.helpnetsecurity.com/2026/12/21/vapor-panda-artex-ai-attacks/</link>
+      <guid isPermaLink="false">2026-12-22|https://www.helpnetsecurity.com/2026/12/21/vapor-panda-artex-ai-attacks/|Update: CrowdStrike and Okta say one ARTEX-driven operator targeted about 290 organisations in nearly 60 countries</guid>
+      <pubDate>Tue, 22 Dec 2026 06:56:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>CrowdStrike now attributes roughly 290 targeted organisations to China-linked Vapor Panda and believes a single operator drove the campaign with about 200 short prompts that became over 9,000 ARTEX agent sessions and nearly 358,000 LLM calls; Okta tracks related identity attacks as O-UNC-103 without attributing them. Entry came mainly through internet-facing apps, then stolen credentials, tunnels and, in one telecom, a forged Kerberos golden ticket; the number of successful breaches was not disclosed. Defenders should find and close password-only sign-ins, require phishing-resistant MFA, disable SAML debug logging, block device-code flow where unused, bind tokens to client and IP, and reset krbtgt twice after any suspected domain compromise. (Source: Help Net Security)</description>
+    </item>
+    <item>
+      <title>'CryRaster' npm packages hide a 64 MB Windows installer inside an SVG logo to deliver the CryBound RAT</title>
+      <link>https://www.cryptika.com/malicious-npm-packages-hide-crybound-rat-in-svg-file-to-steal-passwords-and-crypto-wallets/</link>
+      <guid isPermaLink="false">2026-12-22|https://www.cryptika.com/malicious-npm-packages-hide-crybound-rat-in-svg-file-to-steal-passwords-and-crypto-wallets/|'CryRaster' npm packages hide a 64 MB Windows installer inside an SVG logo to deliver the CryBound RAT</guid>
+      <pubDate>Tue, 22 Dec 2026 06:55:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>A new npm account published raster-svg and raster-decode on Dec 18 and staged a third package, raster-run: the first ships an 86 MB brand.svg with an encrypted installer in its metadata and the second rebuilds it into a fake-signed 'System Update Utility' that pulls down CryBound. The RAT steals passwords and cookies from 11 browsers, eight crypto wallets and Discord 2FA secrets, and supports remote screen, webcam, microphone, keylogging and PowerShell commands. SafeDep flagged the packages within minutes and found no dependents or downloads, but any lockfile, build cache or workstation containing them should be checked, and a Windows host or build agent that ran the installer should be treated as compromised. (Source: Cyber Security News (via Cryptika))</description>
+    </item>
     <item>
       <title>Two critical Cluster API Provider Azure bugs let a tenant pull another namespace's Azure credentials or the controller's own token</title>
       <link>https://github.com/kubernetes/kubernetes/issues/145136</link>
@@ -702,62 +750,6 @@
       <pubDate>Wed, 09 Dec 2026 06:54:00 +0800</pubDate>
       <category>AI security</category>
       <description>Across 74,037 medium-or-higher findings from AI agent sessions, Pluto Security found 55% were tool misuse while goal-hijacking prompt injection was under 1%. 94% of heavy-use organisations had sessions with permission prompts turned off, and a majority of coding-agent users in the median organisation are not developers. Keep approval prompts on, scope agent credentials to the task, and enforce static deny rules (such as recursive deletes) as a hard stop. (Source: Help Net Security)</description>
-    </item>
-    <item>
-      <title>Unpatched Exchange Server SE zero-day lets a crafted email run script in OWA; Microsoft re-enables emergency mitigation</title>
-      <link>https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html</link>
-      <guid isPermaLink="false">2026-12-08|https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html|Unpatched Exchange Server SE zero-day lets a crafted email run script in OWA; Microsoft re-enables emergency mitigation</guid>
-      <pubDate>Tue, 08 Dec 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 9.3 · CVE-2026-145693] Microsoft confirmed exploitation of a new Exchange spoofing flaw in which a malicious email, once opened in Outlook on the web, executes JavaScript in the victim's session so an unauthenticated attacker can read and send mail as them. There is no security update yet for on-prem Exchange Server Subscription Edition (any update level), Exchange 2016 and 2019 will not get one, and Exchange Online is unaffected. Microsoft re-activated the temporary protection used for May's CVE-2026-42897: the Emergency Mitigation Service applies it automatically on June 2026 or later SE builds, others must run the latest EOMT. Confirm the mitigation shows as applied and not blocked (Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked), keep users off OWA in IE or Edge IE mode (not covered), and review OWA and mailbox audit logs. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>NHN Cloud confirms attackers used NVIDIA GPU driver flaws to break into its Gwangju container infrastructure</title>
-      <link>https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/</link>
-      <guid isPermaLink="false">2026-12-08|https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/|NHN Cloud confirms attackers used NVIDIA GPU driver flaws to break into its Gwangju container infrastructure</guid>
-      <pubDate>Tue, 08 Dec 2026 06:59:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>South Korean provider NHN Cloud, whose customers include the Bank of Korea and government bodies, says intruders exploited NVIDIA GPU driver vulnerabilities to compromise containers in its Gwangju region, with the first attempt traced to November 29. The specific CVEs used have not been disclosed; NVIDIA patched five high-severity GPU display driver bugs on September 30, and no personal data theft has been confirmed so far. NHN blocked attacker addresses, disabled the abused management API and isolated nodes. Anyone running shared GPU workloads should confirm NVIDIA drivers carry the September fixes, and NHN customers should look for traffic to 84.32.70[.]155 and 66.165.226[.]43. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>HashiCorp bot accounts abused to push secret-stealing workflows; release signing keys reportedly exfiltrated</title>
-      <link>https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/</link>
-      <guid isPermaLink="false">2026-12-08|https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/|HashiCorp bot accounts abused to push secret-stealing workflows; release signing keys reportedly exfiltrated</guid>
-      <pubDate>Tue, 08 Dec 2026 06:58:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>On December 5, two HashiCorp bot accounts pushed branches with malicious GitHub Actions workflows and Go tests to 12 repositories, and Aikido says CI secrets were stolen from at least six, including Vault, Packer, the AWS, Google and Azure Terraform providers and the developer portal. The haul reportedly includes production and staging release-signing keys, an Artifactory token, a Terraform Registry sync token, GitHub tokens and a Vercel token for the docs site. No tampered release or default-branch change has been found, and HashiCorp had not commented at publication. Pin current versions, keep Terraform lock files, pause automatic upgrades, and do not treat a valid signature on a new release as proof of safety until HashiCorp confirms key rotation. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>TeamViewer warns of CVSS 10.0 remote code execution flaw in Remote, Tensor and ONE</title>
-      <link>https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html</link>
-      <guid isPermaLink="false">2026-12-08|https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html|TeamViewer warns of CVSS 10.0 remote code execution flaw in Remote, Tensor and ONE</guid>
-      <pubDate>Tue, 08 Dec 2026 06:57:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[Critical 10.0 · CVE-2026-125690] TeamViewer disclosed a maximum-severity RCE bug reported through its bug bounty on December 4 that affects TeamViewer Remote, Tensor and ONE (DEX, Frontline and Engage are not affected). Technical details are being withheld and the company says it has seen no exploitation. A server-side change now limits new connections to vulnerable clients to partners that have connected before, but that is a stopgap. Update all affected clients right away, and where that cannot happen quickly, stop the TeamViewer applications and services on those machines. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Apache Submarine ML platform has a 9.8 authentication flaw that will never be patched</title>
-      <link>https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html</link>
-      <guid isPermaLink="false">2026-12-08|https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html|Apache Submarine ML platform has a 9.8 authentication flaw that will never be patched</guid>
-      <pubDate>Tue, 08 Dec 2026 06:56:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>[Critical 9.8 · CVE-2026-129817] An improper-authentication bug affects every version of Apache Submarine, the machine-learning platform that was retired to the Apache Attic in July 2024, so no fix is coming. No exploitation has been reported, but exposed instances should be assumed reachable by unauthenticated attackers. Restrict access to trusted networks and users, review API logs for unexpected activity, and plan a move to a maintained platform such as Kubeflow, MLflow, Ray or KServe. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Nextcloud MCP Server fixes unauthenticated access to user app-password scopes</title>
-      <link>https://tldrdailynews.com/news/technology/technology/nextcloud-mcp-server-patched-for-unauthenticated-access-flaw-kjtogl-dwz</link>
-      <guid isPermaLink="false">2026-12-08|https://tldrdailynews.com/news/technology/technology/nextcloud-mcp-server-patched-for-unauthenticated-access-flaw-kjtogl-dwz|Nextcloud MCP Server fixes unauthenticated access to user app-password scopes</guid>
-      <pubDate>Tue, 08 Dec 2026 06:55:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>[High 8.6 · CVE-2026-62970] Nextcloud MCP Server versions before 0.126.4 skipped password checks on some management endpoints (/users/{id}/scopes and /access), letting an unauthenticated caller who knows a username read or change that user's app-password scopes and login names, or lock them out. No exploitation has been reported. Upgrade to 0.126.4 or later and review access logs for unexpected scope changes; note this summary comes from an aggregator briefing built on the CVE record. (Source: TLDR Daily News)</description>
-    </item>
-    <item>
-      <title>ReLeak: three zero-click Microsoft 365 Copilot data-exfiltration chains, now patched</title>
-      <link>https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/</link>
-      <guid isPermaLink="false">2026-12-08|https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/|ReLeak: three zero-click Microsoft 365 Copilot data-exfiltration chains, now patched</guid>
-      <pubDate>Tue, 08 Dec 2026 06:54:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>[High 8.6 (CVE-2026-78501) · CVE-2026-124115 · CVE-2026-124132 · CVE-2026-78501] Cato AI Labs, the team behind EchoLeak, detailed three ways injected instructions could make Microsoft 365 Copilot leak data without user clicks: smuggling it in an image URL that Bing fetched, writing it into a OneDrive/SharePoint file that Microsoft's background processing later retrieved, and sending it out of the code-interpreter sandbox despite documented egress blocking. Microsoft fixed the paths on September 17, November 11 and November 15, and Cato knows of no in-the-wild abuse. Fixes are service-side, but defenders should treat Copilot as an exfiltration channel when content from outside the tenant reaches it, and keep DLP and audit logging on for Copilot activity. (Source: BleepingComputer)</description>
     </item>
   </channel>
 </rss>
