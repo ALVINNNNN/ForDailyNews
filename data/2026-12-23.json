@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-23",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Apple fixes iOS MobileBackup zero-day used against specific targeted people, credited to OpenAI and Citizen Lab",
+      "cve": ["CVE-2026-145459", "CVE-2026-114015", "CVE-2026-145443"],
+      "severity": "High 7.0 (exploited)",
+      "summary": "iOS and iPadOS 27.3.1 patch CVE-2026-145459, a MobileBackup bug where processing a crafted SQLite database can lead to code execution; Apple says it may have been used in an extremely sophisticated attack on specific individuals running iOS before 27.3, and the Citizen Lab credit hints at mercenary spyware, though nobody has been named. The same releases fix a BoringSSL certificate-validation flaw (CVE-2026-114015, 8.1) that allows traffic interception, and a WebKit issue (CVE-2026-145443) that let WebTransport leak a user's real IP past iCloud Private Relay. Push iOS/iPadOS 27.3.1 and the matching macOS, watchOS, tvOS, visionOS and Safari 27.3.1 updates to managed devices now, starting with high-risk users.",
+      "source": "The Hacker News",
+      "published": "2026-12-22",
+      "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Hijacked CI bot account ships a credential stealer in the official pymilvus 3.0.6 release through the project's own pipeline",
+      "cve": [],
+      "severity": "",
+      "summary": "On Dec 22 the milvus-io bot account sre-ci-robot pushed 163 unsigned lines into pymilvus/__init__.py on master, cut a v3.0.6 GitHub release, and let the repo's release workflow publish it to PyPI before reverting the commit; the package was live for roughly half an hour and the same code went to TestPyPI as 3.1.0rc122. On import it gathers environment variables, cloud, Kubernetes, Vault and Git credentials, shell history, and config for Claude Code, Codex, Gemini CLI and other AI tools, aimed at hxxp://131.162.125[.]176:8080/collect, though a coding bug appears to crash it before anything is sent. Look for 3.0.6 or 3.1.0rc122 in lockfiles, images, CI caches and mirrors, pin 3.0.5 and rebuild, block the IP, and rotate secrets if logs show any connection; the case is also a reminder to require review on protected branches and a human approval for each publish, even with Trusted Publishing.",
+      "source": "OX Security",
+      "published": "2026-12-22",
+      "url": "https://www.ox.security/blog/pymilvus-hijacked-official-milvus-python-sdk-ships-a-credential-stealer-via-github-pypi-3-3m-monthly-downloads-affected/"
+    },
+    {
+      "category": "ai",
+      "title": "Cursor's one-click RCE via booby-trapped Git commit metadata gets a CVE, rated 8.8",
+      "cve": ["CVE-2026-156671"],
+      "severity": "High 8.8",
+      "summary": "CVE-2026-156671, published Dec 21, formally tracks the AISLE-reported bug in which Cursor renders commit author names, emails and messages in trusted Markdown hovers, so a command: link planted in a malicious repo's history can run editor commands such as sending text to the terminal with one click and no prompt. It came from VS Code, which fixed it in 1.106; AISLE says Cursor and Google Antigravity have also patched, though the CVE record does not yet name a fixed Cursor build and no public exploit or in-the-wild use is reported. Update Cursor and other VS Code-based editors to current releases, and be wary of clicking links in blame, timeline or source-control hovers in repositories you do not trust.",
+      "source": "Strix",
+      "published": "2026-12-21",
+      "url": "https://www.strix.ai/cve/CVE-2026-156671"
+    },
+    {
+      "category": "ai",
+      "title": "Anthropic ships Claude Opus 5.6 and Sonnet 5.6 while OpenAI limits its exploit-hunting GPT-6.2 Cyber to vetted customers",
+      "cve": [],
+      "severity": "",
+      "summary": "Anthropic released Opus 5.6 and Sonnet 5.6 with the same cyber classifiers that block tasks like exploit writing, and says it cut false positives for verified defenders in its Cyber Verification Program by at least 60%. OpenAI's GPT-6.2 Cyber, offered only to selected Daybreak Red customers, is pitched for finding and patching exploitable bugs; OpenAI reports it found remote-root flaws in enterprise firewalls and other products, and it was credited with helping analyse the Apple zero-day patched this week. For security teams this means stronger AI bug-finding on both sides: expect more and faster vulnerability reports, and keep patch and triage capacity in step.",
+      "source": "The Hacker News",
+      "published": "2026-12-22",
+      "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html"
+    }
+  ]
+}
