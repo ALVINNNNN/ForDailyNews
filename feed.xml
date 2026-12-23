@@ -6,7 +6,63 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>Update: CISA puts the exploited ServiceNow AI Platform sandbox escape and Apple's MobileBackup bug on KEV with a Christmas Day deadline</title>
+      <link>https://scworld.com/brief/cisa-adds-servicenow-and-apple-vulnerabilities-to-known-exploited-catalog</link>
+      <guid isPermaLink="false">2026-12-24|https://scworld.com/brief/cisa-adds-servicenow-and-apple-vulnerabilities-to-known-exploited-catalog|Update: CISA puts the exploited ServiceNow AI Platform sandbox escape and Apple's MobileBackup bug on KEV with a Christmas Day deadline</guid>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.3 · CVE-2026-138442 · CVE-2026-145459] CISA has added the ServiceNow AI Platform sandbox escape, which lets an unauthenticated attacker run code on unpatched instances and was exploited before ServiceNow shipped fixes, to its Known Exploited Vulnerabilities catalog alongside the iOS/iPadOS MobileBackup flaw Apple fixed in 27.3.1. US federal agencies have until December 25, 2026 to remediate. Self-hosted and partner-managed ServiceNow customers should confirm the update from advisory KB3241765 is applied, and Apple fleets should be on 27.3.1 or later. (Source: SC Media)</description>
+    </item>
+    <item>
+      <title>Trellix HX endpoint appliances exploited for unauthenticated command execution; three flaws fixed via Security Content updates</title>
+      <link>https://gbhackers.com/trellix-hx-zero-day-vulnerability/</link>
+      <guid isPermaLink="false">2026-12-24|https://gbhackers.com/trellix-hx-zero-day-vulnerability/|Trellix HX endpoint appliances exploited for unauthenticated command execution; three flaws fixed via Security Content updates</guid>
+      <pubDate>Thu, 24 Dec 2026 06:59:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[CVE-2026-13403 · CVE-2026-107105 · CVE-2026-107101] Trellix confirmed on December 5 that attackers were abusing its HX (endpoint security) appliances after reports from a small number of customers; its advisory covers an unauthenticated remote command execution bug, an unauthorized file upload and an information disclosure, without saying which was used. HX Primary 10.0.x and 5.3.3 need Security Content 999.108 or later (5.3.0-5.3.2 need 999.109), and HX-DMZ 10.0.4/10.0.5 also need HX-DMZ Hotfix 1. Patch every appliance, verify the installed content version, lock down console, SSH and port 3000 access, and if compromise is suspected rotate PKI keys, redeploy agents and request Trellix's IOCs. (Source: GBHackers)</description>
+    </item>
+    <item>
+      <title>Grafana fixes a 9.2 race in SQL Expressions that could let a Viewer run code, on by default in 13.1.0</title>
+      <link>https://thehackernews.com/2026/12/grafana-patches-critical-sql.html</link>
+      <guid isPermaLink="false">2026-12-24|https://thehackernews.com/2026/12/grafana-patches-critical-sql.html|Grafana fixes a 9.2 race in SQL Expressions that could let a Viewer run code, on by default in 13.1.0</guid>
+      <pubDate>Thu, 24 Dec 2026 06:58:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[Critical 9.2 · CVE-2026-142621] Grafana's latest security release fixes a race condition in the SQL Expressions feature, reported by OpenAI, that could let a low-privileged Viewer achieve code execution; it ships alongside eight other fixes including an Explore XSS and an Editor-to-Admin escalation. SQL Expressions is enabled by default in 13.1.0 and only exposed on older versions if the sqlExpressions toggle was turned on. No exploitation is known, but the 12.1-12.3 lines get no fix, so upgrade to a patched supported release or set sqlExpressions = false under [feature_toggles] after checking which panels and alert rules rely on it. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Operator used an AI multi-agent pentest framework to hijack five download sites and swap installers for Windows malware</title>
+      <link>https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html</link>
+      <guid isPermaLink="false">2026-12-24|https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html|Operator used an AI multi-agent pentest framework to hijack five download sites and swap installers for Windows malware</guid>
+      <pubDate>Thu, 24 Dec 2026 06:57:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[Critical 9.8 · CVE-2026-125812 · CVE-2022-0434] An attacker drove the open-source PentestCode multi-agent framework against 36 domains and took over five gaming and software download sites, including vimm[.]net, ziperto[.]com and windows10download[.]com, replacing download links with a malicious setup-instaler.exe. Entry points included a WP Rocket code execution bug and an old Page View Count WordPress plugin flaw, both rated 9.8. It shows agentic tooling turning known plugin bugs into fast, wide campaigns: patch WordPress plugins, and block the reported C2 domains intelij[.]cv, msicenterservice[.]com and mops[.]to plus the infrastructure IP 48.102.161[.]144. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Elastic patches prompt injection in Kibana Agent Builder that could make the agent act with the user's privileges</title>
+      <link>https://brandefense.io/security-news/elastic-kibana-security-updates-apm-server/</link>
+      <guid isPermaLink="false">2026-12-24|https://brandefense.io/security-news/elastic-kibana-security-updates-apm-server/|Elastic patches prompt injection in Kibana Agent Builder that could make the agent act with the user's privileges</guid>
+      <pubDate>Thu, 24 Dec 2026 06:56:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[High 7.4 · CVE-2026-156665 · CVE-2026-156814 · CVE-2026-151694] Elastic's December 22 bulletins fix an Agent Builder prompt injection in Kibana 9.5.0-9.5.8 with an AI connector configured: crafted data the agent processes can make it read or change data with the processing user's rights (6.8, or 7.4 when Alert analysis is attached to detection rules). The same batch fixes a Fleet package policy validation bypass and an APM Server API key authentication bypass. No exploitation is reported and there is no workaround for the Agent Builder issue, so move to Kibana 9.5.9 (8.19.27/9.5.8 for the Fleet and APM fixes) and review agent actions taken on ingested data. (Source: Brandefense)</description>
+    </item>
+    <item>
+      <title>Vertex AI custom training jobs on some Google images ran as the powerful Vertex AI Service Agent instead of the caller's account</title>
+      <link>https://phoenix.security/cve-2026-137925-vertex-ai-service-agent/</link>
+      <guid isPermaLink="false">2026-12-24|https://phoenix.security/cve-2026-137925-vertex-ai-service-agent/|Vertex AI custom training jobs on some Google images ran as the powerful Vertex AI Service Agent instead of the caller's account</guid>
+      <pubDate>Thu, 24 Dec 2026 06:55:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[Critical 9.4 · CVE-2026-137925] Google bulletin GCP-2026-099 describes a server-side misclassification where jobs using a small, unpublished set of Google-provided training images ran with the Vertex AI Service Agent identity, giving training code far broader access than intended. Google fixed it on November 9, 2026 and no customer patch is needed, and no exploitation is known. Because the risk window is in the past, review Admin Activity logs for CreateCustomJob and service-agent changes to Model Registry before that date, verify model artifacts and aliases, and limit who holds aiplatform.customJobs.create. (Source: Phoenix Security)</description>
+    </item>
+    <item>
+      <title>548 Linux kernel CVEs published in one day, led by a 14-year-old TUN memory read and an iSCSI target bug</title>
+      <link>https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html</link>
+      <guid isPermaLink="false">2026-12-24|https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html|548 Linux kernel CVEs published in one day, led by a 14-year-old TUN memory read and an iSCSI target bug</guid>
+      <pubDate>Thu, 24 Dec 2026 06:54:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[CVE-2026-146388 · CVE-2026-146391 · CVE-2026-157425 · CVE-2026-157519] The kernel CNA issued 548 CVEs in a single batch; the highlighted ones are a local kernel memory read in the TUN driver dating to Linux 3.6, a related TAP bug, an iSCSI target flaw present since 4.12 and a perf issue, none reported as exploited. Fixes are in 7.4, 7.3.10, 6.18.69, 6.12.123, 6.6.166 and 6.1.196, while 5.15 and 5.10 users depend on their distributor and Debian 12/13 kernels were still listed as open. Treat this as a vulnerability-management triage exercise: check distro advisories against running kernels and restrict iSCSI portal access to authorized hosts. (Source: The Hacker News)</description>
+    </item>
     <item>
       <title>Apple fixes iOS MobileBackup zero-day used against specific targeted people, credited to OpenAI and Citizen Lab</title>
       <link>https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html</link>
@@ -686,46 +742,6 @@
       <pubDate>Fri, 11 Dec 2026 06:51:00 +0800</pubDate>
       <category>AI security</category>
       <description>ETH Zurich researchers built an image-based prompt-injection technique whose hidden instructions a defender holding the image and querying the target model could recover only about 6% of the time, versus 77-81% for earlier attacks. It is research with no reported in-the-wild use, but it undercuts defences that rely on inspecting multimodal inputs for injected text. Keep agents that process images and documents on least-privilege tool access, require separate approval for high-risk actions such as sending data out, and keep an inventory of deployed agents and what they can reach. (Source: Dark Reading)</description>
-    </item>
-    <item>
-      <title>NemesIIS ASP.NET RCE exploited within a day of its patch; Huntress counts 500+ hit IIS servers</title>
-      <link>https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet</link>
-      <guid isPermaLink="false">2026-12-10|https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet|NemesIIS ASP.NET RCE exploited within a day of its patch; Huntress counts 500+ hit IIS servers</guid>
-      <pubDate>Thu, 10 Dec 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 9.8 · CVE-2026-142748] A code injection flaw in classic ASP.NET on the .NET Framework lets an unauthenticated attacker run code on an IIS server with one HTTP request; ASP.NET Core and .NET 5+ are not affected. Microsoft fixed it in the December 8 .NET Framework updates, and Huntress saw exploitation begin on December 9, reaching more than 532 servers in about 465 organizations, with attackers moving from discovery commands to webshells, XMRig miners, the GodPotato privilege-escalation tool and NukeRAT (one payload pulled from kaquanhao.oss-cn-hongkong[.]aliyuncs[.]com). Patch and restart internet-facing IIS first, use WAF rules where you cannot patch yet, and on any server that shows signs of compromise isolate it, preserve IIS logs, hunt for webshells and new accounts, and regenerate machine keys. (Source: Huntress)</description>
-    </item>
-    <item>
-      <title>Update: honeypot catches exploitation attempt against Ivanti ITSM a day after the CVSS 10 disclosure</title>
-      <link>https://www.securityweek.com/hackers-target-ivanti-itsm-a-day-after-max-severity-flaw-comes-to-light/</link>
-      <guid isPermaLink="false">2026-12-10|https://www.securityweek.com/hackers-target-ivanti-itsm-a-day-after-max-severity-flaw-comes-to-light/|Update: honeypot catches exploitation attempt against Ivanti ITSM a day after the CVSS 10 disclosure</guid>
-      <pubDate>Thu, 10 Dec 2026 06:59:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 10.0 · CVE-2026-126124 · CVE-2026-12744 · CVE-2026-12745] Previdian reports a honeypot running Ivanti IT Service Management was hit by an attacker who tried to run PowerShell commands and trigger an outbound connection to confirm code execution. It is not yet clear whether the target was the newly disclosed deserialization RCE (CVE-2026-126124) or two older 9.8 flaws patched in September, and Ivanti still says it has no evidence of in-the-wild exploitation. On-premises customers should move to ITSM 2026.3.1.3 or apply the November security update for 2025.3 through 2026.2 now rather than waiting for confirmation. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>IIS2Bleed: researchers chain a 7.5-rated HTTP.sys memory leak into unauthenticated RCE on IIS</title>
-      <link>https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html</link>
-      <guid isPermaLink="false">2026-12-10|https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html|IIS2Bleed: researchers chain a 7.5-rated HTTP.sys memory leak into unauthenticated RCE on IIS</guid>
-      <pubDate>Thu, 10 Dec 2026 06:58:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[High 7.5 (researchers rate the chain 9.8) · CVE-2026-145705] An HTTP.sys over-read triggered by a multi-range request over HTTP/2 or HTTP/3 can leak web.config contents, including the ASP.NET machineKey, which the researchers then used to get code execution on a lab site in about a second. Microsoft rates it only as an information leak; it is fixed in the December 8 Windows updates, no exploitation or public exploit code was reported at release, and Huntress has not seen it used in the NemesIIS attacks. Install the update and restart; if you cannot, disable HTTP/2 and HTTP/3 in HTTP.sys, and rotate machine keys and stored secrets on any server that was exposed before patching. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>CircleCI's official MCP server gets a CVE for an unauthenticated command injection via a filename</title>
-      <link>https://tldrdailynews.com/news/technology/technology/circleci-mcp-server-patched-for-critical-unauthenticated-command-injection-wld1wre69u</link>
-      <guid isPermaLink="false">2026-12-10|https://tldrdailynews.com/news/technology/technology/circleci-mcp-server-patched-for-critical-unauthenticated-command-injection-wld1wre69u|CircleCI's official MCP server gets a CVE for an unauthenticated command injection via a filename</guid>
-      <pubDate>Thu, 10 Dec 2026 06:57:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>[Critical · CVE-2026-95856] In @circleci/mcp-server-circleci before 0.16.1, the run_evaluation_tests tool dropped a caller-supplied prompt filename straight into shell commands, so anyone who could reach a shared-token remote deployment could run commands on the host; Pluto Security also found a DNS rebinding issue fixed in 0.17.0. The bug now has a CVE ID, and CircleCI has deprecated this server in favor of its hosted MCP server or the CLI-based one. If you still run it, upgrade, require per-request tokens, restrict allowed hosts and origins, and rotate any shared CircleCI token that was exposed. (Source: TLDR Daily News (research by Pluto Security))</description>
-    </item>
-    <item>
-      <title>Anthropic bars Claude from developing new attacks on widely used cryptography</title>
-      <link>https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html</link>
-      <guid isPermaLink="false">2026-12-10|https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html|Anthropic bars Claude from developing new attacks on widely used cryptography</guid>
-      <pubDate>Thu, 10 Dec 2026 06:56:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>Anthropic's usage policy now prohibits using Claude to devise novel or improved ways to break widely deployed cryptography, including post-quantum schemes, while still allowing work such as finding bugs in crypto implementations or replacing weak cipher suites. The change follows reports of a mathematical attack on a weaker elliptic-curve variant found by Anthropic and replicated by OpenAI; the affected algorithms have not been disclosed and NIST's post-quantum standards are said to be unaffected. For defenders this adds weight to existing advice: inventory where ECDSA P-256 is used and plan for the browser and Microsoft root-store distrust dates in early 2027 alongside a post-quantum migration. (Source: The Hacker News)</description>
     </item>
   </channel>
 </rss>

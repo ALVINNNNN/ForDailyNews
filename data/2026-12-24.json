@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-24",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Update: CISA puts the exploited ServiceNow AI Platform sandbox escape and Apple's MobileBackup bug on KEV with a Christmas Day deadline",
+      "cve": ["CVE-2026-138442", "CVE-2026-145459"],
+      "severity": "Critical 9.3",
+      "summary": "CISA has added the ServiceNow AI Platform sandbox escape, which lets an unauthenticated attacker run code on unpatched instances and was exploited before ServiceNow shipped fixes, to its Known Exploited Vulnerabilities catalog alongside the iOS/iPadOS MobileBackup flaw Apple fixed in 27.3.1. US federal agencies have until December 25, 2026 to remediate. Self-hosted and partner-managed ServiceNow customers should confirm the update from advisory KB3241765 is applied, and Apple fleets should be on 27.3.1 or later.",
+      "source": "SC Media",
+      "published": "2026-12-23",
+      "url": "https://scworld.com/brief/cisa-adds-servicenow-and-apple-vulnerabilities-to-known-exploited-catalog"
+    },
+    {
+      "category": "zero-day",
+      "title": "Trellix HX endpoint appliances exploited for unauthenticated command execution; three flaws fixed via Security Content updates",
+      "cve": ["CVE-2026-13403", "CVE-2026-107105", "CVE-2026-107101"],
+      "severity": "",
+      "summary": "Trellix confirmed on December 5 that attackers were abusing its HX (endpoint security) appliances after reports from a small number of customers; its advisory covers an unauthenticated remote command execution bug, an unauthorized file upload and an information disclosure, without saying which was used. HX Primary 10.0.x and 5.3.3 need Security Content 999.108 or later (5.3.0-5.3.2 need 999.109), and HX-DMZ 10.0.4/10.0.5 also need HX-DMZ Hotfix 1. Patch every appliance, verify the installed content version, lock down console, SSH and port 3000 access, and if compromise is suspected rotate PKI keys, redeploy agents and request Trellix's IOCs.",
+      "source": "GBHackers",
+      "published": "2026-12-23",
+      "url": "https://gbhackers.com/trellix-hx-zero-day-vulnerability/"
+    },
+    {
+      "category": "appsec",
+      "title": "Grafana fixes a 9.2 race in SQL Expressions that could let a Viewer run code, on by default in 13.1.0",
+      "cve": ["CVE-2026-142621"],
+      "severity": "Critical 9.2",
+      "summary": "Grafana's latest security release fixes a race condition in the SQL Expressions feature, reported by OpenAI, that could let a low-privileged Viewer achieve code execution; it ships alongside eight other fixes including an Explore XSS and an Editor-to-Admin escalation. SQL Expressions is enabled by default in 13.1.0 and only exposed on older versions if the sqlExpressions toggle was turned on. No exploitation is known, but the 12.1-12.3 lines get no fix, so upgrade to a patched supported release or set sqlExpressions = false under [feature_toggles] after checking which panels and alert rules rely on it.",
+      "source": "The Hacker News",
+      "published": "2026-12-23",
+      "url": "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html"
+    },
+    {
+      "category": "ai",
+      "title": "Operator used an AI multi-agent pentest framework to hijack five download sites and swap installers for Windows malware",
+      "cve": ["CVE-2026-125812", "CVE-2022-0434"],
+      "severity": "Critical 9.8",
+      "summary": "An attacker drove the open-source PentestCode multi-agent framework against 36 domains and took over five gaming and software download sites, including vimm[.]net, ziperto[.]com and windows10download[.]com, replacing download links with a malicious setup-instaler.exe. Entry points included a WP Rocket code execution bug and an old Page View Count WordPress plugin flaw, both rated 9.8. It shows agentic tooling turning known plugin bugs into fast, wide campaigns: patch WordPress plugins, and block the reported C2 domains intelij[.]cv, msicenterservice[.]com and mops[.]to plus the infrastructure IP 48.102.161[.]144.",
+      "source": "The Hacker News",
+      "published": "2026-12-23",
+      "url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html"
+    },
+    {
+      "category": "ai",
+      "title": "Elastic patches prompt injection in Kibana Agent Builder that could make the agent act with the user's privileges",
+      "cve": ["CVE-2026-156665", "CVE-2026-156814", "CVE-2026-151694"],
+      "severity": "High 7.4",
+      "summary": "Elastic's December 22 bulletins fix an Agent Builder prompt injection in Kibana 9.5.0-9.5.8 with an AI connector configured: crafted data the agent processes can make it read or change data with the processing user's rights (6.8, or 7.4 when Alert analysis is attached to detection rules). The same batch fixes a Fleet package policy validation bypass and an APM Server API key authentication bypass. No exploitation is reported and there is no workaround for the Agent Builder issue, so move to Kibana 9.5.9 (8.19.27/9.5.8 for the Fleet and APM fixes) and review agent actions taken on ingested data.",
+      "source": "Brandefense",
+      "published": "2026-12-23",
+      "url": "https://brandefense.io/security-news/elastic-kibana-security-updates-apm-server/"
+    },
+    {
+      "category": "ai",
+      "title": "Vertex AI custom training jobs on some Google images ran as the powerful Vertex AI Service Agent instead of the caller's account",
+      "cve": ["CVE-2026-137925"],
+      "severity": "Critical 9.4",
+      "summary": "Google bulletin GCP-2026-099 describes a server-side misclassification where jobs using a small, unpublished set of Google-provided training images ran with the Vertex AI Service Agent identity, giving training code far broader access than intended. Google fixed it on November 9, 2026 and no customer patch is needed, and no exploitation is known. Because the risk window is in the past, review Admin Activity logs for CreateCustomJob and service-agent changes to Model Registry before that date, verify model artifacts and aliases, and limit who holds aiplatform.customJobs.create.",
+      "source": "Phoenix Security",
+      "published": "2026-12-23",
+      "url": "https://phoenix.security/cve-2026-137925-vertex-ai-service-agent/"
+    },
+    {
+      "category": "appsec",
+      "title": "548 Linux kernel CVEs published in one day, led by a 14-year-old TUN memory read and an iSCSI target bug",
+      "cve": ["CVE-2026-146388", "CVE-2026-146391", "CVE-2026-157425", "CVE-2026-157519"],
+      "severity": "",
+      "summary": "The kernel CNA issued 548 CVEs in a single batch; the highlighted ones are a local kernel memory read in the TUN driver dating to Linux 3.6, a related TAP bug, an iSCSI target flaw present since 4.12 and a perf issue, none reported as exploited. Fixes are in 7.4, 7.3.10, 6.18.69, 6.12.123, 6.6.166 and 6.1.196, while 5.15 and 5.10 users depend on their distributor and Debian 12/13 kernels were still listed as open. Treat this as a vulnerability-management triage exercise: check distro advisories against running kernels and restrict iSCSI portal access to authorized hosts.",
+      "source": "The Hacker News",
+      "published": "2026-12-23",
+      "url": "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html"
+    }
+  ]
+}
