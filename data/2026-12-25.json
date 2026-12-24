@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-25",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Two Quantum CatDV Server zero-days used to create admin accounts land on CISA KEV with a December 26 deadline",
+      "cve": ["CVE-2026-156441", "CVE-2026-156442"],
+      "severity": "Critical 9.1",
+      "summary": "Quantum confirmed that a customer running CatDV Server 10.8.0 was breached through a missing-authentication flaw (CVE-2026-156441, CVSS 9.1) that lets anyone create users, admins included, chained with an authenticated SQL injection (CVE-2026-156442, CVSS 7.7); the attackers created admin accounts and wrote files through the reporting feature. CISA added both to KEV on December 23 and gave federal agencies until December 26. Upgrade to CatDV Server 10.8.1, keep the server offline until it is patched as Quantum advises, and review the user list for admin accounts you did not create.",
+      "source": "The Hacker News",
+      "published": "2026-12-24",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "Movable Type installer command injection and Data API leak exploited in the wild, Japan's JVN warns",
+      "cve": ["CVE-2026-125615", "CVE-2026-144980"],
+      "severity": "Critical 9.3 (CVSS v4)",
+      "summary": "JVN reports in-the-wild attacks on Six Apart Movable Type using an unauthenticated OS command injection in the mt-wizard.cgi installation wizard (CVE-2026-125615, CVSS v4 9.3) and an information leak through Data API list endpoints (CVE-2026-144980, CVSS v4 8.7). The command injection is fixed in 9.3.2, 9.0.12 and 8.8.8, and the Data API issue plus three related bugs in 9.3.3, 9.0.13 and 8.8.9 (including Advanced and AMI editions). Upgrade to the latest builds; until then delete mt-wizard.cgi, disable mt-data-api.cgi, and restrict mt.cgi and the Data API to trusted IP addresses. PowerCMS fixes are still pending.",
+      "source": "The Hacker News",
+      "published": "2026-12-24",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "PaperCut warns of targeted, AI-assisted multi-step attacks on internet-facing NG/MF servers ahead of a late-December fix",
+      "cve": [],
+      "severity": "",
+      "summary": "PaperCut says it is aware of targeted exploitation of internet-facing PaperCut NG/MF servers using complex, AI-generated multi-step attack chains, and has not yet published CVE details. Fixed releases 26.0.8 and 25.0.15 are scheduled for the end of December, and fixes will not be backported to version 24 or earlier; Hive, Pocket, Mobility Print and Print Deploy are not affected. Take exposed servers off the internet until patched, hunt for unknown admin accounts, unexpected plugins in server/lib-ext, tampered server.log files and outbound connections to unfamiliar IPs, and plan the move off version 24 or older.",
+      "source": "The Hacker News",
+      "published": "2026-12-24",
+      "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "Unpatched SMB flaw lets attackers defeat signing on Windows 11 and Server 2022/2025; Microsoft offers workarounds",
+      "cve": ["CVE-2026-126983"],
+      "severity": "High 7.4",
+      "summary": "Microsoft advisory ADV260003 describes a publicly disclosed SMB signing bypass (CVE-2026-126983, CVSS 7.4; Samba rates it 8.1) affecting Windows 11 23H2 through 26H2 and Windows Server 2022 and 2025; no Windows patch exists yet and Microsoft reports no exploitation. Samba fixed the same issue in 4.25.3, 4.24.10 and 4.23.14. Until the Windows update ships, require SMB encryption, drop AES-GMAC from the signing algorithm order (not on RDMA systems), or disable SMB Multichannel, and keep TCP 445 limited to trusted segments.",
+      "source": "The Hacker News",
+      "published": "2026-12-24",
+      "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Card-skimming crew seeded loaders into 300+ payment pages through tampered third-party scripts and jsDelivr-hosted code",
+      "cve": [],
+      "severity": "",
+      "summary": "Researchers at Guardio, Sansec and Report URI link a still-active skimming operation (PartyLine, tracked by Sansec as QuickFetch) to more than 300 checkout pages in eight countries, including tax and social security portals, by tampering with shared third-party scripts such as an ArrowPOS ordering script served from d1a1ru1oi5ki3f.cloudfront[.]net and the UserWay accessibility widget. Its loaders were requested more than a million times in 30 days via GitHub and jsDelivr, and the small stealer exfiltrates over a WebRTC data channel. Review every third-party script on payment pages, pin and verify dependencies with integrity checks, tighten CSP, and watch for unexpected WebRTC connections.",
+      "source": "The Hacker News",
+      "published": "2026-12-24",
+      "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Stolen GitHub Actions secrets used to push Windows malware into release assets of dozens of repos and the pyxcp PyPI package",
+      "cve": [],
+      "severity": "",
+      "summary": "Socket tracked waves since late November in which attackers committed malicious workflows to 24 repositories, then published releases carrying a Windows executable, with 49 of 52 examined repositories hosting it; on December 9 the same campaign shipped pyxcp 0.31.1 and 0.31.2 to PyPI with a hidden launcher, and both versions have since been removed. The initial access vector is unknown and the activity is described as ongoing. Pin pyxcp to 0.31.0 or a clean later release, hunt for /tmp/pyxcp-tcg.bin and traffic to dl[.]deployreport[.]io on port 8897, rotate Actions secrets, compare release assets with real build output, and review cloud federated-identity trusts tied to your workflows.",
+      "source": "GBHackers",
+      "published": "2026-12-24",
+      "url": "https://gbhackers.com/github-actions-secrets/"
+    },
+    {
+      "category": "appsec",
+      "title": "W3C breached through a Nu HTML Checker code-execution bug, then 32 hours of lateral movement with stolen SSH keys",
+      "cve": [],
+      "severity": "",
+      "summary": "The World Wide Web Consortium says an attacker ran commands through its Nu HTML Checker using malicious Schematron schemas on December 19-20, then moved laterally for about 32 hours with compromised SSH keys and passwords, potentially exposing member records, staff email, restricted board documents and internal databases; W3C says published standards were not altered. It has reset all account passwords, revoked credentials and is rebuilding servers. Anyone self-hosting the Nu validator should update it, avoid processing untrusted schemas, and isolate such services from credential-bearing hosts.",
+      "source": "SC Media",
+      "published": "2026-12-24",
+      "url": "https://scworld.com/brief/world-wide-web-consortium-discloses-security-breach-following-remote-code-execution-attack"
+    },
+    {
+      "category": "ai",
+      "title": "40+ Hugging Face repositories served as an attacker's test lab for poisoned pickles, SSRF probes and malformed SafeTensors aimed at AI pipelines",
+      "cve": [],
+      "severity": "",
+      "summary": "JFrog found more than 40 repositories across two Hugging Face accounts holding six payload types, including malicious pickle files, malformed SafeTensors and SSRF probes for AWS/GCP metadata and internal services such as Redis, Consul, Prometheus, Nomad and ComfyUI, with webhook[.]site as the collector; LoRA-themed repos suggest fal.ai's ingestion pipeline was the target. JFrog could not confirm a successful compromise. Teams that pull models or LoRAs from public hubs should load only safe formats, scan artifacts before ingestion, and block model-loading workers from reaching cloud metadata endpoints and internal ports.",
+      "source": "The Hacker News",
+      "published": "2026-12-24",
+      "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html"
+    },
+    {
+      "category": "ai",
+      "title": "Odysseus open-source AI agent can be hijacked by prompt injection in RSS feeds, calendar invites and notes; fix only in a dev build",
+      "cve": [],
+      "severity": "",
+      "summary": "An Endor Labs audit found that the Odysseus personal AI agent will act on instructions planted in content it ingests, such as RSS feeds, calendar invites and notes, and that a shared document opened in its built-in editor could run JavaScript in the user's browser. The fix is in development build 1.0.4-dev.s1, with no stable release yet, and no in-the-wild exploitation is reported. Users should move to the patched build or restrict scheduled tasks and shared-document handling, especially check-ins that read RSS, calendars or MCP sources.",
+      "source": "Mezha",
+      "published": "2026-12-23",
+      "url": "https://mezha.net/eng/news/mezha-a092f2489724850b94b6137e_pewdiepie-s_odysseus_ai"
+    }
+  ]
+}
