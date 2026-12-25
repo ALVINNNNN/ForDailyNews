@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-26",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "DarkSword and Coruna iOS exploit kits planted on nine news sites to rob visitors on iOS 18.7.2 and older",
+      "cve": [],
+      "severity": "Exploited in the wild",
+      "summary": "Attackers injected script into news sites in the UAE, Turkey, Argentina, Venezuela, Nigeria and Georgia that fingerprints visiting iPhones and serves the DarkSword exploit chain to iOS 18.4.0-18.6.2, 18.7.0-18.7.2 and 18.1.1, stealing saved passwords, messages and crypto wallets; iOS 26 and later receive nothing. The Khaleej Times injection ran from Nov 28 to Dec 10, and the exploit server was still up on Dec 22. Apple has already fixed the underlying bugs, so get every managed iPhone off iOS 18.7.2 or earlier and push Lockdown Mode for high-risk staff; site owners should check templates and plugins for third-party loader code and rotate admin credentials.",
+      "source": "The Hacker News",
+      "published": "2026-12-23",
+      "url": "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "Update: a third Movable Type flaw, unauthenticated Perl code execution, is now exploited and not yet on KEV",
+      "cve": [
+        "CVE-2026-139968",
+        "CVE-2026-125615",
+        "CVE-2026-144980"
+      ],
+      "severity": "Critical 9.3",
+      "summary": "Six Apart updated its advisory on Dec 24 to say CVE-2026-139968, a code injection bug that lets an unauthenticated attacker run arbitrary Perl, is being exploited alongside the two flaws CISA already lists (the installer command injection and the Data API leak, whose federal deadline is today). All three are fixed by Movable Type 9.3.3, 9.0.13 and 8.8.9 and Premium 9.3.3, 9.0.13 and 2.21. Upgrade now, including end-of-life installs, and look for unexpected requests to mt-wizard.cgi and mt-data-api.cgi as signs of compromise.",
+      "source": "SecurityWeek",
+      "published": "2026-12-24",
+      "url": "https://securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks"
+    },
+    {
+      "category": "appsec",
+      "title": "AdalFlow LLM library hijacked on PyPI: versions 1.1.5 to 1.1.13 run a credential stealer on import and persist after uninstall",
+      "cve": [],
+      "severity": "Malicious package",
+      "summary": "Nine malicious adalflow releases were pushed to PyPI in under two hours on Dec 24 (21:48-23:36 UTC), pulling a second stage from attacker infrastructure (holy-band-7e3d.absolutelynotmalwaresite[.]workers[.]dev, actlynotmalwaresite[.]ddns[.]net) and helper packages adalflow-runtime and adalflow-common. Importing the library harvests environment variables, cloud, Git, SSH, registry, browser and wallet secrets, opens a remote shell, and installs persistence via a .pth file, a crontab entry and, as root, a fake dbus-session-helper systemd service and PAM hook. PyPI pulled all three packages around midnight UTC on Dec 25. Treat any host or CI runner that imported those versions as compromised: remove persistence before running Python again, rebuild, rotate every reachable secret from a clean machine, and pin adalflow==1.1.4.",
+      "source": "StepSecurity",
+      "published": "2026-12-24",
+      "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack"
+    },
+    {
+      "category": "zero-day",
+      "title": "Researchers turn the patched iOS certificate bug into a no-tap AirDrop attack that opens a PDF on a 'Contacts Only' iPhone",
+      "cve": [
+        "CVE-2026-114015"
+      ],
+      "severity": "High 8.1",
+      "summary": "Calif showed that a flaw in Apple's build of BoringSSL, fixed in iOS 27.3.1 and iOS/iPadOS 18.7.13 this week, lets a nearby attacker pass AirDrop's identity check and have a file auto-accepted and opened; it withheld three follow-on exploits it says led to device takeover in testing. There are no reports of in-the-wild use, but a stolen AirDrop key or validation record is not invalidated by the update. Update every device on the same Apple Account, set AirDrop to Receiving Off on devices that cannot be patched, and decline unexpected AirDrop requests even from known names.",
+      "source": "The Hacker News",
+      "published": "2026-12-25",
+      "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html"
+    },
+    {
+      "category": "ai",
+      "title": "AWS Serverless MCP Server template injection lets poisoned agent input create IAM roles in your AWS account",
+      "cve": [
+        "CVE-2026-155803"
+      ],
+      "severity": "High 8.4 (CVSS 4.0)",
+      "summary": "Before 0.2.5, the awslabs.aws-serverless-mcp-server web app deployment tool wrote request values straight into the generated deployment template, so content the agent processes (prompt injection) could add resources such as IAM roles or alter the site's CloudFront Function. It only bites when the server runs with --allow-write, which the README recommends; no exploitation is reported. Upgrade to 0.2.5 or drop --allow-write, then review CloudFormation stacks the tool already deployed for unexpected IAM roles, since upgrading does not undo them.",
+      "source": "SecurityOnline",
+      "published": "2026-12-21",
+      "url": "https://securityonline.info/cve-watchtower/cve-2026-155803/"
+    }
+  ]
+}
