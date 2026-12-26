@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-27",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Forgejo Actions flaw exploited against Codeberg lets signed-in users run workflows that read repository secrets; fixed in 17.0.5 and 15.0.15",
+      "cve": ["CVE-2026-159194", "CVE-2026-159196", "CVE-2026-159197"],
+      "severity": "Critical 9.9, exploited",
+      "summary": "A pull request in Forgejo could name an unexpected Git reference as its base, which let an attacker-supplied pull_request_target workflow run with access to the target repository's secrets; a Forgejo contributor used it against the Forgejo organisation on Codeberg on December 22, and Codeberg switched Actions off while a fix was built. Forgejo 15.0.15 (LTS) and 17.0.5 shipped on December 23 with the fix plus three lower-severity bugs; 15.0.14 and 17.0.4 are still vulnerable, and the bug is not on CISA KEV. Self-hosters should upgrade, or set ENABLED=false under [actions] until they can, then rotate Actions secrets and review pull_request_target runs and PRs whose base is not a normal branch since early December.",
+      "source": "Forethreat",
+      "published": "2026-12-23",
+      "url": "https://forethreat.com/news/forgejo-cve-2026-159194-pull-request-workflow-secrets-exploited/"
+    },
+    {
+      "category": "zero-day",
+      "title": "Hijacked university firewall used to scan 351,000+ WordPress sites for file-upload plugin bugs and drop web shells",
+      "cve": ["CVE-2026-5718", "CVE-2026-15748", "CVE-2026-0740"],
+      "severity": "Exploited in the wild",
+      "summary": "Censys found an attacker running a WordPress exploitation toolkit from an Indonesian university's OPNsense firewall (103.69.197[.]43 and 103.69.197[.]44) since December 22, scanning more than 351,000 sites for the Drag and Drop Multiple File Upload for Contact Form 7 bug and tens of thousands more for Forminator and File Manager, among 14 plugin flaws disclosed in 2026. Successful uploads planted an 'Alfa Team' web shell, reported back over Telegram, with confirmed shells on six sites; persistence tricks include spare shell copies, hourly re-uploads and an .htaccess that re-enables PHP in upload folders. Update or remove file-upload and form plugins, block PHP execution in wp-content/uploads, and hunt for unknown PHP files and modified .htaccess files.",
+      "source": "The Hacker News",
+      "published": "2026-12-25",
+      "url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Google finds a year-old root backdoor in Debian's anacron package that reached Debian unstable/testing, Kali and Ubuntu 26.10",
+      "cve": ["CVE-2026-159651"],
+      "severity": "Supply chain backdoor",
+      "summary": "A December 2025 packaging change to anacron 2.3-46 through 2.3-53 added hidden code that runs a 4 KB file from /tmp as root if its SHA-256 matches a hash buried Base64-encoded in an error message; the matching payload was never recovered, so nobody knows whether it was used. Google disclosed it privately to Debian on December 23, the code was reverted in 2.3-53.1, Ubuntu shipped 2.3-50ubuntu1.1 for 26.10 (USN-9926-1), and Kali pulled the fix on December 25; Debian 13 stable (2.3-43) is unaffected. Upgrade anacron on any rolling, testing or 26.10 system, check those hosts for compromise, and treat it as a reminder that distro packaging changes need the same review as upstream code.",
+      "source": "BleepingComputer",
+      "published": "2026-12-25",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+    },
+    {
+      "category": "ai",
+      "title": "Orlando Health takes systems offline and moves to paper after an attack it blames on the AI-driven ARTEX framework",
+      "cve": [],
+      "severity": "Active incident",
+      "summary": "The Florida hospital system took IT systems offline on December 20 and says it is fighting an intrusion using ARTEX, the open-source AI pentest framework the FBI warned about in November; emergency rooms stayed open on paper workflows, and by December 26 the attack was believed contained while systems are verified and all staff passwords reset. It has not said how the attackers got in or whether patient data was taken. ARTEX has now been linked to several breaches this month, so tighten exposed services, restrict inbound ports, rotate service-account and API credentials, and rehearse running clinical or core operations offline for days.",
+      "source": "BleepingComputer",
+      "published": "2026-12-26",
+      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/"
+    },
+    {
+      "category": "ai",
+      "title": "Quarkus MCP Server bugs let one client hijack another's notification stream or forge answers to sampling and elicitation requests; no fix yet",
+      "cve": ["CVE-2026-157950", "CVE-2026-157949"],
+      "severity": "High 8.8 (preliminary)",
+      "summary": "Red Hat lists two flaws in the Quarkus MCP Server used by Apicurio Registry 3: transient connection IDs are sequential and unchecked, so an authenticated user can attach to, alter or end another user's notification stream (CVE-2026-157950), and pending server-initiated requests sit in one shared map, so any connected client can answer a request meant for someone else while it is in flight (CVE-2026-157949). No patched release or erratum exists yet and there are no reports of exploitation. Keep MCP HTTP endpoints off untrusted networks and behind authentication, disable Apicurio's HTTP MCP mode if stdio is enough, and treat results of sampling or elicitation as untrusted input.",
+      "source": "Rescana",
+      "published": "2026-12-25",
+      "url": "https://www.rescana.com/post/quarkus-mcp-cve-2026-157950-cve-2026-157949-notification-stream-hijacking-response-forgery-restrict-access-now"
+    },
+    {
+      "category": "ai",
+      "title": "LiteLLM proxy SSRF in Gemini managed-agents routes lets any API key holder reach internal services",
+      "cve": ["CVE-2026-156181"],
+      "severity": "High 8.8",
+      "summary": "LiteLLM's /v1beta/agents routes for Gemini managed agents accept a caller-supplied provider endpoint without restriction, so anyone with a proxy API key can make the gateway send requests to internal hosts and read what comes back, including cloud metadata services. Affected are 1.87.0 before 1.108.25, 1.109.0 before 1.112.2 and the 1.113.0 pre-releases; fixes are 1.108.25, 1.112.2 and 1.113.0. Upgrade on your branch, treat proxy keys as network access rather than just model access, and block the gateway's egress to metadata endpoints and internal ranges it does not need.",
+      "source": "Mend.io Vulnerability Database",
+      "published": "2026-12-19",
+      "url": "https://www.mend.io/vulnerability-database/CVE-2026-156181/"
+    }
+  ]
+}
