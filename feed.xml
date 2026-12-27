@@ -6,7 +6,39 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 27 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>Adminer 6.3.4 fixes a pre-auth RCE with a public PoC, but the official Docker image still served a vulnerable build</title>
+      <link>https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html</link>
+      <guid isPermaLink="false">2026-12-28|https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html|Adminer 6.3.4 fixes a pre-auth RCE with a public PoC, but the official Docker image still served a vulnerable build</guid>
+      <pubDate>Mon, 28 Dec 2026 07:00:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[Critical 9.8 (maintainer)] Adminer releases up to 6.3.3 let an unauthenticated visitor run code as the web server user: the login form connects to an attacker-named database server before checking credentials, and a NUL byte in the database name lets an uploaded file be loaded by OpenSSL as a library on the PDO PostgreSQL path (GHSA-ppcf-545x-q33p). The advisory ships a working proof of concept, though no in-the-wild attacks were reported; 6.3.4 also fixes a dump-import SQL issue on MySQL/MariaDB (GHSA-g58q-jvwr-x3pg), and no fixed 5.x build was listed. Replace every copy of adminer.php with 6.3.4, verify the version inside running containers and recreate them since the Docker 'latest' tag lagged behind, restrict the login page at the network layer, and search access logs for db parameters containing %00. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Adoptium CI secrets dumped through bot-pushed workflows; leaked key signed an altered Temurin 17 marketplace listing</title>
+      <link>https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html</link>
+      <guid isPermaLink="false">2026-12-28|https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html|Adoptium CI secrets dumped through bot-pushed workflows; leaked key signed an altered Temurin 17 marketplace listing</guid>
+      <pubDate>Mon, 28 Dec 2026 06:59:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>Workflows pushed through Adoptium's bot accounts printed CI secrets into public logs across 11 repositories, and the leaked marketplace signing key was used to sign a Temurin 17 (17.0.21.1+2, Linux x64) listing with a changed download URL for about four minutes before it was reverted; a commit claiming an 'authorized pentest' has not been confirmed. Researchers found no altered release files, Adoptium has rotated secrets and taken its download API offline, and setup-java jobs may fail until it returns. Verify the SHA-256 and GPG signature of any Temurin download from that day, search DNS and CI logs for 93ymtz.dnslog[.]cn and block *.dnslog[.]cn on runners, keep gpgcheck on for rpm repos, consider pausing apt installs from packages.adoptium.net until the repository review is done, and pin container images by pre-incident digest. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Three wolfSSL client-certificate authentication bypasses patched without CVEs; full fix needs 5.9.6</title>
+      <link>https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html</link>
+      <guid isPermaLink="false">2026-12-28|https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html|Three wolfSSL client-certificate authentication bypasses patched without CVEs; full fix needs 5.9.6</guid>
+      <pubDate>Mon, 28 Dec 2026 06:58:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[9.1 (researcher-proposed)] A researcher showed three ways to defeat mutual-TLS client authentication in wolfSSL, tested with nginx and ssl_verify_client on: a client-supplied CA stayed trusted after a failed handshake (4.2.0-5.9.4), the server's own chain certificates were accepted as client issuers (3.11.0-5.9.2), and resumed TLS 1.3 sessions accepted a client identity without proof of key possession (5.2.0-5.9.2). None has a CVE, so scanners will not flag them, and no attacks have been reported. Inventory services that verify client certificates with wolfSSL, upgrade to 5.9.6 (5.9.4 still has the trust flaw), rebuild statically linked binaries and images, and restart services so old workers exit. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Update: WebRTC card skimmer ran on Supré's checkout for six weeks, exposing 32,000+ customers</title>
+      <link>https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html</link>
+      <guid isPermaLink="false">2026-12-28|https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html|Update: WebRTC card skimmer ran on Supré's checkout for six weeks, exposing 32,000+ customers</guid>
+      <pubDate>Mon, 28 Dec 2026 06:57:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>Australian retailer Supré says card data of more than 32,000 customers may have been taken by a skimmer on its checkout page from November 10 to December 24, attributed by researchers to the KghRtc/QuickFetch operation that pulls its stealer over a WebRTC data channel and shows a fake 'card declined' message before handing off to the real payment form. Electrolux's Australian shops were also hit by a related WebRTC skimmer and disabled online payments. Audit third-party scripts, tag-manager containers and CDN-hosted code on payment pages, enforce subresource integrity and a strict CSP, and alert on unexpected WebRTC or WebSocket traffic from checkout. (Source: The Hacker News)</description>
+    </item>
     <item>
       <title>Forgejo Actions flaw exploited against Codeberg lets signed-in users run workflows that read repository secrets; fixed in 17.0.5 and 15.0.15</title>
       <link>https://forethreat.com/news/forgejo-cve-2026-159194-pull-request-workflow-secrets-exploited/</link>
@@ -686,54 +718,6 @@
       <pubDate>Tue, 15 Dec 2026 06:55:00 +0800</pubDate>
       <category>AppSec</category>
       <description>[Critical · CVE-2026-65320] The TAR extraction helper in fastcore.xtras lets a crafted archive write files outside the target folder, which can lead to file tampering or code execution; a public exploit has existed since September. NVD lists versions up to 2.2.44, but the researcher says the same code ships in every later release including 2.3.20, and the maintainer has not acted. fastcore sees about 19 million monthly downloads, mostly as a dependency of fast.ai, ghapi and notebook environments such as Colab and Kaggle. Do not pass untrusted TAR files to fastcore, use extraction code that enforces directory boundaries, and consider Python 3.14+, whose stricter default TAR filter blunts the bug. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>Incus 7.7.0 fixes two 9.9-rated cluster flaws; a public PoC exists for the header-spoofing one</title>
-      <link>https://cvebrief.com/cve/cve-2026-150683/</link>
-      <guid isPermaLink="false">2026-12-14|https://cvebrief.com/cve/cve-2026-150683/|Incus 7.7.0 fixes two 9.9-rated cluster flaws; a public PoC exists for the header-spoofing one</guid>
-      <pubDate>Mon, 14 Dec 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 9.9 · CVE-2026-150683 · CVE-2026-150684] Incus releases before 7.7.0 let a client holding a restricted TLS certificate pose as an administrator by sending forged X-Incus-forwarded headers on cluster requests, which can hand over the whole cluster (CVE-2026-150683); a public proof-of-concept is reported on GitHub. A companion bug (CVE-2026-150684) lets restricted clients issued by a trusted CA escape their restrictions when core.trust_ca_certificates is enabled. Both were published December 12 and are fixed in 7.7.0, which also patches several lower-rated Incus issues. Upgrade clustered and CA-trust deployments first, and review which restricted certificates can reach the API. (Source: CVE Brief)</description>
-    </item>
-    <item>
-      <title>Mops Stealer campaign copies ~/.claude, .codex and .gemini folders from developer machines</title>
-      <link>https://www.stepsecurity.io/blog/mops-stealer-detection-claude-developer-machines</link>
-      <guid isPermaLink="false">2026-12-14|https://www.stepsecurity.io/blog/mops-stealer-detection-claude-developer-machines|Mops Stealer campaign copies ~/.claude, .codex and .gemini folders from developer machines</guid>
-      <pubDate>Mon, 14 Dec 2026 06:59:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>Socket mapped more than 3,500 malicious GitHub repositories across 350+ long-dormant accounts that pushed game-cheat, cracked-software and 'local AI tool' lures to a Rust loader for Mops Stealer. StepSecurity found the stealer plugin grabs entire AI coding-assistant config folders (including stored Claude Code credentials) and that the same family spread through trojanized agent skills. GitHub removed many accounts, but copies and forks lingered. Defenders should block outbound TCP 406, 408 and 1488, watch DNS for (lav|ini){6}.duckdns[.]org names and traffic to 192.162.199[.]167, audit installed agent skills, and on any hit reimage and rotate AI provider keys, GitHub tokens and sessions. (Source: StepSecurity)</description>
-    </item>
-    <item>
-      <title>Docker socket-proxy bypass let restricted clients mount host directories via unversioned API paths</title>
-      <link>https://cvebrief.com/cve/cve-2026-150514/</link>
-      <guid isPermaLink="false">2026-12-14|https://cvebrief.com/cve/cve-2026-150514/|Docker socket-proxy bypass let restricted clients mount host directories via unversioned API paths</guid>
-      <pubDate>Mon, 14 Dec 2026 06:58:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[Critical 9.6 · CVE-2026-150514] wollomatic socket-proxy, used to put a filtered Docker API in front of containers like Traefik or Watchtower, did not apply its bind-mount restrictions to Docker API requests sent without a version prefix. A client that should have been limited by -allowbindmountfrom could mount and modify arbitrary host directories. Versions 1.8.0 up to 1.13.0 are affected; update to 1.13.0 and treat any container with socket-proxy access as able to reach the host until you do. (Source: CVE Brief)</description>
-    </item>
-    <item>
-      <title>GitHub bug bounty payouts near $1M as AI-assisted reports double submissions</title>
-      <link>https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/</link>
-      <guid isPermaLink="false">2026-12-14|https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/|GitHub bug bounty payouts near $1M as AI-assisted reports double submissions</guid>
-      <pubDate>Mon, 14 Dec 2026 06:57:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[CVE-2026-3854] GitHub paid $967,280 in bounties from January through November 2026, up from about $756,000 for all of 2025, on 4,100 submissions, more than twice last year's volume, a rise partly credited to researchers using AI. The largest single award was $100,000 to Wiz for CVE-2026-3854, a critical RCE in the pipeline that handles git pushes on github.com and Enterprise Cloud and Server. To manage the flood, GitHub now requires a working proof of concept, has moved to fixed public payouts, and made its invite-only VIP tier permanent. AppSec teams running their own programs should expect similar AI-driven volume and set validation rules early. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>Letta's default compose file exposes a Postgres superuser with default credentials; no fixed release yet</title>
-      <link>https://cvebrief.com/cve/cve-2026-150649/</link>
-      <guid isPermaLink="false">2026-12-14|https://cvebrief.com/cve/cve-2026-150649/|Letta's default compose file exposes a Postgres superuser with default credentials; no fixed release yet</guid>
-      <pubDate>Mon, 14 Dec 2026 06:56:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>[Critical 9.8 · CVE-2026-150649] A new CVE published December 12 says the stock Letta agent-server deployment (through 0.16.8) runs its bundled PostgreSQL as a superuser with default credentials reachable from the host network, alongside an API that is unauthenticated unless security is turned on, giving attackers code execution and access to all agent data. It builds on the earlier CVE-2026-77936 for the unauthenticated REST API, and a public PoC repository is reported. No patched version is listed, so set LETTA_SERVER_SECURE=true, change the database credentials, and firewall ports 8283 and 5432 on any self-hosted Letta instance. (Source: CVE Brief)</description>
-    </item>
-    <item>
-      <title>Tracebit slows offensive AI agents by baiting them with video games guarding canary keys</title>
-      <link>https://www.helpnetsecurity.com/2026/12/11/ai-agents-video-games-distractions/</link>
-      <guid isPermaLink="false">2026-12-14|https://www.helpnetsecurity.com/2026/12/11/ai-agents-video-games-distractions/|Tracebit slows offensive AI agents by baiting them with video games guarding canary keys</guid>
-      <pubDate>Mon, 14 Dec 2026 06:55:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>Tracebit ran seven frontier-model attack agents against a deliberately weak AWS account seeded with games such as Tetris and NetHack that promised a higher-privilege key, which was really a canary credential. Compared with game-free runs, agents completed 21% fewer objectives, ran 2.7 times longer and roughly doubled their reported spend; several tampered with the game code and tripped the canary, though most still hit at least one objective. The takeaway for defenders is to use such lures as detection tripwires and response time, not as a barrier, and to expect agents to script or bypass them. (Source: Help Net Security)</description>
     </item>
   </channel>
 </rss>

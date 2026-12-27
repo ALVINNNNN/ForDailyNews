@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-28",
+  "items": [
+    {
+      "category": "appsec",
+      "title": "Adminer 6.3.4 fixes a pre-auth RCE with a public PoC, but the official Docker image still served a vulnerable build",
+      "cve": [],
+      "severity": "Critical 9.8 (maintainer)",
+      "summary": "Adminer releases up to 6.3.3 let an unauthenticated visitor run code as the web server user: the login form connects to an attacker-named database server before checking credentials, and a NUL byte in the database name lets an uploaded file be loaded by OpenSSL as a library on the PDO PostgreSQL path (GHSA-ppcf-545x-q33p). The advisory ships a working proof of concept, though no in-the-wild attacks were reported; 6.3.4 also fixes a dump-import SQL issue on MySQL/MariaDB (GHSA-g58q-jvwr-x3pg), and no fixed 5.x build was listed. Replace every copy of adminer.php with 6.3.4, verify the version inside running containers and recreate them since the Docker 'latest' tag lagged behind, restrict the login page at the network layer, and search access logs for db parameters containing %00.",
+      "source": "The Hacker News",
+      "published": "2026-12-25",
+      "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Adoptium CI secrets dumped through bot-pushed workflows; leaked key signed an altered Temurin 17 marketplace listing",
+      "cve": [],
+      "severity": "",
+      "summary": "Workflows pushed through Adoptium's bot accounts printed CI secrets into public logs across 11 repositories, and the leaked marketplace signing key was used to sign a Temurin 17 (17.0.21.1+2, Linux x64) listing with a changed download URL for about four minutes before it was reverted; a commit claiming an 'authorized pentest' has not been confirmed. Researchers found no altered release files, Adoptium has rotated secrets and taken its download API offline, and setup-java jobs may fail until it returns. Verify the SHA-256 and GPG signature of any Temurin download from that day, search DNS and CI logs for 93ymtz.dnslog[.]cn and block *.dnslog[.]cn on runners, keep gpgcheck on for rpm repos, consider pausing apt installs from packages.adoptium.net until the repository review is done, and pin container images by pre-incident digest.",
+      "source": "The Hacker News",
+      "published": "2026-12-25",
+      "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Three wolfSSL client-certificate authentication bypasses patched without CVEs; full fix needs 5.9.6",
+      "cve": [],
+      "severity": "9.1 (researcher-proposed)",
+      "summary": "A researcher showed three ways to defeat mutual-TLS client authentication in wolfSSL, tested with nginx and ssl_verify_client on: a client-supplied CA stayed trusted after a failed handshake (4.2.0-5.9.4), the server's own chain certificates were accepted as client issuers (3.11.0-5.9.2), and resumed TLS 1.3 sessions accepted a client identity without proof of key possession (5.2.0-5.9.2). None has a CVE, so scanners will not flag them, and no attacks have been reported. Inventory services that verify client certificates with wolfSSL, upgrade to 5.9.6 (5.9.4 still has the trust flaw), rebuild statically linked binaries and images, and restart services so old workers exit.",
+      "source": "The Hacker News",
+      "published": "2026-12-25",
+      "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Update: WebRTC card skimmer ran on Supré's checkout for six weeks, exposing 32,000+ customers",
+      "cve": [],
+      "severity": "",
+      "summary": "Australian retailer Supré says card data of more than 32,000 customers may have been taken by a skimmer on its checkout page from November 10 to December 24, attributed by researchers to the KghRtc/QuickFetch operation that pulls its stealer over a WebRTC data channel and shows a fake 'card declined' message before handing off to the real payment form. Electrolux's Australian shops were also hit by a related WebRTC skimmer and disabled online payments. Audit third-party scripts, tag-manager containers and CDN-hosted code on payment pages, enforce subresource integrity and a strict CSP, and alert on unexpected WebRTC or WebSocket traffic from checkout.",
+      "source": "The Hacker News",
+      "published": "2026-12-26",
+      "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html"
+    }
+  ]
+}
