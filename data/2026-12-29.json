@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-29",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Systancia CyberElements Gate and Cleanroom flaw chain exploited for unauthenticated RCE and root; patches only on the customer portal",
+      "cve": ["CVE-2026-145722", "CVE-2026-145723"],
+      "severity": "Critical 9.3 (CVSS v4)",
+      "summary": "CVE-2026-145722 is an unauthenticated local file inclusion bug that gives remote code execution as the zope account on CyberElements Gate (formerly IPdiva) through 8.9.1 and Cleanroom through 4.6.1, and CVE-2026-145723 (CVSS v4 8.5) escalates that foothold to root. Orange Cyberdefense confirms the RCE is being exploited; exploitation of the privilege escalation is reported but not independently confirmed. Systancia shipped patches on December 28 through its customer portal without publishing fixed version numbers, so do not assume the latest listed builds are safe. Patch internet-facing mediation servers first, verify the patch is actually installed, and hunt for unexpected processes and privilege changes on those hosts.",
+      "source": "Mallory",
+      "published": "2026-12-28",
+      "url": "https://mallory.ai/stories/01a2bd9d-4804-7d53-980b-6b3cc05d43bb"
+    },
+    {
+      "category": "zero-day",
+      "title": "No-login HaloPSA exploit chain 'Halo2Shell' goes public; Halo pulls its entire hosted PSA platform offline while it ships a fix",
+      "cve": [],
+      "severity": "",
+      "summary": "Researcher Sean Bales published Halo2Shell, an unauthenticated exploit chain against self-hosted HaloPSA (tested on 2.250.112), and no CVE has been assigned yet. Halo took all hosted instances offline at 22:37 UTC on December 27 while a beta fix was prepared, with a stable release to follow; affected self-hosted versions have not been published, and Huntress and Halo had seen no exploitation as of the report. Self-hosted operators should block POST requests to /api/tickets and /api/kbarticle/vote at a WAF or take the server offline, preserve IIS, application and database logs, and look for unknown admin API applications, unexpected admin password resets and wkhtmltoimage child processes before patching.",
+      "source": "The Hacker News",
+      "published": "2026-12-28",
+      "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "Apache Syncope connector-test RCE was abused through a public demo instance to reach Apache infrastructure",
+      "cve": ["CVE-2026-149407"],
+      "severity": "High 7.2",
+      "summary": "CVE-2026-149407 lets a Syncope administrator who can create or edit connectors run OS commands as the Syncope Core process by testing an unsaved configuration that uses the ConnId CMD bundle; it affects 3.0.0 through 3.0.16, 4.0.0 through 4.0.9 and 4.1.0 through 4.1.4. Check Point's weekly report says it was exploited through a public demo instance to reach Apache internal systems, backups and credentials, which shows why the admin-only precondition is weak on exposed or default-credential deployments. Upgrade to 4.1.5 or 4.2.0, which drop the bundle, then confirm the CMD connector JAR is gone from the bundles directory on every Core node and restart them.",
+      "source": "Check Point Research",
+      "published": "2026-12-28",
+      "url": "https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/"
+    },
+    {
+      "category": "zero-day",
+      "title": "Update: PaperCut NG/MF fixes 26.0.8 and 25.0.15 scheduled for December 28 23:00 UTC; exploit chains were found and reproduced by Anthropic's researchers",
+      "cve": [],
+      "severity": "",
+      "summary": "PaperCut says the multi-step chains used in targeted, AI-assisted attacks on internet-facing NG/MF servers were investigated and reproduced by Anthropic's security researchers, and that several CVEs will be published later. Fixes arrive as 26.0.8 and 25.0.15 through the in-product upgrade check, with nothing backported to version 24 or earlier, and PaperCut will not give anyone early access. Keep inbound internet access to these servers blocked until upgraded, check the published IoCs, and if a server looks compromised, secure the backups, then wipe and rebuild it from a backup taken before the suspicious activity.",
+      "source": "SecurityWeek",
+      "published": "2026-12-28",
+      "url": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/"
+    },
+    {
+      "category": "appsec",
+      "title": "Blackboard blames a single sign-on misconfiguration for the breach that took its LMS offline worldwide",
+      "cve": [],
+      "severity": "",
+      "summary": "Blackboard took its LMS offline on December 26 after unauthorized access to a limited number of customer environments, which it traces to an SSO configuration issue; restoration began on December 27 and was expected to finish within 24 to 36 hours. The company has rotated the compromised credentials and contacted affected institutions directly, but it has not said how many were hit or what data was exposed, and no group has claimed the attack. Institutions using Blackboard SSO should review their federation settings as service returns, require identity providers to sign both SAML responses and assertions, enforce MFA, and watch for phishing that exploits the outage.",
+      "source": "BleepingComputer",
+      "published": "2026-12-28",
+      "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage"
+    },
+    {
+      "category": "appsec",
+      "title": "IBM Security Verify Access and Verify Identity Access patch six critical bugs, including a 9.8 unauthenticated template-injection RCE",
+      "cve": ["CVE-2026-125351", "CVE-2026-17205", "CVE-2026-19495", "CVE-2026-16820", "CVE-2026-13261", "CVE-2026-16995"],
+      "severity": "Critical 9.8",
+      "summary": "IBM's December 21 bulletins fix an unauthenticated template-engine injection that runs OS commands (CVE-2026-125351, 9.8), a 9.8 authentication bypass through improper certificate validation, token forgery and user-impersonation bugs rated 9.1, and a 9.0 Java deserialization RCE. Affected builds are Security Verify Access 10.0 through 10.0.9.4 IF1 and Verify Identity Access 11.0 through 11.0.3.2 IF1, on both appliance and container. No public exploits or KEV listings yet, and IBM offers no workarounds. Upgrade to 10.0.9.5 or 11.0.4, starting with the primary cluster master. Until then, restrict the management interface and federation endpoints to trusted networks. If logs show suspicious activity, rotate signing keys and client secrets.",
+      "source": "Rescana",
+      "published": "2026-12-23",
+      "url": "https://www.rescana.com/post/ibm-security-verify-access-cve-2026-125351-cve-2026-17205-rce-auth-bypass-patch-now"
+    },
+    {
+      "category": "ai",
+      "title": "Mistral tells Vibe users to rotate secrets after an intruder reached coding-agent sandboxes in early November",
+      "cve": [],
+      "severity": "",
+      "summary": "Mistral began notifying customers on December 24 that an unidentified attacker accessed a limited number of Vibe Code and Vibe Work sandboxes in early November. Only sandboxes created on November 3 or 4 and still active during the intrusion were reachable. Exposed data may include GitHub source code, uploaded files, session history and any API keys or tokens stored in the sandbox. Mistral says it contained the access within hours, revoked the stolen credentials and shut the sandboxes down, but it has not said how many users were affected or how the attacker got in. Affected users should revoke every secret that was in a Vibe sandbox, because deleting the sandbox does not invalidate them, and remove Vibe's GitHub access if it is not needed. GitHub keeps Git events in the audit log for only a short time, so check for clones and pushes from November 3 onward in any logs you exported.",
+      "source": "Dark Web Informer",
+      "published": "2026-12-28",
+      "url": "https://darkwebinformer.com/mistral-ai-breach-exposes-vibe-sandboxes-and-customer-secrets"
+    }
+  ]
+}

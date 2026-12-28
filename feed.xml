@@ -6,7 +6,63 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>Systancia CyberElements Gate and Cleanroom flaw chain exploited for unauthenticated RCE and root; patches only on the customer portal</title>
+      <link>https://mallory.ai/stories/01a2bd9d-4804-7d53-980b-6b3cc05d43bb</link>
+      <guid isPermaLink="false">2026-12-29|https://mallory.ai/stories/01a2bd9d-4804-7d53-980b-6b3cc05d43bb|Systancia CyberElements Gate and Cleanroom flaw chain exploited for unauthenticated RCE and root; patches only on the customer portal</guid>
+      <pubDate>Tue, 29 Dec 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.3 (CVSS v4) · CVE-2026-145722 · CVE-2026-145723] CVE-2026-145722 is an unauthenticated local file inclusion bug that gives remote code execution as the zope account on CyberElements Gate (formerly IPdiva) through 8.9.1 and Cleanroom through 4.6.1, and CVE-2026-145723 (CVSS v4 8.5) escalates that foothold to root. Orange Cyberdefense confirms the RCE is being exploited; exploitation of the privilege escalation is reported but not independently confirmed. Systancia shipped patches on December 28 through its customer portal without publishing fixed version numbers, so do not assume the latest listed builds are safe. Patch internet-facing mediation servers first, verify the patch is actually installed, and hunt for unexpected processes and privilege changes on those hosts. (Source: Mallory)</description>
+    </item>
+    <item>
+      <title>No-login HaloPSA exploit chain 'Halo2Shell' goes public; Halo pulls its entire hosted PSA platform offline while it ships a fix</title>
+      <link>https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html</link>
+      <guid isPermaLink="false">2026-12-29|https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html|No-login HaloPSA exploit chain 'Halo2Shell' goes public; Halo pulls its entire hosted PSA platform offline while it ships a fix</guid>
+      <pubDate>Tue, 29 Dec 2026 06:59:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>Researcher Sean Bales published Halo2Shell, an unauthenticated exploit chain against self-hosted HaloPSA (tested on 2.250.112), and no CVE has been assigned yet. Halo took all hosted instances offline at 22:37 UTC on December 27 while a beta fix was prepared, with a stable release to follow; affected self-hosted versions have not been published, and Huntress and Halo had seen no exploitation as of the report. Self-hosted operators should block POST requests to /api/tickets and /api/kbarticle/vote at a WAF or take the server offline, preserve IIS, application and database logs, and look for unknown admin API applications, unexpected admin password resets and wkhtmltoimage child processes before patching. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Apache Syncope connector-test RCE was abused through a public demo instance to reach Apache infrastructure</title>
+      <link>https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/</link>
+      <guid isPermaLink="false">2026-12-29|https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/|Apache Syncope connector-test RCE was abused through a public demo instance to reach Apache infrastructure</guid>
+      <pubDate>Tue, 29 Dec 2026 06:58:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[High 7.2 · CVE-2026-149407] CVE-2026-149407 lets a Syncope administrator who can create or edit connectors run OS commands as the Syncope Core process by testing an unsaved configuration that uses the ConnId CMD bundle; it affects 3.0.0 through 3.0.16, 4.0.0 through 4.0.9 and 4.1.0 through 4.1.4. Check Point's weekly report says it was exploited through a public demo instance to reach Apache internal systems, backups and credentials, which shows why the admin-only precondition is weak on exposed or default-credential deployments. Upgrade to 4.1.5 or 4.2.0, which drop the bundle, then confirm the CMD connector JAR is gone from the bundles directory on every Core node and restart them. (Source: Check Point Research)</description>
+    </item>
+    <item>
+      <title>Update: PaperCut NG/MF fixes 26.0.8 and 25.0.15 scheduled for December 28 23:00 UTC; exploit chains were found and reproduced by Anthropic's researchers</title>
+      <link>https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/</link>
+      <guid isPermaLink="false">2026-12-29|https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/|Update: PaperCut NG/MF fixes 26.0.8 and 25.0.15 scheduled for December 28 23:00 UTC; exploit chains were found and reproduced by Anthropic's researchers</guid>
+      <pubDate>Tue, 29 Dec 2026 06:57:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>PaperCut says the multi-step chains used in targeted, AI-assisted attacks on internet-facing NG/MF servers were investigated and reproduced by Anthropic's security researchers, and that several CVEs will be published later. Fixes arrive as 26.0.8 and 25.0.15 through the in-product upgrade check, with nothing backported to version 24 or earlier, and PaperCut will not give anyone early access. Keep inbound internet access to these servers blocked until upgraded, check the published IoCs, and if a server looks compromised, secure the backups, then wipe and rebuild it from a backup taken before the suspicious activity. (Source: SecurityWeek)</description>
+    </item>
+    <item>
+      <title>Blackboard blames a single sign-on misconfiguration for the breach that took its LMS offline worldwide</title>
+      <link>https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage</link>
+      <guid isPermaLink="false">2026-12-29|https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage|Blackboard blames a single sign-on misconfiguration for the breach that took its LMS offline worldwide</guid>
+      <pubDate>Tue, 29 Dec 2026 06:56:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>Blackboard took its LMS offline on December 26 after unauthorized access to a limited number of customer environments, which it traces to an SSO configuration issue; restoration began on December 27 and was expected to finish within 24 to 36 hours. The company has rotated the compromised credentials and contacted affected institutions directly, but it has not said how many were hit or what data was exposed, and no group has claimed the attack. Institutions using Blackboard SSO should review their federation settings as service returns, require identity providers to sign both SAML responses and assertions, enforce MFA, and watch for phishing that exploits the outage. (Source: BleepingComputer)</description>
+    </item>
+    <item>
+      <title>IBM Security Verify Access and Verify Identity Access patch six critical bugs, including a 9.8 unauthenticated template-injection RCE</title>
+      <link>https://www.rescana.com/post/ibm-security-verify-access-cve-2026-125351-cve-2026-17205-rce-auth-bypass-patch-now</link>
+      <guid isPermaLink="false">2026-12-29|https://www.rescana.com/post/ibm-security-verify-access-cve-2026-125351-cve-2026-17205-rce-auth-bypass-patch-now|IBM Security Verify Access and Verify Identity Access patch six critical bugs, including a 9.8 unauthenticated template-injection RCE</guid>
+      <pubDate>Tue, 29 Dec 2026 06:55:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[Critical 9.8 · CVE-2026-125351 · CVE-2026-17205 · CVE-2026-19495 · CVE-2026-16820 · CVE-2026-13261 · CVE-2026-16995] IBM's December 21 bulletins fix an unauthenticated template-engine injection that runs OS commands (CVE-2026-125351, 9.8), a 9.8 authentication bypass through improper certificate validation, token forgery and user-impersonation bugs rated 9.1, and a 9.0 Java deserialization RCE. Affected builds are Security Verify Access 10.0 through 10.0.9.4 IF1 and Verify Identity Access 11.0 through 11.0.3.2 IF1, on both appliance and container. No public exploits or KEV listings yet, and IBM offers no workarounds. Upgrade to 10.0.9.5 or 11.0.4, starting with the primary cluster master. Until then, restrict the management interface and federation endpoints to trusted networks. If logs show suspicious activity, rotate signing keys and client secrets. (Source: Rescana)</description>
+    </item>
+    <item>
+      <title>Mistral tells Vibe users to rotate secrets after an intruder reached coding-agent sandboxes in early November</title>
+      <link>https://darkwebinformer.com/mistral-ai-breach-exposes-vibe-sandboxes-and-customer-secrets</link>
+      <guid isPermaLink="false">2026-12-29|https://darkwebinformer.com/mistral-ai-breach-exposes-vibe-sandboxes-and-customer-secrets|Mistral tells Vibe users to rotate secrets after an intruder reached coding-agent sandboxes in early November</guid>
+      <pubDate>Tue, 29 Dec 2026 06:54:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>Mistral began notifying customers on December 24 that an unidentified attacker accessed a limited number of Vibe Code and Vibe Work sandboxes in early November. Only sandboxes created on November 3 or 4 and still active during the intrusion were reachable. Exposed data may include GitHub source code, uploaded files, session history and any API keys or tokens stored in the sandbox. Mistral says it contained the access within hours, revoked the stolen credentials and shut the sandboxes down, but it has not said how many users were affected or how the attacker got in. Affected users should revoke every secret that was in a Vibe sandbox, because deleting the sandbox does not invalidate them, and remove Vibe's GitHub access if it is not needed. GitHub keeps Git events in the audit log for only a short time, so check for clones and pushes from November 3 onward in any logs you exported. (Source: Dark Web Informer)</description>
+    </item>
     <item>
       <title>Adminer 6.3.4 fixes a pre-auth RCE with a public PoC, but the official Docker image still served a vulnerable build</title>
       <link>https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html</link>
@@ -670,54 +726,6 @@
       <pubDate>Wed, 16 Dec 2026 06:52:00 +0800</pubDate>
       <category>Zero-day / exploit</category>
       <description>An investigation rates it highly likely that US firm Kryptos Logic supplied exploits used by Intellexa's Predator spyware from at least 2021 into 2024. The company says it stopped working with Intellexa after US sanctions, and the researchers do not allege it built or sold spyware. For defenders it is a reminder that mobile zero-days flow through brokers, so keep high-risk users on the latest iOS and consider Lockdown Mode. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Update: NemesIIS attacks move to ransomware, and an AI attack framework backdoored 81 US government servers in 13 hours</title>
-      <link>https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/</link>
-      <guid isPermaLink="false">2026-12-15|https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/|Update: NemesIIS attacks move to ransomware, and an AI attack framework backdoored 81 US government servers in 13 hours</guid>
-      <pubDate>Tue, 15 Dec 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 9.8 · CVE-2026-142748] Exploitation of the ASP.NET NemesIIS flaw has escalated: Sophos and Huntress report Weaxor and .sorry ransomware chains (Weaxor on 22 servers at 21 organizations, .sorry on 27 servers at 25), and Huntress now counts at least 3,395 affected servers across about 3,066 organizations. Infrawatch says a Chinese-speaking actor most likely used the Artex agentic framework to plant web shells on 81 servers at 65 US government entities between December 9 and 10, gaining system-level control on 31. CISA has flagged the bug as used in ransomware. Patch and reboot internet-facing IIS/ASP.NET servers (a patch is not active until restart), treat even miner-only hits as ransomware precursors, hunt for web shells, and rotate ASP.NET machine keys and any cloud credentials the server held. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>Update: Vite dev-server exploits now plant a hidden /_sw_rpc backdoor that hunts Claude Code, Codex and Gemini CLI credentials</title>
-      <link>https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html</link>
-      <guid isPermaLink="false">2026-12-15|https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html|Update: Vite dev-server exploits now plant a hidden /_sw_rpc backdoor that hunts Claude Code, Codex and Gemini CLI credentials</guid>
-      <pubDate>Tue, 15 Dec 2026 06:59:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>[Critical 9.1 · CVE-2026-140097] Lupovis reports a new implant family for the exploited Vite flaw that adds a hidden /_sw_rpc POST endpoint to network-exposed dev servers; three versions appeared within seven hours on December 12, and 48 addresses in 20 countries carry it. After access it collects Claude Code, Codex, Antigravity and Gemini CLI credentials plus cloud, Kubernetes and .env secrets, escalates via passwordless sudo or the Docker socket, and adds an SSH key. CISA's KEV deadline for the flaw passed on December 14. Stop exposing dev servers with --host, check for the /_sw_rpc endpoint and unknown authorized_keys entries, revoke AI tool sessions and rotate every secret the dev box could reach. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Popup Maker's notification feed was poisoned to push a rogue admin plugin onto WordPress sites</title>
-      <link>https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/</link>
-      <guid isPermaLink="false">2026-12-15|https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/|Popup Maker's notification feed was poisoned to push a rogue admin plugin onto WordPress sites</guid>
-      <pubDate>Tue, 15 Dec 2026 06:58:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>Attackers slipped a malicious notice into the vendor feed that Popup Maker (about 600,000 installs) shows in the WordPress dashboard; when an admin viewed it, JavaScript from a look-alike domain (wpopupmakerr[.]com) used their session to install a fake 'WP Uploads Manager' plugin that creates hidden admins and gives the attacker PHP execution. Versions 1.17.1 through 1.24.0 fetch the feed; 1.25.0 stops doing so, but roughly half of sites were still on older releases. Update from outside the dashboard, clear cached notices, and audit for unknown admin accounts, the rogue plugin and PHP files under wp-content/uploads, because updating does not remove an existing backdoor. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>Mailbird's official Windows installer and updates were trojanized in version 4.38.2</title>
-      <link>https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/</link>
-      <guid isPermaLink="false">2026-12-15|https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/|Mailbird's official Windows installer and updates were trojanized in version 4.38.2</guid>
-      <pubDate>Tue, 15 Dec 2026 06:57:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>The vendor of the Mailbird Next email client says its Windows x64 4.38.2 installer and update package were swapped for builds carrying malware that gives an attacker access to the machine; the tampered files kept the same version number, so both fresh downloads and in-app updates may have delivered it. Mailbird says a limited number of users were affected and it cannot confirm whether the access was used. Move to 4.39.1, run a full antivirus scan, change passwords and revoke sessions from a clean device, and rebuild high-value machines rather than trusting a clean scan. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>AI Hulud uses stolen GitHub tokens to plant loaders in Claude Code, Gemini CLI, Cursor and VS Code config files</title>
-      <link>https://mallory.ai/stories/01a27139-3b1e-72e0-90aa-0d560a1b8ff1</link>
-      <guid isPermaLink="false">2026-12-15|https://mallory.ai/stories/01a27139-3b1e-72e0-90aa-0d560a1b8ff1|AI Hulud uses stolen GitHub tokens to plant loaders in Claude Code, Gemini CLI, Cursor and VS Code config files</guid>
-      <pubDate>Tue, 15 Dec 2026 06:56:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>AIR Research Lab says the AI Hulud operation, which reuses Shai-Hulud code, pushed malicious agent settings, IDE rules, folder tasks and workflow changes to about 385-400 repositories tied to roughly 50 accounts, including 345 repos in 44 minutes on December 7. The changes run a shared .github/setup.js loader when a project is opened, an agent session starts or a workflow runs; how much data reached the attacker is not yet confirmed. Check repos for .github/setup.js and unexpected edits to .claude/settings.json, .gemini/settings.json, .cursor/rules and .vscode/tasks.json, compare push times rather than commit dates (old metadata was reused), and rotate GitHub tokens and pipeline secrets before cleaning up. (Source: Mallory)</description>
-    </item>
-    <item>
-      <title>Critical path traversal in Python's fastcore is still unfixed five months after it was reported</title>
-      <link>https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/</link>
-      <guid isPermaLink="false">2026-12-15|https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/|Critical path traversal in Python's fastcore is still unfixed five months after it was reported</guid>
-      <pubDate>Tue, 15 Dec 2026 06:55:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>[Critical · CVE-2026-65320] The TAR extraction helper in fastcore.xtras lets a crafted archive write files outside the target folder, which can lead to file tampering or code execution; a public exploit has existed since September. NVD lists versions up to 2.2.44, but the researcher says the same code ships in every later release including 2.3.20, and the maintainer has not acted. fastcore sees about 19 million monthly downloads, mostly as a dependency of fast.ai, ghapi and notebook environments such as Colab and Kaggle. Do not pass untrusted TAR files to fastcore, use extraction code that enforces directory boundaries, and consider Python 3.14+, whose stricter default TAR filter blunts the bug. (Source: BleepingComputer)</description>
     </item>
   </channel>
 </rss>
