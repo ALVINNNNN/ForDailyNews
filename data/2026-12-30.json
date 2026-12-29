@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-30",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "mailcow warns of attacks on an unauthenticated SOGo file-read bug that can leak the Dovecot master password and every mailbox",
+      "cve": [],
+      "severity": "Exploited",
+      "summary": "mailcow says it has received reports of attacks on a SOGo flaw that lets an unauthenticated visitor read files inside the SOGo container, which can yield the Dovecot master credential and with it access to all mailboxes on the server. Releases up to 2026-12a are affected and a version check will not show it, since both vulnerable and fixed builds carry SOGo 5.12.14; the fix ships in mailcow 2026-12b (sogo image 5.12.14-2, dovecot image 2.3.21.1-7) and there is no CVE or upstream SOGo release yet. Run ./update.sh now, change DOVECOT_MASTER_PASS afterwards if you set it by hand, and if you cannot update, set SKIP_SOGO=y or add the nginx path-traversal blocking rules from the advisory.",
+      "source": "The Hacker News",
+      "published": "2026-12-29",
+      "url": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "Update: CISA now lists the SonicWall SMA 1000 management API auth bypass as exploited, with a December 31 federal deadline",
+      "cve": ["CVE-2026-152654"],
+      "severity": "Critical 9.8",
+      "summary": "SonicWall had only reported suspected exploitation attempts when it patched this SMA 1000 (6210, 7210, 8200v) management REST API bypass on December 17; CISA has now added it to the KEV catalog and given federal agencies until December 31. Firmware 12.4.3-03670 and older 12.4.x builds are affected, 12.5.0 is not, and the fix is 12.4.3-04052 (platform-hotfix) or later. Upgrade, keep TCP 8443 and inbound SSH limited to admin networks, and hunt for unexpected config exports, new accounts, changed authorized_keys and unfamiliar root SSH logins.",
+      "source": "GazeWire (citing BleepingComputer); SonicWall advisory SNWLID-2026-0024",
+      "published": "2026-12-29",
+      "url": "https://gazewire.com/technology-innovation/cybersecurity/cisa-adds-sonicwall-authentication-bypass-to-exploited-vulnerability-list"
+    },
+    {
+      "category": "ai",
+      "title": "Attackers exploit a CVSS 10.0 missing-auth flaw in ByteDance UI-TARS MCP servers that npm still ships unpatched",
+      "cve": ["CVE-2026-81735"],
+      "severity": "Critical 10.0",
+      "summary": "Pluto Security found that MCP servers from ByteDance's now-archived UI-TARS project expose a command-execution function with no authentication, and VulnCheck has added the bug to its KEV list after seeing it exploited. The fix was merged on GitHub but never published, so mcp-http-server 1.2.4 and the @agent-infra commands and filesystem MCP servers 1.2.29 on npm remain vulnerable, along with an unpatched 9.6 DNS-rebinding issue (GHSA-h392-jwjc-v348). Remove these packages from agent setups, check reachable hosts for odd child processes of the server, and if you must run it, bind explicitly to 127.0.0.1.",
+      "source": "The Hacker News",
+      "published": "2026-12-29",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "Two GLPI flaws, a GenericObject plugin PHP injection and an old .htaccess deletion bug, added to CISA KEV",
+      "cve": ["CVE-2026-52728", "CVE-2020-15175"],
+      "severity": "High 8.9",
+      "summary": "CISA marked both GLPI bugs as exploited on December 29 with a January 1 due date. CVE-2026-52728 lets an authenticated user inject PHP through a custom object type name in GenericObject 2.12.0 to 2.14.14 and has reportedly been chained with an authorization weakness for unauthenticated RCE; CVE-2020-15175 lets the files directory's .htaccess be deleted in GLPI before 9.5.2, exposing sessions and logs. Update GenericObject to 2.14.15 and GLPI to a supported release, check generated locale files for stray PHP, and confirm the files-directory .htaccess is still present.",
+      "source": "ForeThreat",
+      "published": "2026-12-29",
+      "url": "https://forethreat.com/news/glpi-cve-2026-52728-cve-2020-15175-added-to-cisa-kev-dec-2026/"
+    },
+    {
+      "category": "appsec",
+      "title": "Laravel Livewire 4.4.14 fixes an unauthenticated class-instantiation bug that can leak APP_KEY and run PHP",
+      "cve": [],
+      "severity": "Critical",
+      "summary": "Livewire 4.3.2 through 4.4.13 can be tricked into signing attacker-supplied type information and then instantiating arbitrary classes through reflection, which with Laravel's own classes can expose APP_KEY and config, read the database and execute PHP (GHSA-cj62-77f8-5j8p, no CVE yet). Any reachable component using the WithPagination trait is enough, including in production mode. Upgrade livewire/livewire to 4.4.14, as there is no workaround, and rotate APP_KEY and other config secrets if the app was exposed before patching; no in-the-wild exploitation has been reported.",
+      "source": "The Hacker News",
+      "published": "2026-12-29",
+      "url": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "QEMU vhost-net use-after-free gives guest root full host root in lab tests; hosts must patch and cold-restart VMs",
+      "cve": ["CVE-2026-137688"],
+      "severity": "High 8.2",
+      "summary": "A guest with root can abuse a use-after-free in QEMU's vhost-net path to corrupt host memory, and the researcher reached host root in 22 of 22 runs on Proxmox VE 9.2 (exploit code withheld, no attacks reported). Proxmox shipped pve-qemu-kvm 11.1.3-5, while Debian, Ubuntu and Red Hat had no fixed packages listed at publication, and host netcup is force power-cycling customer VPSes because an in-guest reboot does not load the patched QEMU. Install the fix and fully stop and start or live-migrate every VM; where no fix exists, use Red Hat's workaround of setting the virtio interface backend to qemu in libvirt.",
+      "source": "The Hacker News",
+      "published": "2026-12-29",
+      "url": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "Public PoC lets unauthenticated users create Cacti admin accounts on common nginx setups; no fixed release yet",
+      "cve": [],
+      "severity": "Critical 9.8",
+      "summary": "Cacti 1.2.0 through 1.2.31 can be reached past login when nginx hands paths like user_admin.php/logout.php/ to PHP-FPM without checking the file exists, letting an attacker create an admin user and read device SNMP community strings (GHSA-qpc4-4j9q-wc9g). Proof-of-concept code is public, no attacks are confirmed, and no Cacti release contains the change. Add a file-exists check returning 404 to nginx PHP locations or set cgi.fix_pathinfo=0, restrict access to the web UI, remove unexpected admin accounts and rotate exposed SNMP community strings.",
+      "source": "The Hacker News",
+      "published": "2026-12-28",
+      "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html"
+    },
+    {
+      "category": "ai",
+      "title": "Google says an intruder used an employee credential to steal Gemini 4 model code from a cloud test environment",
+      "cve": [],
+      "severity": "",
+      "summary": "Google disclosed that over December 24 and 25 an unknown attacker got into a standalone cloud testing environment hosting Gemini models by abusing a weakness involving an employee credential, and took code for versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Google says access is cut off and it found no model tampering, insider involvement, or access to customer, user or training data or other models, and it is working with law enforcement. For teams running their own model pipelines, it is a reminder to treat isolated training and test environments as crown-jewel assets with strong credential controls and monitoring.",
+      "source": "The Hacker News",
+      "published": "2026-12-29",
+      "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Apache ActiveMQ fixes a critical unauthenticated RCE reachable through WebSocket connectors",
+      "cve": ["CVE-2026-149118", "CVE-2026-149146"],
+      "severity": "Critical",
+      "summary": "ActiveMQ Classic 5.14.0 to 5.19.12 and 6.0.0 to 6.4.0 can be made to run code with broker privileges by anyone who reaches an enabled WS or WSS connector, regardless of passwords or access rules. WebSockets are off in current default configs, but configs carried over from older releases may still open port 61614 on all interfaces; no attacks or KEV listing were reported at publication. Upgrade to 5.19.13 or 6.4.1, disable or firewall unneeded WebSocket connectors, and enable WildcardAuthorizationPlugin to address the separate CVE-2026-149146 topic-read issue.",
+      "source": "The Hacker News",
+      "published": "2026-12-28",
+      "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html"
+    }
+  ]
+}

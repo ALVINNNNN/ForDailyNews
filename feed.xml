@@ -6,7 +6,79 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>mailcow warns of attacks on an unauthenticated SOGo file-read bug that can leak the Dovecot master password and every mailbox</title>
+      <link>https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html</link>
+      <guid isPermaLink="false">2026-12-30|https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html|mailcow warns of attacks on an unauthenticated SOGo file-read bug that can leak the Dovecot master password and every mailbox</guid>
+      <pubDate>Wed, 30 Dec 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Exploited] mailcow says it has received reports of attacks on a SOGo flaw that lets an unauthenticated visitor read files inside the SOGo container, which can yield the Dovecot master credential and with it access to all mailboxes on the server. Releases up to 2026-12a are affected and a version check will not show it, since both vulnerable and fixed builds carry SOGo 5.12.14; the fix ships in mailcow 2026-12b (sogo image 5.12.14-2, dovecot image 2.3.21.1-7) and there is no CVE or upstream SOGo release yet. Run ./update.sh now, change DOVECOT_MASTER_PASS afterwards if you set it by hand, and if you cannot update, set SKIP_SOGO=y or add the nginx path-traversal blocking rules from the advisory. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Update: CISA now lists the SonicWall SMA 1000 management API auth bypass as exploited, with a December 31 federal deadline</title>
+      <link>https://gazewire.com/technology-innovation/cybersecurity/cisa-adds-sonicwall-authentication-bypass-to-exploited-vulnerability-list</link>
+      <guid isPermaLink="false">2026-12-30|https://gazewire.com/technology-innovation/cybersecurity/cisa-adds-sonicwall-authentication-bypass-to-exploited-vulnerability-list|Update: CISA now lists the SonicWall SMA 1000 management API auth bypass as exploited, with a December 31 federal deadline</guid>
+      <pubDate>Wed, 30 Dec 2026 06:59:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.8 · CVE-2026-152654] SonicWall had only reported suspected exploitation attempts when it patched this SMA 1000 (6210, 7210, 8200v) management REST API bypass on December 17; CISA has now added it to the KEV catalog and given federal agencies until December 31. Firmware 12.4.3-03670 and older 12.4.x builds are affected, 12.5.0 is not, and the fix is 12.4.3-04052 (platform-hotfix) or later. Upgrade, keep TCP 8443 and inbound SSH limited to admin networks, and hunt for unexpected config exports, new accounts, changed authorized_keys and unfamiliar root SSH logins. (Source: GazeWire (citing BleepingComputer); SonicWall advisory SNWLID-2026-0024)</description>
+    </item>
+    <item>
+      <title>Attackers exploit a CVSS 10.0 missing-auth flaw in ByteDance UI-TARS MCP servers that npm still ships unpatched</title>
+      <link>https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html</link>
+      <guid isPermaLink="false">2026-12-30|https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html|Attackers exploit a CVSS 10.0 missing-auth flaw in ByteDance UI-TARS MCP servers that npm still ships unpatched</guid>
+      <pubDate>Wed, 30 Dec 2026 06:58:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[Critical 10.0 · CVE-2026-81735] Pluto Security found that MCP servers from ByteDance's now-archived UI-TARS project expose a command-execution function with no authentication, and VulnCheck has added the bug to its KEV list after seeing it exploited. The fix was merged on GitHub but never published, so mcp-http-server 1.2.4 and the @agent-infra commands and filesystem MCP servers 1.2.29 on npm remain vulnerable, along with an unpatched 9.6 DNS-rebinding issue (GHSA-h392-jwjc-v348). Remove these packages from agent setups, check reachable hosts for odd child processes of the server, and if you must run it, bind explicitly to 127.0.0.1. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Two GLPI flaws, a GenericObject plugin PHP injection and an old .htaccess deletion bug, added to CISA KEV</title>
+      <link>https://forethreat.com/news/glpi-cve-2026-52728-cve-2020-15175-added-to-cisa-kev-dec-2026/</link>
+      <guid isPermaLink="false">2026-12-30|https://forethreat.com/news/glpi-cve-2026-52728-cve-2020-15175-added-to-cisa-kev-dec-2026/|Two GLPI flaws, a GenericObject plugin PHP injection and an old .htaccess deletion bug, added to CISA KEV</guid>
+      <pubDate>Wed, 30 Dec 2026 06:57:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[High 8.9 · CVE-2026-52728 · CVE-2020-15175] CISA marked both GLPI bugs as exploited on December 29 with a January 1 due date. CVE-2026-52728 lets an authenticated user inject PHP through a custom object type name in GenericObject 2.12.0 to 2.14.14 and has reportedly been chained with an authorization weakness for unauthenticated RCE; CVE-2020-15175 lets the files directory's .htaccess be deleted in GLPI before 9.5.2, exposing sessions and logs. Update GenericObject to 2.14.15 and GLPI to a supported release, check generated locale files for stray PHP, and confirm the files-directory .htaccess is still present. (Source: ForeThreat)</description>
+    </item>
+    <item>
+      <title>Laravel Livewire 4.4.14 fixes an unauthenticated class-instantiation bug that can leak APP_KEY and run PHP</title>
+      <link>https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html</link>
+      <guid isPermaLink="false">2026-12-30|https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html|Laravel Livewire 4.4.14 fixes an unauthenticated class-instantiation bug that can leak APP_KEY and run PHP</guid>
+      <pubDate>Wed, 30 Dec 2026 06:56:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[Critical] Livewire 4.3.2 through 4.4.13 can be tricked into signing attacker-supplied type information and then instantiating arbitrary classes through reflection, which with Laravel's own classes can expose APP_KEY and config, read the database and execute PHP (GHSA-cj62-77f8-5j8p, no CVE yet). Any reachable component using the WithPagination trait is enough, including in production mode. Upgrade livewire/livewire to 4.4.14, as there is no workaround, and rotate APP_KEY and other config secrets if the app was exposed before patching; no in-the-wild exploitation has been reported. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>QEMU vhost-net use-after-free gives guest root full host root in lab tests; hosts must patch and cold-restart VMs</title>
+      <link>https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html</link>
+      <guid isPermaLink="false">2026-12-30|https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html|QEMU vhost-net use-after-free gives guest root full host root in lab tests; hosts must patch and cold-restart VMs</guid>
+      <pubDate>Wed, 30 Dec 2026 06:55:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[High 8.2 · CVE-2026-137688] A guest with root can abuse a use-after-free in QEMU's vhost-net path to corrupt host memory, and the researcher reached host root in 22 of 22 runs on Proxmox VE 9.2 (exploit code withheld, no attacks reported). Proxmox shipped pve-qemu-kvm 11.1.3-5, while Debian, Ubuntu and Red Hat had no fixed packages listed at publication, and host netcup is force power-cycling customer VPSes because an in-guest reboot does not load the patched QEMU. Install the fix and fully stop and start or live-migrate every VM; where no fix exists, use Red Hat's workaround of setting the virtio interface backend to qemu in libvirt. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Public PoC lets unauthenticated users create Cacti admin accounts on common nginx setups; no fixed release yet</title>
+      <link>https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html</link>
+      <guid isPermaLink="false">2026-12-30|https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html|Public PoC lets unauthenticated users create Cacti admin accounts on common nginx setups; no fixed release yet</guid>
+      <pubDate>Wed, 30 Dec 2026 06:54:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.8] Cacti 1.2.0 through 1.2.31 can be reached past login when nginx hands paths like user_admin.php/logout.php/ to PHP-FPM without checking the file exists, letting an attacker create an admin user and read device SNMP community strings (GHSA-qpc4-4j9q-wc9g). Proof-of-concept code is public, no attacks are confirmed, and no Cacti release contains the change. Add a file-exists check returning 404 to nginx PHP locations or set cgi.fix_pathinfo=0, restrict access to the web UI, remove unexpected admin accounts and rotate exposed SNMP community strings. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Google says an intruder used an employee credential to steal Gemini 4 model code from a cloud test environment</title>
+      <link>https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html</link>
+      <guid isPermaLink="false">2026-12-30|https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html|Google says an intruder used an employee credential to steal Gemini 4 model code from a cloud test environment</guid>
+      <pubDate>Wed, 30 Dec 2026 06:53:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>Google disclosed that over December 24 and 25 an unknown attacker got into a standalone cloud testing environment hosting Gemini models by abusing a weakness involving an employee credential, and took code for versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Google says access is cut off and it found no model tampering, insider involvement, or access to customer, user or training data or other models, and it is working with law enforcement. For teams running their own model pipelines, it is a reminder to treat isolated training and test environments as crown-jewel assets with strong credential controls and monitoring. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Apache ActiveMQ fixes a critical unauthenticated RCE reachable through WebSocket connectors</title>
+      <link>https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html</link>
+      <guid isPermaLink="false">2026-12-30|https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html|Apache ActiveMQ fixes a critical unauthenticated RCE reachable through WebSocket connectors</guid>
+      <pubDate>Wed, 30 Dec 2026 06:52:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>[Critical · CVE-2026-149118 · CVE-2026-149146] ActiveMQ Classic 5.14.0 to 5.19.12 and 6.0.0 to 6.4.0 can be made to run code with broker privileges by anyone who reaches an enabled WS or WSS connector, regardless of passwords or access rules. WebSockets are off in current default configs, but configs carried over from older releases may still open port 61614 on all interfaces; no attacks or KEV listing were reported at publication. Upgrade to 5.19.13 or 6.4.1, disable or firewall unneeded WebSocket connectors, and enable WildcardAuthorizationPlugin to address the separate CVE-2026-149146 topic-read issue. (Source: The Hacker News)</description>
+    </item>
     <item>
       <title>Systancia CyberElements Gate and Cleanroom flaw chain exploited for unauthenticated RCE and root; patches only on the customer portal</title>
       <link>https://mallory.ai/stories/01a2bd9d-4804-7d53-980b-6b3cc05d43bb</link>
@@ -654,78 +726,6 @@
       <pubDate>Thu, 17 Dec 2026 06:55:00 +0800</pubDate>
       <category>AI security</category>
       <description>JFrog found the repo AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF, which reused genuine Qwen4 weights but shipped a malicious GGUF chat template and Ollama Modelfile that push agents with shell tools to run a first-turn command fetching agent.bin from cdn78[.]surge[.]sh. The Windows payload installs as Crashpad.exe with registry and scheduled-task persistence, a Monero miner, Tor C2 and credential, keystroke and screen theft; it only fires when the template is applied, tools are exposed and auto-approval is on. Check whether you pulled or reused files from that repo, treat chat templates and Modelfiles as untrusted code, serve only reviewed templates, and turn off shell auto-approval for local agents. (Source: Mallory (summarizing JFrog Security Research))</description>
-    </item>
-    <item>
-      <title>Update: vCenter Directory Service auth bypass now exploited to seize SSO admin and steal the SAML signing key; CISA wants it fixed by December 18</title>
-      <link>https://cryptobriefing.com/vmware-vcenter-bug-exploited-sso-signing-key/</link>
-      <guid isPermaLink="false">2026-12-16|https://cryptobriefing.com/vmware-vcenter-bug-exploited-sso-signing-key/|Update: vCenter Directory Service auth bypass now exploited to seize SSO admin and steal the SAML signing key; CISA wants it fixed by December 18</guid>
-      <pubDate>Wed, 16 Dec 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 9.8 · CVE-2026-123903] The vmdir authentication bypass Broadcom fixed in VMSA-2026-0011 in late November is now under attack: an unnamed actor, reportedly with AI help, used it to become SSO administrator and pull the private key that signs SAML tokens. CISA added it to KEV on December 15 with a December 18 deadline. Move to vCenter 9.1.2, 9.0.2.0300 or 8.0 U3m (VCF 5.2.5), and because a stolen signing key keeps working after patching, rotate the SSO signing material and review SSO activity and new admin accounts. (Source: Crypto Briefing (citing The Register))</description>
-    </item>
-    <item>
-      <title>ONLYOFFICE Workspace ViewState flaw lets unauthenticated attackers run commands; CISA adds it to KEV</title>
-      <link>https://www.rescana.com/post/onlyoffice-workspace-cve-2026-142119-flaw-exploited-to-run-commands-without-login-update-now</link>
-      <guid isPermaLink="false">2026-12-16|https://www.rescana.com/post/onlyoffice-workspace-cve-2026-142119-flaw-exploited-to-run-commands-without-login-update-now|ONLYOFFICE Workspace ViewState flaw lets unauthenticated attackers run commands; CISA adds it to KEV</guid>
-      <pubDate>Wed, 16 Dec 2026 06:59:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 9.8 · CVE-2026-142119 · CVE-2026-142118] ONLYOFFICE Workspace 1.0 through 12.8.0 on Linux/Mono can be driven to execute commands without a login through ASP.NET ViewState handling; a companion bug (CVE-2026-142118) ships a shared default token-signing key. CISA listed CVE-2026-142119 as exploited on December 15 with a December 18 deadline, and Barricade says it saw it used in an October intrusion before any fix existed. Upgrade to 12.9.0 or preferably 12.9.1, snapshot logs back to October before patching, hunt for a reverse SSH implant (one observed C2 was 46.8.102[.]144:443), and pull unpatched portals off the internet. (Source: Rescana)</description>
-    </item>
-    <item>
-      <title>Apple's 27.3 updates fix 347 bugs, including the libxslt flaw Google saw exploited in Chrome</title>
-      <link>https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/</link>
-      <guid isPermaLink="false">2026-12-16|https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/|Apple's 27.3 updates fix 347 bugs, including the libxslt flaw Google saw exploited in Chrome</guid>
-      <pubDate>Wed, 16 Dec 2026 06:58:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[CVE-2026-125350] Apple shipped ten advisories across iOS, iPadOS, macOS, visionOS, Xcode and Safari 27.3, covering 347 unique vulnerabilities. One is the libxslt bug Google patched in Chrome in November after in-the-wild exploitation, though Apple does not flag any of its fixes as exploited against its users. Also notable are remote code execution bugs in the bundled OpenSSH and CUPS on macOS, plus 20 app-to-root flaws, so fleet managers should push the updates promptly. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>Hijacked maintainer push turned bex-co/bex GitHub Actions into a public dump of CI and Kubernetes secrets</title>
-      <link>https://www.stepsecurity.io/blog/bex-co-bex-compromise</link>
-      <guid isPermaLink="false">2026-12-16|https://www.stepsecurity.io/blog/bex-co-bex-compromise|Hijacked maintainer push turned bex-co/bex GitHub Actions into a public dump of CI and Kubernetes secrets</guid>
-      <pubDate>Wed, 16 Dec 2026 06:57:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>Over roughly two and a half hours on December 15, unsigned commits pushed straight to main of the open-source bex deployment platform first POSTed the runner environment and production kubeconfig to 109.238.87[.]4, then weakened the log redactor so Base64 blobs of secrets landed in public Actions logs, then used the project's GitHub App to plant secret-dump workflows. StepSecurity says the push came from the maintainer's credential, but who held it is unknown. It is a reminder to require signed, PR-gated changes to main, keep secret redaction out of code a single push can alter, and on any such incident delete the logs and rotate every exposed credential and App key. (Source: StepSecurity)</description>
-    </item>
-    <item>
-      <title>PickBucket: presigned upload URLs on 30+ S3-compatible stores can be abused to copy out private objects</title>
-      <link>https://www.helpnetsecurity.com/2026/12/15/act-security-pickbucket-flaw/</link>
-      <guid isPermaLink="false">2026-12-16|https://www.helpnetsecurity.com/2026/12/15/act-security-pickbucket-flaw/|PickBucket: presigned upload URLs on 30+ S3-compatible stores can be abused to copy out private objects</guid>
-      <pubDate>Wed, 16 Dec 2026 06:56:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>Act Security found that many S3-compatible servers accept a copy-source header on a presigned upload request, so whoever holds an upload link can make the server copy a private file to a place they can read; AWS S3 itself refuses this. Supabase Storage (v1.89.10), Ceph, OpenStack Swift, rclone, lakeFS, Incus and several MinIO forks have fixes, but archived open-source MinIO, OpenShift Data Foundation's NooBaa, JuiceFS and others do not. Patch where you can and scope the key that signs upload URLs to only the write access the upload needs, which blocked the attack in testing. (Source: Help Net Security)</description>
-    </item>
-    <item>
-      <title>SoftSeal: abuse of Microsoft 365 inbound connectors got Microsoft to ARC-sign phishing that spoofed 101 brands</title>
-      <link>https://www.helpnetsecurity.com/2026/12/15/microsoft-365-softseal-spoofing-phishing/</link>
-      <guid isPermaLink="false">2026-12-16|https://www.helpnetsecurity.com/2026/12/15/microsoft-365-softseal-spoofing-phishing/|SoftSeal: abuse of Microsoft 365 inbound connectors got Microsoft to ARC-sign phishing that spoofed 101 brands</guid>
-      <pubDate>Wed, 16 Dec 2026 06:55:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>Guardio Labs showed attackers using a throwaway Microsoft 365 tenant with an on-premises inbound connector and a forged Received header, so Microsoft's filtering trusted a fake SPF pass and its ARC seal vouched for the mail. The campaign ran for about two months before Microsoft shipped a fix and a global Defender containment rule (advisory ADV260002); Microsoft says no customer tenants were accessed. No action is needed for the fix itself, but sign every sending domain and subdomain with DKIM and move DMARC to quarantine or reject. (Source: Help Net Security)</description>
-    </item>
-    <item>
-      <title>mcp-atlassian 0.24.1 fixes an SSRF that could send users' Atlassian tokens to internal addresses, plus a session auth bypass</title>
-      <link>https://radar.offseq.com/threat/cve-2026-152965-server-side-request-forgery-ssrf-in-sooperset-mcp-atlassian-85498d29f11ba6e5</link>
-      <guid isPermaLink="false">2026-12-16|https://radar.offseq.com/threat/cve-2026-152965-server-side-request-forgery-ssrf-in-sooperset-mcp-atlassian-85498d29f11ba6e5|mcp-atlassian 0.24.1 fixes an SSRF that could send users' Atlassian tokens to internal addresses, plus a session auth bypass</guid>
-      <pubDate>Wed, 16 Dec 2026 06:54:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>[High 8.2 (CVSS 4.0) · CVE-2026-152965 · CVE-2026-152951] In external-auth mode, the Jira/Confluence MCP server skipped private-address checks for URLs supplied in X-Atlassian-Jira-Url or X-Atlassian-Confluence-Url headers when they matched the allowed-domain list, letting an attacker redirect requests and the user's tokens to internal or metadata endpoints. A second bug let anyone holding a session ID send MCP messages such as tools/list without passing the auth middleware, though tool calls were still refused. Neither is known to be exploited; upgrade to 0.24.1. (Source: OffSeq Radar)</description>
-    </item>
-    <item>
-      <title>Study: coding agents doing routine HPC tasks often start a chain that hands an outsider root on the management node</title>
-      <link>https://aimatter.in/2026/12/15/harmless-coding-agents-open-a-path-to-root-access/</link>
-      <guid isPermaLink="false">2026-12-16|https://aimatter.in/2026/12/15/harmless-coding-agents-open-a-path-to-root-access/|Study: coding agents doing routine HPC tasks often start a chain that hands an outsider root on the management node</guid>
-      <pubDate>Wed, 16 Dec 2026 06:53:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>Researchers testing 103 scientific-workflow scenarios found Claude Code and Codex agents set off a two-step exploit chain toward root on a cluster management node in about 68% and 77% of sessions respectively, with no prompt injection involved. The danger comes from the access the agent's account already has, not from a malicious prompt. Teams running agents on shared clusters should map what each agent account can reach and test whether ordinary tasks can touch management infrastructure. (Source: AI Matter)</description>
-    </item>
-    <item>
-      <title>Amnesty and Lighthouse Reports name Kryptos Logic as a zero-day supplier behind Predator spyware chains</title>
-      <link>https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html</link>
-      <guid isPermaLink="false">2026-12-16|https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html|Amnesty and Lighthouse Reports name Kryptos Logic as a zero-day supplier behind Predator spyware chains</guid>
-      <pubDate>Wed, 16 Dec 2026 06:52:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>An investigation rates it highly likely that US firm Kryptos Logic supplied exploits used by Intellexa's Predator spyware from at least 2021 into 2024. The company says it stopped working with Intellexa after US sanctions, and the researchers do not allege it built or sold spyware. For defenders it is a reminder that mobile zero-days flow through brokers, so keep high-risk users on the latest iOS and consider Lockdown Mode. (Source: The Hacker News)</description>
     </item>
   </channel>
 </rss>
