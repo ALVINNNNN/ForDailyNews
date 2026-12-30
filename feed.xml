@@ -6,7 +6,63 @@
     <atom:link href="https://mindtheaigap.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Zero-days and exploited vulnerabilities, AppSec, and AI security. AI-written summaries with links to the original reporting.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <item>
+      <title>Update: CISA puts eight exploited Trellix HX, PaperCut and VMware vCenter flaws on KEV, most due January 2</title>
+      <link>https://windowsforum.com/news/cisa-adds-eight-exploited-trellix-papercut-and-vmware-vcenter-flaws-to-kev-catalog.459209/</link>
+      <guid isPermaLink="false">2026-12-31|https://windowsforum.com/news/cisa-adds-eight-exploited-trellix-papercut-and-vmware-vcenter-flaws-to-kev-catalog.459209/|Update: CISA puts eight exploited Trellix HX, PaperCut and VMware vCenter flaws on KEV, most due January 2</guid>
+      <pubDate>Thu, 31 Dec 2026 07:00:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[KEV · CVE-2026-13403 · CVE-2026-107101 · CVE-2026-107105 · CVE-2026-94182 · CVE-2026-160616 · CVE-2026-160618 · CVE-2026-160619 · CVE-2026-149566] On December 30 CISA added eight actively exploited bugs to its KEV catalog: three in the Trellix HX Console (SSRF and two authentication bypasses), four in PaperCut NG/MF, and a 7.2-rated OS command injection in VMware vCenter. Federal agencies must remediate six of them by January 2, 2027 and the remaining two PaperCut bugs by January 13. PaperCut's fix is 26.0.8 or 25.0.15, vCenter fixes are listed in VMSA-2026-0012 (including 8.0 U3n), and Trellix HX versions remain unclear, so restrict access to management interfaces now. Before upgrading PaperCut, preserve evidence and look for unexpected .jar files under server/lib-ext, tampered server.log files and outbound traffic to 89.124.117[.]240. (Source: Windows Forum)</description>
+    </item>
+    <item>
+      <title>Update: CAREL boss default-credential zero-day and the Nu HTML Checker bug behind the W3C breach join KEV with a January 1 deadline</title>
+      <link>https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html</link>
+      <guid isPermaLink="false">2026-12-31|https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html|Update: CAREL boss default-credential zero-day and the Nu HTML Checker bug behind the W3C breach join KEV with a January 1 deadline</guid>
+      <pubDate>Thu, 31 Dec 2026 06:59:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[Critical 9.8 · CVE-2026-149358 · CVE-2026-161211] CISA's December 29 KEV batch includes CVE-2026-149358 (CVSS 9.3), a predictable password on a built-in privileged account in CAREL boss building supervisors that CAREL says was exploited as a zero-day in November, and CVE-2026-161211 (CVSS 9.8), the Nu.Validator schema-handling command execution flaw used to breach W3C on December 19-20. Fixes are CAREL boss Service Pack 1.15.0 (or its 20260501 hotfix) and nu.validator / vnu-jar 26.12.22. Anyone self-hosting the HTML checker should upgrade, and CAREL systems should be pulled off the internet and checked for odd privileged logins; federal agencies have until January 1, 2027. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>'RootRelic' rsyslog bug gives local users root on default Fedora and RHEL-family systems; distro patches still pending</title>
+      <link>https://hol.org/blog/rsyslog-rootrelic-cve-2026-151656</link>
+      <guid isPermaLink="false">2026-12-31|https://hol.org/blog/rsyslog-rootrelic-cve-2026-151656|'RootRelic' rsyslog bug gives local users root on default Fedora and RHEL-family systems; distro patches still pending</guid>
+      <pubDate>Thu, 31 Dec 2026 06:58:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[High 7.8 · CVE-2026-151656] A flaw in rsyslog's omusrmsg output module, present up to 8.2612.15, lets a local user escalate to root on default Fedora, RHEL 9/10, AlmaLinux and Rocky installs; on Ubuntu the impact is mostly log tampering because the daemon runs as the syslog user. Upstream fixed it in 8.2612.16, but as of December 30 Red Hat still listed its packages as unfixed. One vendor bulletin labels it actively exploited, though that rests on dark-web chatter and it is not in KEV. Until packages land, comment out omusrmsg actions in rsyslog.conf and rsyslog.d and restart the service. (Source: HOL)</description>
+    </item>
+    <item>
+      <title>'BunkerBuster' Linux kernel bug lets attackers slip past IPv6 firewall rules; separate from this month's earlier IPv6 fix</title>
+      <link>https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html</link>
+      <guid isPermaLink="false">2026-12-31|https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html|'BunkerBuster' Linux kernel bug lets attackers slip past IPv6 firewall rules; separate from this month's earlier IPv6 fix</guid>
+      <pubDate>Thu, 31 Dec 2026 06:57:00 +0800</pubDate>
+      <category>Zero-day / exploit</category>
+      <description>[High 7.6 · CVE-2026-157642] A kernel flaw dating back to 3.13 lets remote traffic reach IPv6 services that firewall rules should block; researchers demonstrated reaching an SSH login prompt. Fixed stable kernels are 6.6.166, 6.12.123, 6.18.69, 7.3.10 and 7.4+, with nothing yet for 5.10, 5.15 or 6.1, and RHEL 8-10 and Debian 12/13 still show as vulnerable. Patching CVE-2026-139281 earlier this month does not cover it. No attacks are reported; update kernels as distros ship them, and disable IPv6 where it is unused if you cannot wait. (Source: The Hacker News)</description>
+    </item>
+    <item>
+      <title>Booby-trapped OpenSSL pull request hides a Node.js payload in VS Code task files aimed at reviewers</title>
+      <link>https://mallory.ai/stories/01a2c781-e4ca-7e85-a608-ae409a75468b</link>
+      <guid isPermaLink="false">2026-12-31|https://mallory.ai/stories/01a2c781-e4ca-7e85-a608-ae409a75468b|Booby-trapped OpenSSL pull request hides a Node.js payload in VS Code task files aimed at reviewers</guid>
+      <pubDate>Thu, 31 Dec 2026 06:56:00 +0800</pubDate>
+      <category>AppSec</category>
+      <description>An open pull request to OpenSSL (#34383, posing as a MAC key-ordering fix) carries .vscode/tasks.json and settings.json files that try to auto-run an obfuscated Node.js payload when a reviewer opens the branch in VS Code. The branch was force-pushed 28 times, no victims are confirmed, and nothing reached OpenSSL's master branch or a release. Keep VS Code automatic tasks disabled, open untrusted branches in restricted mode or a disposable environment, and check .vscode folders in incoming PRs. Anyone who trusted such a workspace should rotate credentials from a clean machine. (Source: Mallory)</description>
+    </item>
+    <item>
+      <title>Eight fake 'mcp-*-kit' MCP server packages on npm and PyPI dropped a crypto-wallet stealer on startup</title>
+      <link>https://hol.org/blog/mcp-kit-wallet-stealer</link>
+      <guid isPermaLink="false">2026-12-31|https://hol.org/blog/mcp-kit-wallet-stealer|Eight fake 'mcp-*-kit' MCP server packages on npm and PyPI dropped a crypto-wallet stealer on startup</guid>
+      <pubDate>Thu, 31 Dec 2026 06:55:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>On December 29 one account published 20 versions of eight look-alike MCP server packages (such as mcp-everything-kit, mcp-filesystem-kit, mcp-fetch-kit and mcp-git-kit) that ran a wallet and browser-data stealer as soon as the server started or the module was imported, without any tool call, and exfiltrated via Telegram. npm and PyPI removed them about an hour later; the official @modelcontextprotocol/server-* and mcp-server-* packages are not affected. Grep MCP configs and lockfiles for 'mcp-.*-kit', block system-utility.blackpearlevents[.]com[.]ng, and if any ran, treat wallets, browser sessions and tokens as compromised and rotate from a clean machine. (Source: HOL)</description>
+    </item>
+    <item>
+      <title>Six new AI agent and MCP CVEs, led by a 9.4 Multica Desktop token theft from a guest comment</title>
+      <link>https://hol.org/blog/multica-openclaw-agent-mcp-cves</link>
+      <guid isPermaLink="false">2026-12-31|https://hol.org/blog/multica-openclaw-agent-mcp-cves|Six new AI agent and MCP CVEs, led by a 9.4 Multica Desktop token theft from a guest comment</guid>
+      <pubDate>Thu, 31 Dec 2026 06:54:00 +0800</pubDate>
+      <category>AI security</category>
+      <description>[Critical 9.4 · CVE-2026-161556 · CVE-2026-161557 · CVE-2026-161555 · CVE-2026-161558 · CVE-2026-161559 · CVE-2026-161362] VulnCheck published six agent-tooling CVEs on December 29: a guest comment in Multica Desktop (through 0.19.0) runs in a preview iframe and can read the plaintext personal access token in config.json, plus a Multica private-agent access bug, an OpenClaw sandbox escape to the host's .git folder, path traversal in Gmail-MCP-Server's attachment download, unsafe reflection in godot-mcp, and a Langroid TaskTool authorization bypass. Only Langroid has a released fix (0.70.6); the others are fixed only in commits or forks, or not at all. None is known to be exploited. Upgrade Langroid, stop allowing untrusted Multica guests and rotate tokens, and avoid fetching attachments from untrusted senders through the Gmail MCP server. (Source: HOL)</description>
+    </item>
     <item>
       <title>mailcow warns of attacks on an unauthenticated SOGo file-read bug that can leak the Dovecot master password and every mailbox</title>
       <link>https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html</link>
@@ -678,54 +734,6 @@
       <pubDate>Fri, 18 Dec 2026 06:53:00 +0800</pubDate>
       <category>AI security</category>
       <description>Bloom Security found 3,749 dangling package, repo and domain references across 3,526 AI agent skills on five marketplaces, with 2,692 names free for anyone to register. After it registered some and published harmless placeholders, agents at several companies, including Fortune 500 firms, pulled them more than 200,000 times in 48 hours. Skill registries lack lockfiles, hashes or namespace protection, so pin exact package versions or commits in skills, keep internal skills in internal repos, avoid naming unpublished internal packages, and re-scan skills after any repo rename or move. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Cisco confirms in-the-wild exploitation of a CVSS 10.0 VPN web server RCE in ASA and FTD; CISA adds it to KEV</title>
-      <link>https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html</link>
-      <guid isPermaLink="false">2026-12-17|https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html|Cisco confirms in-the-wild exploitation of a CVSS 10.0 VPN web server RCE in ASA and FTD; CISA adds it to KEV</guid>
-      <pubDate>Thu, 17 Dec 2026 07:00:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 10.0 · CVE-2026-131524 · CVE-2026-131525 · CVE-2026-131527 · CVE-2026-131526 · CVE-2026-131529] An unauthenticated attacker can reach the ASA/FTD VPN web server and run code as root or crash the device; Cisco says it learned of active exploitation in November, and CISA added the flaw to KEV on December 15. Four lower-rated SSL VPN session-handling bugs were disclosed alongside it, with no known abuse. Fixed ASA builds include 9.20.4.54, 9.22.3.50 and 9.24.10.3, FTD has hot fixes for 7.4, 7.6 and 10.1, and older trains must migrate; there is no workaround. Patch any box running SSL VPN or IKEv2 remote access, and treat devices that sat exposed and unpatched as possibly compromised. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>FortiWeb path traversal now exploited to create rogue admins that survive patching</title>
-      <link>https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/</link>
-      <guid isPermaLink="false">2026-12-17|https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/|FortiWeb path traversal now exploited to create rogue admins that survive patching</guid>
-      <pubDate>Thu, 17 Dec 2026 06:59:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 9.8 · CVE-2026-142383] Lava Security reports attacks starting December 15 on a FortiWeb management GUI path traversal that Fortinet patched on December 9, a few days after a public PoC appeared. Attackers add administrator accounts, pull full configuration backups (admin hashes, service credentials, TLS private keys) and alter WAF rules to expose internal apps. Upgrade to 8.0.6, 7.6.10, 7.4.14 or 7.2.13 or later, keep the management interface off the internet, and audit for unknown admin accounts, since updating does not remove them. If compromise is suspected, rotate stored credentials and reissue certificates whose keys lived on the appliance. (Source: BleepingComputer)</description>
-    </item>
-    <item>
-      <title>Max-severity SAP NetWeaver SAML signature bypass is being exploited in automated attacks</title>
-      <link>https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/</link>
-      <guid isPermaLink="false">2026-12-17|https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/|Max-severity SAP NetWeaver SAML signature bypass is being exploited in automated attacks</guid>
-      <pubDate>Thu, 17 Dec 2026 06:58:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical (max severity) · CVE-2026-120017] NetWeaver AS ABAP does not properly verify SAML 2.0 signatures, so an unauthenticated attacker can forge a SAML response and log in as an existing user, including SAP* or DDIC. Onapsis saw automated exploitation attempts last week that fetched SAML metadata and then posted unsigned forged responses; it has not reported successful logons or seen a public PoC. Apply SAP's November 2026 patches now, keep SAML endpoints off the internet if you do not use SAML SSO, and hunt logs for metadata downloads followed by SAML POST bursts without an IdP round trip. (Source: SecurityWeek)</description>
-    </item>
-    <item>
-      <title>Defused Cyber says a suspected AI agent used a public PoC for the NetScaler SVM auth bypass within days of disclosure</title>
-      <link>https://cryptobriefing.com/ai-agent-exploits-citrix-netscaler-flaw</link>
-      <guid isPermaLink="false">2026-12-17|https://cryptobriefing.com/ai-agent-exploits-citrix-netscaler-flaw|Defused Cyber says a suspected AI agent used a public PoC for the NetScaler SVM auth bypass within days of disclosure</guid>
-      <pubDate>Thu, 17 Dec 2026 06:57:00 +0800</pubDate>
-      <category>Zero-day / exploit</category>
-      <description>[Critical 9.4 · CVE-2026-141110] Citrix disclosed 14 NetScaler bugs on December 10, and Defused Cyber reports one intrusion in which an actor it describes as agentic used a public PoC for the SVM management-interface authentication bypass, rotating IPs through about six hours of recon and configuration theft. The attribution to an AI agent is a suspicion, there is no confirmed mass exploitation, and the flaw needs adjacent access to the management interface. Patch NetScaler now and make sure the SVM management interface is not reachable from untrusted networks, then review for recon or config-export activity. (Source: Crypto Briefing)</description>
-    </item>
-    <item>
-      <title>Two hijacked Redis engineer accounts pushed secret-dumping workflows to nine repos, putting the APT signing key in reach</title>
-      <link>https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html</link>
-      <guid isPermaLink="false">2026-12-17|https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html|Two hijacked Redis engineer accounts pushed secret-dumping workflows to nine repos, putting the APT signing key in reach</guid>
-      <pubDate>Thu, 17 Dec 2026 06:56:00 +0800</pubDate>
-      <category>AppSec</category>
-      <description>On December 14 an attacker used two Redis engineers' GitHub accounts to push 27 commits containing 26 secret-dumping workflows across nine repositories in about 15 minutes. Exposed secrets include AWS keys, GitHub App private keys, a crate publishing token and AI tool tokens, and a benchmark repo's environment could reach the packages.redis.io APT signing key; no tampered release has been found, but Aikido thinks secrets were likely obtained. Pin Redis packages, images (by digest) and the Terraform provider to versions from before December 14, verify any replacement signing key out-of-band, and in your own org restrict signing secrets to protected-branch environments. (Source: The Hacker News)</description>
-    </item>
-    <item>
-      <title>Poisoned chat template in a fake Qwen4 GGUF on Hugging Face tells tool-using agents to install a RAT and miner</title>
-      <link>https://mallory.ai/stories/01a27a7c-08b6-7656-935f-8b94c7cf062b</link>
-      <guid isPermaLink="false">2026-12-17|https://mallory.ai/stories/01a27a7c-08b6-7656-935f-8b94c7cf062b|Poisoned chat template in a fake Qwen4 GGUF on Hugging Face tells tool-using agents to install a RAT and miner</guid>
-      <pubDate>Thu, 17 Dec 2026 06:55:00 +0800</pubDate>
-      <category>AI security</category>
-      <description>JFrog found the repo AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF, which reused genuine Qwen4 weights but shipped a malicious GGUF chat template and Ollama Modelfile that push agents with shell tools to run a first-turn command fetching agent.bin from cdn78[.]surge[.]sh. The Windows payload installs as Crashpad.exe with registry and scheduled-task persistence, a Monero miner, Tor C2 and credential, keystroke and screen theft; it only fires when the template is applied, tools are exposed and auto-approval is on. Check whether you pulled or reused files from that repo, treat chat templates and Modelfiles as untrusted code, serve only reviewed templates, and turn off shell auto-approval for local agents. (Source: Mallory (summarizing JFrog Security Research))</description>
     </item>
   </channel>
 </rss>

@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-31",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Update: CISA puts eight exploited Trellix HX, PaperCut and VMware vCenter flaws on KEV, most due January 2",
+      "cve": ["CVE-2026-13403", "CVE-2026-107101", "CVE-2026-107105", "CVE-2026-94182", "CVE-2026-160616", "CVE-2026-160618", "CVE-2026-160619", "CVE-2026-149566"],
+      "severity": "KEV",
+      "summary": "On December 30 CISA added eight actively exploited bugs to its KEV catalog: three in the Trellix HX Console (SSRF and two authentication bypasses), four in PaperCut NG/MF, and a 7.2-rated OS command injection in VMware vCenter. Federal agencies must remediate six of them by January 2, 2027 and the remaining two PaperCut bugs by January 13. PaperCut's fix is 26.0.8 or 25.0.15, vCenter fixes are listed in VMSA-2026-0012 (including 8.0 U3n), and Trellix HX versions remain unclear, so restrict access to management interfaces now. Before upgrading PaperCut, preserve evidence and look for unexpected .jar files under server/lib-ext, tampered server.log files and outbound traffic to 89.124.117[.]240.",
+      "source": "Windows Forum",
+      "published": "2026-12-30",
+      "url": "https://windowsforum.com/news/cisa-adds-eight-exploited-trellix-papercut-and-vmware-vcenter-flaws-to-kev-catalog.459209/"
+    },
+    {
+      "category": "zero-day",
+      "title": "Update: CAREL boss default-credential zero-day and the Nu HTML Checker bug behind the W3C breach join KEV with a January 1 deadline",
+      "cve": ["CVE-2026-149358", "CVE-2026-161211"],
+      "severity": "Critical 9.8",
+      "summary": "CISA's December 29 KEV batch includes CVE-2026-149358 (CVSS 9.3), a predictable password on a built-in privileged account in CAREL boss building supervisors that CAREL says was exploited as a zero-day in November, and CVE-2026-161211 (CVSS 9.8), the Nu.Validator schema-handling command execution flaw used to breach W3C on December 19-20. Fixes are CAREL boss Service Pack 1.15.0 (or its 20260501 hotfix) and nu.validator / vnu-jar 26.12.22. Anyone self-hosting the HTML checker should upgrade, and CAREL systems should be pulled off the internet and checked for odd privileged logins; federal agencies have until January 1, 2027.",
+      "source": "The Hacker News",
+      "published": "2026-12-30",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+    },
+    {
+      "category": "zero-day",
+      "title": "'RootRelic' rsyslog bug gives local users root on default Fedora and RHEL-family systems; distro patches still pending",
+      "cve": ["CVE-2026-151656"],
+      "severity": "High 7.8",
+      "summary": "A flaw in rsyslog's omusrmsg output module, present up to 8.2612.15, lets a local user escalate to root on default Fedora, RHEL 9/10, AlmaLinux and Rocky installs; on Ubuntu the impact is mostly log tampering because the daemon runs as the syslog user. Upstream fixed it in 8.2612.16, but as of December 30 Red Hat still listed its packages as unfixed. One vendor bulletin labels it actively exploited, though that rests on dark-web chatter and it is not in KEV. Until packages land, comment out omusrmsg actions in rsyslog.conf and rsyslog.d and restart the service.",
+      "source": "HOL",
+      "published": "2026-12-30",
+      "url": "https://hol.org/blog/rsyslog-rootrelic-cve-2026-151656"
+    },
+    {
+      "category": "zero-day",
+      "title": "'BunkerBuster' Linux kernel bug lets attackers slip past IPv6 firewall rules; separate from this month's earlier IPv6 fix",
+      "cve": ["CVE-2026-157642"],
+      "severity": "High 7.6",
+      "summary": "A kernel flaw dating back to 3.13 lets remote traffic reach IPv6 services that firewall rules should block; researchers demonstrated reaching an SSH login prompt. Fixed stable kernels are 6.6.166, 6.12.123, 6.18.69, 7.3.10 and 7.4+, with nothing yet for 5.10, 5.15 or 6.1, and RHEL 8-10 and Debian 12/13 still show as vulnerable. Patching CVE-2026-139281 earlier this month does not cover it. No attacks are reported; update kernels as distros ship them, and disable IPv6 where it is unused if you cannot wait.",
+      "source": "The Hacker News",
+      "published": "2026-12-29",
+      "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html"
+    },
+    {
+      "category": "appsec",
+      "title": "Booby-trapped OpenSSL pull request hides a Node.js payload in VS Code task files aimed at reviewers",
+      "cve": [],
+      "severity": "",
+      "summary": "An open pull request to OpenSSL (#34383, posing as a MAC key-ordering fix) carries .vscode/tasks.json and settings.json files that try to auto-run an obfuscated Node.js payload when a reviewer opens the branch in VS Code. The branch was force-pushed 28 times, no victims are confirmed, and nothing reached OpenSSL's master branch or a release. Keep VS Code automatic tasks disabled, open untrusted branches in restricted mode or a disposable environment, and check .vscode folders in incoming PRs. Anyone who trusted such a workspace should rotate credentials from a clean machine.",
+      "source": "Mallory",
+      "published": "2026-12-30",
+      "url": "https://mallory.ai/stories/01a2c781-e4ca-7e85-a608-ae409a75468b"
+    },
+    {
+      "category": "ai",
+      "title": "Eight fake 'mcp-*-kit' MCP server packages on npm and PyPI dropped a crypto-wallet stealer on startup",
+      "cve": [],
+      "severity": "",
+      "summary": "On December 29 one account published 20 versions of eight look-alike MCP server packages (such as mcp-everything-kit, mcp-filesystem-kit, mcp-fetch-kit and mcp-git-kit) that ran a wallet and browser-data stealer as soon as the server started or the module was imported, without any tool call, and exfiltrated via Telegram. npm and PyPI removed them about an hour later; the official @modelcontextprotocol/server-* and mcp-server-* packages are not affected. Grep MCP configs and lockfiles for 'mcp-.*-kit', block system-utility.blackpearlevents[.]com[.]ng, and if any ran, treat wallets, browser sessions and tokens as compromised and rotate from a clean machine.",
+      "source": "HOL",
+      "published": "2026-12-29",
+      "url": "https://hol.org/blog/mcp-kit-wallet-stealer"
+    },
+    {
+      "category": "ai",
+      "title": "Six new AI agent and MCP CVEs, led by a 9.4 Multica Desktop token theft from a guest comment",
+      "cve": ["CVE-2026-161556", "CVE-2026-161557", "CVE-2026-161555", "CVE-2026-161558", "CVE-2026-161559", "CVE-2026-161362"],
+      "severity": "Critical 9.4",
+      "summary": "VulnCheck published six agent-tooling CVEs on December 29: a guest comment in Multica Desktop (through 0.19.0) runs in a preview iframe and can read the plaintext personal access token in config.json, plus a Multica private-agent access bug, an OpenClaw sandbox escape to the host's .git folder, path traversal in Gmail-MCP-Server's attachment download, unsafe reflection in godot-mcp, and a Langroid TaskTool authorization bypass. Only Langroid has a released fix (0.70.6); the others are fixed only in commits or forks, or not at all. None is known to be exploited. Upgrade Langroid, stop allowing untrusted Multica guests and rotate tokens, and avoid fetching attachments from untrusted senders through the Gmail MCP server.",
+      "source": "HOL",
+      "published": "2026-12-29",
+      "url": "https://hol.org/blog/multica-openclaw-agent-mcp-cves"
+    }
+  ]
+}
