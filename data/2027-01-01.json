@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-01",
+  "items": [
+    {
+      "category": "zero-day",
+      "title": "Update: Halo2Shell now has CVEs and confirmed in-the-wild use, and an AI-driven crew was probing HaloPSA's ticket API weeks before disclosure",
+      "cve": ["CVE-2026-160777", "CVE-2026-160778"],
+      "severity": "Critical 9.3 (CVSS v4)",
+      "summary": "The no-login HaloPSA chain disclosed on December 28 is tracked as CVE-2026-160777 (admin access and command execution on the Windows server, CVSS v4 9.3), with a related missing-authorization bug in the anonymous knowledge-base vote endpoint as CVE-2026-160778 (9.2); Halo says the chain has seen limited exploitation. Researchers also found an operator using an AI agent harness called Numa creating anonymous tickets on December 3, and a separate crew hitting HaloPSA, ActiveMQ and PaperCut to drop a Monero miner from 164.52.193[.]95. Patch HaloPSA (and ActiveMQ Classic and PaperCut NG/MF) to the latest builds, keep unauthenticated features disabled, block 85.193.68[.]77, and search tickets since December 1 for 'numa' or 'authorized assessment' and for unexpected email templates or workflow changes.",
+      "source": "The Hacker News",
+      "published": "2026-12-31",
+      "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html"
+    },
+    {
+      "category": "ai",
+      "title": "Update: LiteLLM MCP command-injection bug is now exploited; a React2Shell intruder stole a gateway master key and minted a $1M virtual key",
+      "cve": ["CVE-2026-42271", "CVE-2026-42208", "CVE-2025-55182"],
+      "severity": "High 8.7",
+      "summary": "Lupovis describes an attacker who broke into a company's Next.js front end with React2Shell, pulled the LiteLLM master key from environment variables and secrets-manager access, and created a virtual key with a $1 million budget. Separately, the patched LiteLLM SQL injection CVE-2026-42208 was used against an internet-facing gateway, and the stdio MCP command-injection bug CVE-2026-42271 (CVSS 8.7) is now being exploited, with probes hitting POST /mcp-rest/test/connection. Update LiteLLM, keep the proxy off the internet, rotate the master key and every provider key it holds, and audit for virtual keys or budgets you did not create.",
+      "source": "The Hacker News",
+      "published": "2026-12-28",
+      "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html"
+    },
+    {
+      "category": "appsec",
+      "title": "GitHub patches an Actions control-plane flaw that could have let attackers compromise some workflows",
+      "cve": [],
+      "severity": "",
+      "summary": "GitHub says it found a potential issue in the GitHub Actions control plane that could have allowed a threat actor to compromise certain workflows, and Actions ran with reduced availability on December 30 while the full fix rolled out. GitHub reports no exploitation, says customers do not need to take action, and has promised a detailed write-up without giving a date. Nothing to patch on your side, but watch for that report and review workflow run logs from December 30 for anything unusual.",
+      "source": "The Hacker News",
+      "published": "2026-12-31",
+      "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html"
+    },
+    {
+      "category": "ai",
+      "title": "Anthropic confirms it repelled cyberattacks in the same week Google lost Gemini 4 code",
+      "cve": [],
+      "severity": "",
+      "summary": "Anthropic confirmed it was the target of unsuccessful attacks around the time of the December 24-25 Google intrusion, in which an attacker used an employee credential in a cloud test environment to take Gemini 4 code. Reporting cites no evidence that Anthropic's source code, customer or employee data, models or weights were touched, and it is not known whether the same actor was behind both. For AI teams the takeaway is to treat model code, weights and test environments as crown jewels: short-lived credentials, tight access to test clouds and monitoring for bulk code or artifact pulls.",
+      "source": "BleepingComputer",
+      "published": "2026-12-31",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/"
+    },
+    {
+      "category": "appsec",
+      "title": "Update: NIST deprecates P-256 and Ed25519 with a December 31, 2027 cutoff; five US agencies say fix DSA, weak DH groups and pairing crypto now",
+      "cve": [],
+      "severity": "",
+      "summary": "Following the AI-lab crypto disclosures, NIST has moved its timeline sharply forward: curves below 384 bits such as P-256 and Ed25519 are deprecated now and disallowed for new signatures and key establishment after December 31, 2027. A joint statement from NSA, CISA, NIST, ODNI and ONCD names DSA, deprecated Diffie-Hellman groups (IKE groups 22, 23 and 24) and pairing-based elliptic-curve crypto for immediate mitigation, though no attack on a deployed system is documented. Inventory where your apps, VPNs and signing pipelines create new keys or signatures with these algorithms, retire the three named groups first, and plan moves to ML-KEM and ML-DSA or SLH-DSA.",
+      "source": "The Hacker News",
+      "published": "2026-12-31",
+      "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html"
+    },
+    {
+      "category": "ai",
+      "title": "Coder fixes an SSRF in MCP OAuth2 discovery that IPv6 transition addresses could steer at metadata endpoints",
+      "cve": ["CVE-2026-162053"],
+      "severity": "Medium 5.8",
+      "summary": "Coder 2.37.0 through 2.37.15 blocked private and loopback targets during MCP OAuth2 discovery but missed the NAT64, 6to4 and Teredo IPv6 ranges, so a malicious MCP server or rogue admin could point discovery at internal services or cloud metadata. It is rated CVSS 5.8 and no exploitation is reported. Upgrade to Coder v2.38.0 or later and keep the list of MCP servers your deployment trusts short.",
+      "source": "Vulners (VulnCheck CVE record)",
+      "published": "2026-12-29",
+      "url": "https://vulners.com/cve/CVE-2026-162053"
+    }
+  ]
+}
